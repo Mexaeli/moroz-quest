@@ -183,7 +183,7 @@
             const latitude = document.getElementById("latitude").value.trim();
             const longitude = document.getElementById("longitude").value.trim();
             const feedback = document.getElementById("feedback");
-            const coordinateFormat = /^\\d{2}\\.\\d{2}$/;
+            const coordinateFormat = /^[0-9]{2}[.][0-9]{2}$/;
             if (!coordinateFormat.test(latitude) || !coordinateFormat.test(longitude)) {
                 feedback.textContent = "Вы сверились с картой, но не смогли разобрать указанные координаты. Кажется, вы записали их в неверном формате. Проверьте свою запись и попробуйте ещё раз. Даже самый опытный путешественник должен уметь правильно читать карту!";
                 return;
