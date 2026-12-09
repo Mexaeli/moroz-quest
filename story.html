@@ -32,7 +32,8 @@
         .message p + p { margin-top: 17px; }
         .choice-title { margin-top: 30px; color: #f0d58a; text-align: center; font-size: 24px; font-weight: normal; }
         .choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 18px; }
-        .choice { padding: 20px; border: 1px solid rgba(216,183,106,.45); background: rgba(4,11,20,.42); border-radius: 4px; text-align: center; }
+        .choice { display: block; color: inherit; text-decoration: none; padding: 20px; cursor: pointer; border: 1px solid rgba(216,183,106,.45); background: rgba(4,11,20,.42); border-radius: 4px; text-align: center; }
+        .choice:hover { border-color: rgba(240,213,138,.9); background: rgba(216,183,106,.09); }
         .choice strong { display: block; color: #f0d58a; font-size: 18px; font-weight: normal; }
         .choice p { margin-top: 9px; color: #c9d5e5; font-size: 15px; line-height: 1.55; }
         .back { display: block; width: fit-content; margin: 25px auto 0; color: #aebdce; font-size: 14px; text-decoration: none; }
@@ -66,14 +67,14 @@
                 </div>
                 <h2 class="choice-title">Выбери, что сделать сначала</h2>
                 <div class="choices">
-                    <div class="choice">
+                    <a class="choice" href="investigation.html" onclick="localStorage.setItem('investigationPath', 'tracks')">
                         <strong>Осмотреть место пропажи</strong>
                         <p>Внимательно изучить дупло старого дуба и поискать следы вокруг.</p>
-                    </div>
-                    <div class="choice">
+                    </a>
+                    <a class="choice" href="animals.html" onclick="localStorage.setItem('investigationPath', 'animals')">
                         <strong>Опросить лесных зверят</strong>
                         <p>Отыскать обитателей леса и узнать, не заметили ли они чего-нибудь подозрительного.</p>
-                    </div>
+                    </a>
                 </div>
             </article>
             <a class="back" href="arrival.html">← Вернуться к месту встречи</a>
