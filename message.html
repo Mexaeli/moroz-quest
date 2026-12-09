@@ -113,20 +113,23 @@
                     <p>Найди два числа, спрятанных в загадке ниже. Первое укажет широту, второе — долготу места нашей встречи.</p>
                     <p>Не ошибись: в зимнем лесу не всякая дорога приводит туда, куда нужно.</p>
                 </div>
-                <div class="signature">Снегурочка.</div>
                 <section class="task">
                     <h2>Задача</h2>
-                    <p class="task-placeholder">Условие задачи появится здесь чуть позже.</p>
+                    <div class="task-placeholder">
+                        <p>Если от начала ломаной (точки 0:0) пройти 6 единичных отрезков, то окажешься в точке (-1:1).</p>
+                        <p style="margin-top:12px">Чтобы найти первую координату места встречи, нужно пройти 17 191 отрезков, а чтобы вторую — 17 175 отрезок.</p>
+                    </div>
+                    <div class="signature">Жду на месте встречи,<br>Снегурочка.</div>
                     <form id="answer-form">
                         <p class="answer-label">Куда вы отправитесь?</p>
                         <div class="coordinates">
                             <div class="coordinate-field">
                                 <label for="latitude">Широта</label>
-                                <input class="answer-input" id="latitude" name="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal" placeholder="Например, 55.75">
+                                <input class="answer-input" id="latitude" name="latitude" type="text" inputmode="decimal" pattern="[0-9]{2}\\.[0-9]{2}" maxlength="5" placeholder="Например, 55.75">
                             </div>
                             <div class="coordinate-field">
                                 <label for="longitude">Долгота</label>
-                                <input class="answer-input" id="longitude" name="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal" placeholder="Например, 37.62">
+                                <input class="answer-input" id="longitude" name="longitude" type="text" inputmode="decimal" pattern="[0-9]{2}\\.[0-9]{2}" maxlength="5" placeholder="Например, 37.62">
                             </div>
                         </div>
                         <button class="send-button" type="submit">ОТПРАВИТЬ ОТВЕТ</button>
@@ -180,15 +183,16 @@
             const latitude = document.getElementById("latitude").value.trim();
             const longitude = document.getElementById("longitude").value.trim();
             const feedback = document.getElementById("feedback");
-            if (!latitude || !longitude) {
-                feedback.textContent = "Укажи и широту, и долготу.";
+            const coordinateFormat = /^\\d{2}\\.\\d{2}$/;
+            if (!coordinateFormat.test(latitude) || !coordinateFormat.test(longitude)) {
+                feedback.textContent = "Вы сверились с картой, но не смогли разобрать указанные координаты. Кажется, вы записали их в неверном формате. Проверьте свою запись и попробуйте ещё раз. Даже самый опытный путешественник должен уметь правильно читать карту!";
                 return;
             }
-            if (Number(latitude) < -90 || Number(latitude) > 90 || Number(longitude) < -180 || Number(longitude) > 180) {
-                feedback.textContent = "Проверь координаты: широта должна быть от −90 до 90, долгота — от −180 до 180.";
+            if (latitude === "66.35" && longitude === "66.51") {
+                window.location.href = "arrival.html";
                 return;
             }
-            feedback.textContent = "Задача ещё готовится. Как только появится загадка, здесь заработает проверка координат.";
+            feedback.textContent = "Вы отправились по указанным координатам, пробираясь сквозь снежные сугробы и заснеженные леса. Но, добравшись до места, обнаружили лишь нетронутый снег… Похоже, никого здесь нет. Возможно, в расчётах закралась ошибка. Попробуйте ещё раз!";
         });
     </script>
 </body>
