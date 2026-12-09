@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Послание Снегурочки — Тайна Зимнего Леса</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { min-height: 100%; }
+        body {
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            background: radial-gradient(circle at 50% 25%, #263b59 0%, #101b2d 48%, #070d16 100%);
+            color: #f4f0e6;
+        }
+        .stars {
+            position: fixed; inset: 0; pointer-events: none; opacity: .8;
+            background-image: radial-gradient(circle, white 1px, transparent 1px), radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 90px 90px, 137px 137px; background-position: 10px 20px, 50px 70px;
+        }
+        .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+        .flake { position: absolute; top: -20px; color: white; opacity: .8; animation: fall linear infinite; }
+        .flake:nth-child(1) { left: 8%; animation-duration: 9s; font-size: 14px; }
+        .flake:nth-child(2) { left: 18%; animation-duration: 12s; font-size: 20px; }
+        .flake:nth-child(3) { left: 29%; animation-duration: 8s; font-size: 11px; }
+        .flake:nth-child(4) { left: 41%; animation-duration: 14s; font-size: 17px; }
+        .flake:nth-child(5) { left: 53%; animation-duration: 10s; font-size: 13px; }
+        .flake:nth-child(6) { left: 66%; animation-duration: 13s; font-size: 21px; }
+        .flake:nth-child(7) { left: 78%; animation-duration: 9s; font-size: 15px; }
+        .flake:nth-child(8) { left: 91%; animation-duration: 11s; font-size: 18px; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        .screen {
+            position: relative; z-index: 2; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            padding: 48px 20px;
+        }
+        .content { width: min(1120px, 100%); text-align: center; animation: appear 1s ease-out; }
+        @keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .ornament { color: #d8b76a; font-size: 22px; letter-spacing: 12px; margin-bottom: 20px; }
+        .eyebrow { color: #c9d5e5; font-size: 14px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 14px; }
+        h1 { font-weight: normal; font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin-bottom: 24px; }
+        .gold { color: #d8b76a; }
+        .line { width: 160px; height: 1px; margin: 0 auto 28px; background: linear-gradient(90deg, transparent, #d8b76a, transparent); }
+        .letter {
+            padding: clamp(24px, 5vw, 42px);
+            border: 1px solid rgba(216,183,106,.55);
+            border-radius: 4px;
+            background: rgba(10, 19, 32, .66);
+            box-shadow: 0 18px 60px rgba(0,0,0,.22);
+            text-align: left;
+        }
+        .letter-label { color: #d8b76a; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; text-align: center; }
+        .letter-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; align-items: start; }
+        .letter-copy { min-width: 0; }
+        .coordinate-figure { margin: 0; padding: 14px 10px 12px; border: 1px solid rgba(216,183,106,.32); border-radius: 4px; background: rgba(4,11,20,.42); }
+        .coordinate-figure svg { display: block; width: 100%; height: auto; max-height: 720px; }
+        .graph-grid { stroke: rgba(174,189,206,.13); stroke-width: 1; }
+        .graph-axis { stroke: rgba(226,235,245,.75); stroke-width: 1.5; }
+        .graph-path { fill: none; stroke: #e5c36f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .graph-point { fill: #f4e5b5; stroke: #152338; stroke-width: 1.5; }
+        .graph-label { fill: #dce5ef; font: 11px Georgia, serif; }
+        .graph-origin { fill: #f0d58a; font: 12px Georgia, serif; }
+        @media (max-width: 760px) { .letter-layout { grid-template-columns: 1fr; } .coordinate-figure { width: min(100%, 330px); margin: 4px auto 0; } .coordinate-figure svg { max-height: 620px; } }
+        .message { color: #e3e9f0; font-size: clamp(18px, 3vw, 21px); line-height: 1.75; text-align: left; }
+        .message p + p { margin-top: 16px; }
+        .signature { margin-top: 20px; color: #f0d58a; text-align: right; font-size: 19px; font-style: italic; }
+        .task { margin-top: 30px; text-align: center; }
+        .task h2 { color: #f0d58a; font-size: 25px; font-weight: normal; margin-bottom: 12px; }
+        .task-placeholder { color: #aebdce; font-size: 16px; line-height: 1.6; }
+        .answer-label { display: block; margin: 26px 0 14px; color: #d8e0ea; font-size: 18px; text-align: center; }
+        .coordinates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 520px; margin: 0 auto; }
+        .coordinate-field { min-width: 0; }
+        .coordinate-field label { display: block; margin-bottom: 8px; color: #d8b76a; font-size: 15px; }
+        .answer-input {
+            display: block; width: 100%; min-width: 0; margin: 0 auto;
+            padding: 14px 12px; border: 1px solid rgba(216,183,106,.65); border-radius: 3px;
+            background: rgba(4, 11, 20, .7); color: #fff; font: 18px Georgia, serif;
+            text-align: center; outline: none;
+        }
+        .answer-input:focus { border-color: #f0d58a; box-shadow: 0 0 0 3px rgba(216,183,106,.12); }
+        @media (max-width: 420px) { .coordinates { grid-template-columns: 1fr; gap: 12px; } }
+        .send-button {
+            margin-top: 16px; padding: 14px 34px; border: 1px solid #d8b76a; border-radius: 3px;
+            background: rgba(20,30,46,.8); color: #f4f0e6; font: 16px Georgia, serif;
+            letter-spacing: 1.5px; cursor: pointer; transition: .25s;
+        }
+        .send-button:hover { background: rgba(216,183,106,.16); transform: translateY(-2px); }
+        .feedback { min-height: 24px; margin-top: 16px; color: #f0d58a; font-size: 15px; line-height: 1.5; }
+        .result-screen { display: none; min-height: 340px; padding: 36px 12px; text-align: center; flex-direction: column; align-items: center; justify-content: center; }
+        .result-message { max-width: 760px; color: #e3e9f0; font-size: clamp(19px, 3vw, 23px); line-height: 1.8; }
+        .retry-button { margin-top: 30px; padding: 14px 34px; border: 1px solid #d8b76a; border-radius: 3px; background: rgba(20,30,46,.8); color: #f4f0e6; font: 16px Georgia, serif; letter-spacing: 1.5px; cursor: pointer; transition: .25s; }
+        .retry-button:hover { background: rgba(216,183,106,.16); transform: translateY(-2px); }
+        .back { display: inline-block; margin-top: 26px; color: #aebdce; font-size: 14px; text-decoration: none; }
+        .back:hover { color: #f0d58a; }
+        @media (max-width: 600px) { .screen { padding: 32px 16px; } .ornament { letter-spacing: 7px; } }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="snow">
+        <div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div>
+        <div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div>
+    </div>
+    <main class="screen">
+        <section class="content">
+            <div class="ornament">✦ ❄ ✦</div>
+            <div class="eyebrow">Тайна Зимнего Леса</div>
+            <h1><span class="gold">Послание</span></h1>
+            <div class="line"></div>
+            <div class="letter">
+                <div class="letter-label">Секретное сообщение</div>
+                <div class="result-screen" id="result-screen" role="status" aria-live="polite">
+                    <p class="result-message" id="result-message"></p>
+                    <button class="retry-button" type="button" onclick="window.location.reload()">ПОПРОБОВАТЬ ЕЩЁ РАЗ</button>
+                </div>
+                <div class="letter-layout">
+                <div class="letter-copy">
+                <div class="message">
+                    <p>Здравствуй, отважный путник!</p>
+                    <p>Если ты смог прочесть это письмо, значит, ты уже справился с первым испытанием. Но я должна убедиться, что ты не просто умеешь разгадывать шифры. Кодовое слово: «трихиты».</p>
+                    <p>Найди два числа, спрятанных в загадке ниже. Первое укажет широту, второе — долготу места нашей встречи.</p>
+                    <p>Не ошибись: в зимнем лесу не всякая дорога приводит туда, куда нужно.</p>
+                </div>
+                <section class="task">
+                    <h2>Задача</h2>
+                    <div class="task-placeholder">
+                        <p>Если от начала ломаной (точки 0:0) пройти 6 единичных отрезков, то окажешься в точке (-1:1).</p>
+                        <p style="margin-top:12px">Чтобы найти первую координату места встречи, нужно пройти 17 191 отрезков, а чтобы вторую — 17 175 отрезок.</p>
+                    </div>
+                    <div class="signature">Жду на месте встречи,<br>Снегурочка.</div>
+                    <form id="answer-form" novalidate>
+                        <p class="answer-label">Куда вы отправитесь?</p>
+                        <div class="coordinates">
+                            <div class="coordinate-field">
+                                <label for="latitude">Широта</label>
+                                <input class="answer-input" id="latitude" name="latitude" type="text" inputmode="decimal" maxlength="5" placeholder="Например, 55.75">
+                            </div>
+                            <div class="coordinate-field">
+                                <label for="longitude">Долгота</label>
+                                <input class="answer-input" id="longitude" name="longitude" type="text" inputmode="decimal" maxlength="5" placeholder="Например, 37.62">
+                            </div>
+                        </div>
+                        <button class="send-button" type="submit">ОТПРАВИТЬ ОТВЕТ</button>
+                        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+                </div>
+                <figure class="coordinate-figure" aria-label="Координатная плоскость с ломаной из восьми отрезков">
+                    <svg viewBox="0 0 328 300" role="img" aria-labelledby="graph-title graph-desc">
+                        <title id="graph-title">Координатная плоскость и ломаная</title>
+                        <desc id="graph-desc">От начала координат идёт квадратная спираль по линиям сетки: вправо 1, вниз 1, влево 2, вверх 2, вправо 3, вниз 3, влево 4, вверх 4, вправо 5, вниз 5, влево 6, вверх 6, вправо 7, вниз 7, влево 8, вверх 8, вправо 9.</desc>
+                        <g class="graph-grid">
+                            <path d="M42 42V266 M70 42V266 M98 42V266 M126 42V266 M154 42V266 M182 42V266 M210 42V266 M238 42V266 M266 42V266 M294 42V266"/>
+                            <path d="M42 42H266 M42 70H266 M42 98H266 M42 126H266 M42 154H266 M42 182H266 M42 210H266 M42 238H266 M42 266H266"/>
+                        </g>
+                        <path class="graph-axis" d="M42 154H306 M154 278V30 M306 154l-7 -4v8z M154 30l-4 7h8z"/>
+                        <text class="graph-label" x="282" y="158">x</text>
+                        <text class="graph-label" x="162" y="31">y</text>
+                        <text class="graph-origin" x="161" y="170">(0; 0)</text>
+                        <path class="graph-path" d="M154 154 L182 154 L182 182 L126 182 L126 126 L210 126 L210 210 L98 210 L98 98 L238 98 L238 238 L70 238 L70 70 L266 70 L266 266 L42 266 L42 42 L294 42"/>
+                        <g>
+                            <circle class="graph-point" cx="154" cy="154" r="3.5"/>
+                            <circle class="graph-point" cx="182" cy="154" r="3"/>
+                            <circle class="graph-point" cx="182" cy="182" r="3"/>
+                            <circle class="graph-point" cx="126" cy="182" r="3"/>
+                            <circle class="graph-point" cx="126" cy="126" r="3"/>
+                            <circle class="graph-point" cx="210" cy="126" r="3"/>
+                            <circle class="graph-point" cx="210" cy="210" r="3"/>
+                            <circle class="graph-point" cx="98" cy="210" r="3"/>
+                            <circle class="graph-point" cx="98" cy="98" r="3"/>
+                            <circle class="graph-point" cx="238" cy="98" r="3"/>
+                            <circle class="graph-point" cx="238" cy="238" r="3"/>
+                            <circle class="graph-point" cx="70" cy="238" r="3"/>
+                            <circle class="graph-point" cx="70" cy="70" r="3"/>
+                            <circle class="graph-point" cx="266" cy="70" r="3"/>
+                            <circle class="graph-point" cx="266" cy="266" r="3"/>
+                            <circle class="graph-point" cx="42" cy="266" r="3"/>
+                            <circle class="graph-point" cx="42" cy="42" r="3"/>
+                            <circle class="graph-point" cx="294" cy="42" r="3"/>
+                        </g>
+                    </svg>
+                </figure>
+                </div>
+            </div>
+            <a class="back" href="index.html">← Вернуться на главную</a>
+        </section>
+    </main>
+    <script>
+        document.getElementById("answer-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+            const latitude = document.getElementById("latitude").value.trim();
+            const longitude = document.getElementById("longitude").value.trim();
+            const feedback = document.getElementById("feedback");
+            const showError = function (message) {
+                document.querySelector(".letter-label").style.display = "none";
+                document.querySelector(".letter-layout").style.display = "none";
+                document.getElementById("result-message").textContent = message;
+                document.getElementById("result-screen").style.display = "flex";
+            };
+            const coordinateFormat = /^[0-9]{2}[.][0-9]{2}$/;
+            if (!coordinateFormat.test(latitude) || !coordinateFormat.test(longitude)) {
+                showError("Вы сверились с картой, но не смогли разобрать указанные координаты. Кажется, вы записали их в неверном формате. Проверьте свою запись и попробуйте ещё раз. Даже самый опытный путешественник должен уметь правильно читать карту!");
+                return;
+            }
+            if (latitude === "66.35" && longitude === "66.51") {
+                window.location.href = "arrival.html";
+                return;
+            }
+            showError("Вы отправились по указанным координатам, пробираясь сквозь снежные сугробы и заснеженные леса. Но, добравшись до места, обнаружили лишь нетронутый снег… Похоже, никого здесь нет. Возможно, в расчётах закралась ошибка. Попробуйте ещё раз!");
+        });
+    </script>
+</body>
+</html>
