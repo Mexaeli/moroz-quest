@@ -53,7 +53,6 @@
         .letter-layout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 28px; align-items: start; }
         .letter-copy { min-width: 0; }
         .coordinate-figure { margin: 0; padding: 14px 10px 12px; border: 1px solid rgba(216,183,106,.32); border-radius: 4px; background: rgba(4,11,20,.42); }
-        .coordinate-figure figcaption { color: #d8b76a; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
         .coordinate-figure svg { display: block; width: 100%; height: auto; max-height: 720px; }
         .graph-grid { stroke: rgba(174,189,206,.13); stroke-width: 1; }
         .graph-axis { stroke: rgba(226,235,245,.75); stroke-width: 1.5; }
@@ -136,15 +135,14 @@
                 </section>
                 </div>
                 <figure class="coordinate-figure" aria-label="Координатная плоскость с ломаной из восьми отрезков">
-                    <figcaption>Путь по координатам</figcaption>
-                    <svg viewBox="0 0 300 300" role="img" aria-labelledby="graph-title graph-desc">
+                    <svg viewBox="0 0 328 300" role="img" aria-labelledby="graph-title graph-desc">
                         <title id="graph-title">Координатная плоскость и ломаная</title>
-                        <desc id="graph-desc">От начала координат идёт квадратная спираль по линиям сетки: вправо 1, вниз 1, влево 2, вверх 2, вправо 3, вниз 3, влево 4, вверх 4, вправо 5, вниз 5, влево 6, вверх 6, вправо 7, вниз 7, влево 8, вверх 8.</desc>
+                        <desc id="graph-desc">От начала координат идёт квадратная спираль по линиям сетки: вправо 1, вниз 1, влево 2, вверх 2, вправо 3, вниз 3, влево 4, вверх 4, вправо 5, вниз 5, влево 6, вверх 6, вправо 7, вниз 7, влево 8, вверх 8, вправо 9.</desc>
                         <g class="graph-grid">
-                            <path d="M42 42V266 M70 42V266 M98 42V266 M126 42V266 M154 42V266 M182 42V266 M210 42V266 M238 42V266 M266 42V266"/>
+                            <path d="M42 42V266 M70 42V266 M98 42V266 M126 42V266 M154 42V266 M182 42V266 M210 42V266 M238 42V266 M266 42V266 M294 42V266"/>
                             <path d="M42 42H266 M42 70H266 M42 98H266 M42 126H266 M42 154H266 M42 182H266 M42 210H266 M42 238H266 M42 266H266"/>
                         </g>
-                        <path class="graph-axis" d="M42 154H278 M154 278V30 M278 154l-7 -4v8z M154 30l-4 7h8z"/>
+                        <path class="graph-axis" d="M42 154H306 M154 278V30 M306 154l-7 -4v8z M154 30l-4 7h8z"/>
                         <text class="graph-label" x="282" y="158">x</text>
                         <text class="graph-label" x="162" y="31">y</text>
                         <text class="graph-origin" x="161" y="170">(0; 0)</text>
@@ -167,6 +165,7 @@
                             <circle class="graph-point" cx="266" cy="266" r="3"/>
                             <circle class="graph-point" cx="42" cy="266" r="3"/>
                             <circle class="graph-point" cx="42" cy="42" r="3"/>
+                            <circle class="graph-point" cx="294" cy="42" r="3"/>
                         </g>
                     </svg>
                 </figure>
