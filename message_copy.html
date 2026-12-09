@@ -129,19 +129,11 @@
                     </div>
                     <div class="signature">Жду на месте встречи,<br>Снегурочка.</div>
                     <form id="answer-form" novalidate>
-                        <p class="answer-label">Куда вы отправитесь?</p>
-                        <div class="coordinates">
-                            <div class="coordinate-field">
-                                <label for="latitude">Широта</label>
-                                <input class="answer-input" id="latitude" name="latitude" type="text" inputmode="decimal" maxlength="5" placeholder="Например, 55.75">
-                            </div>
-                            <div class="coordinate-field">
-                                <label for="longitude">Долгота</label>
-                                <input class="answer-input" id="longitude" name="longitude" type="text" inputmode="decimal" maxlength="5" placeholder="Например, 37.62">
-                            </div>
+                        <p class="answer-label">Кодовое слово</p>
+                        <div style="max-width:360px;margin:0 auto">
+                            <input class="answer-input" id="codeword" name="codeword" type="text" autocomplete="off" placeholder="Кодовое слово" aria-label="Кодовое слово">
                         </div>
-                        <button class="send-button" type="submit">ОТПРАВИТЬ ОТВЕТ</button>
-                        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+                        <button class="send-button" type="submit">ПРОДОЛЖИТЬ</button>
                     </form>
                 </section>
                 </div>
@@ -188,25 +180,10 @@
     <script>
         document.getElementById("answer-form").addEventListener("submit", function (event) {
             event.preventDefault();
-            const latitude = document.getElementById("latitude").value.trim();
-            const longitude = document.getElementById("longitude").value.trim();
-            const feedback = document.getElementById("feedback");
-            const showError = function (message) {
-                document.querySelector(".letter-label").style.display = "none";
-                document.querySelector(".letter-layout").style.display = "none";
-                document.getElementById("result-message").textContent = message;
-                document.getElementById("result-screen").style.display = "flex";
-            };
-            const coordinateFormat = /^[0-9]{2}[.][0-9]{2}$/;
-            if (!coordinateFormat.test(latitude) || !coordinateFormat.test(longitude)) {
-                showError("Вы сверились с картой, но не смогли разобрать указанные координаты. Кажется, вы записали их в неверном формате. Проверьте свою запись и попробуйте ещё раз. Даже самый опытный путешественник должен уметь правильно читать карту!");
-                return;
+            const codeword = document.getElementById("codeword").value.trim().toLocaleLowerCase("ru");
+            if (codeword === "трихиты") {
+                window.location.href = "message.html";
             }
-            if (latitude === "66.35" && longitude === "66.51") {
-                window.location.href = "arrival.html";
-                return;
-            }
-            showError("Вы отправились по указанным координатам, пробираясь сквозь снежные сугробы и заснеженные леса. Но, добравшись до места, обнаружили лишь нетронутый снег… Похоже, никого здесь нет. Возможно, в расчётах закралась ошибка. Попробуйте ещё раз!");
         });
     </script>
 </body>
