@@ -1,0 +1,95 @@
+/* Общая тема «Тайна Зимнего Леса» — подключать на каждой новой странице. */
+:root {
+  --winter-navy: #090f2b;
+  --winter-deep: #05091c;
+  --winter-blue: #172347;
+  --winter-gold: #f3ae34;
+  --winter-lavender: #b9a5e8;
+  --winter-text: #f2eee8;
+  --winter-muted: #c8dce0;
+}
+html, body { min-height: 100%; }
+body {
+  background: radial-gradient(circle at 50% 30%, var(--winter-blue) 0%, var(--winter-navy) 45%, var(--winter-deep) 100%) !important;
+  color: var(--winter-text);
+}
+.stars {
+  position: fixed !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, #fff 1px, transparent 1px),
+    radial-gradient(circle, rgba(185,165,232,.75) 1px, transparent 1.5px);
+  background-size: 90px 90px, 137px 137px, 173px 173px;
+  background-position: 10px 20px, 50px 70px, 85px 35px;
+}
+.snow {
+  position: fixed !important;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.flake {
+  position: absolute;
+  top: -30px;
+  color: #fff;
+  opacity: .8;
+  animation: winter-fall linear infinite;
+}
+.flake:nth-child(1) { left: 12%; animation-duration: 9s; font-size: 14px; }
+.flake:nth-child(2) { left: 36%; animation-duration: 12s; font-size: 24px; color: var(--winter-lavender); text-shadow: 0 0 12px rgba(185,165,232,.35); }
+.flake:nth-child(3) { left: 64%; animation-duration: 10s; font-size: 17px; }
+.flake:nth-child(4) { left: 88%; animation-duration: 14s; font-size: 27px; color: var(--winter-lavender); text-shadow: 0 0 12px rgba(185,165,232,.35); }
+@keyframes winter-fall {
+  from { transform: translateY(-30px) rotate(0deg); }
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+.koch-flake {
+  position: absolute;
+  top: -70px;
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  color: var(--flake-color);
+  filter: drop-shadow(0 0 5px rgba(185,165,232,.22));
+  animation: winter-koch-fall var(--duration) linear var(--delay) infinite;
+}
+.koch-flake svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.koch-flake polygon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+@keyframes winter-koch-fall {
+  0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift),50vh,0) rotate(180deg); }
+  100% { transform: translate3d(0,110vh,0) rotate(360deg); }
+}
+/* Содержимое всегда располагается поверх декоративного снега. */
+main, .screen, .content { position: relative; z-index: 2; }
+.ornament, .eyebrow, .gold { color: var(--winter-gold) !important; }
+.subtitle { color: #a9cbd4; }
+.description, .message, .hint { color: var(--winter-muted); }
+.line { background: linear-gradient(90deg, transparent, var(--winter-gold), transparent) !important; }
+.letter, .answer-panel {
+  border-color: rgba(243,174,52,.42) !important;
+  box-shadow: 0 12px 38px rgba(0,0,0,.2);
+}
+button, .start-button, .story-button, .send-button, .retry-button, .match-button, .choice {
+  border-color: var(--winter-gold) !important;
+}
+.start-button, .story-button, .send-button, .retry-button, .match-button, .choice {
+  background-color: rgba(13,24,55,.86);
+}
+.start-button:hover, .story-button:hover, .send-button:hover, .retry-button:hover, .match-button:hover, .choice:hover {
+  background-color: rgba(243,174,52,.16);
+  box-shadow: 0 8px 30px rgba(243,174,52,.15);
+}
+a { text-decoration-color: rgba(243,174,52,.6); }
+input, select, textarea {
+  accent-color: var(--winter-gold);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--winter-gold) !important;
+  outline-color: rgba(243,174,52,.35);
+}
