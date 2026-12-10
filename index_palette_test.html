@@ -377,7 +377,7 @@
             orders.forEach((order, i) => {
                 const flake = document.createElement("div");
                 // Фрактальные снежинки: от небольших до 2.4 размера самой крупной обычной снежинки.
-                const size = 12 + Math.random() * 57;
+                const size = 6 + Math.random() * 28.5;
                 flake.className = "koch-flake";
                 flake.style.left = (Math.random() * 96) + "%";
                 flake.style.setProperty("--size", size + "px");
