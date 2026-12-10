@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Неожиданная встреча — Тайна Зимнего Леса</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#f4f0e6;background:radial-gradient(circle at 50% 25%,#263b59 0%,#101b2d 48%,#070d16 100%)}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(circle,white 1px,transparent 1px),radial-gradient(circle,white 1px,transparent 1px);background-size:90px 90px,137px 137px;background-position:10px 20px,50px 70px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;opacity:.8;animation:fall linear infinite}
+.flake:nth-child(1){left:8%;animation-duration:9s;font-size:14px}.flake:nth-child(2){left:29%;animation-duration:8s;font-size:20px}.flake:nth-child(3){left:53%;animation-duration:10s;font-size:11px}.flake:nth-child(4){left:78%;animation-duration:9s;font-size:17px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:44px 20px}
+.content{width:min(850px,100%);animation:appear 1s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.ornament{color:#d8b76a;font-size:22px;letter-spacing:12px;margin-bottom:20px;text-align:center}
+.eyebrow{color:#c9d5e5;font-size:14px;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;text-align:center}
+h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:24px;text-align:center}
+.gold{color:#d8b76a}.line{width:160px;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#d8b76a,transparent)}
+.letter{padding:clamp(25px,5vw,46px);border:1px solid rgba(216,183,106,.55);border-radius:4px;background:rgba(10,19,32,.76);box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.message{color:#e3e9f0;font-size:clamp(18px,2.6vw,21px);line-height:1.8}.message p+p{margin-top:17px}
+.choices{display:flex;justify-content:center;margin-top:30px}
+.choice{display:inline-block;min-width:220px;padding:15px 24px;border:1px solid #d8b76a;border-radius:3px;background:linear-gradient(135deg,#d8b76a,#b88d3e);color:#101b2d;text-align:center;text-decoration:none;font:bold 14px Georgia,serif;letter-spacing:1px;transition:filter .2s,transform .2s}
+.choice:hover{filter:brightness(1.12);transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="snow"><div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div></div>
+<main><section class="content"><div class="ornament">✦ ❄ ✦</div><div class="eyebrow">Тайна Зимнего Леса</div><h1><span class="gold">Неожиданная встреча</span></h1><div class="line"></div>
+<article class="letter"><div class="message">
+<p>Ты уверенно направился по следам, которые показались тебе наиболее подозрительными. Стараясь не шуметь и не привлекать к себе внимания, ты осторожно пробирался между заснеженными деревьями, внимательно следя за отпечатками на снегу.</p>
+<p>Через некоторое время впереди послышался какой-то шум. До тебя доносились голоса и весёлое оживление. Ты стал двигаться ещё осторожнее, пока наконец, раздвинув заснеженные кусты, не вышел на небольшую поляну.</p>
+<p>Каково же было твоё удивление, когда ты обнаружил, что поляна заполнена лесными зверями! Зайцы, белки и другие обитатели леса собрались здесь вместе и о чём-то оживлённо беседовали.</p>
+<p>Кажется, ты перепутал следы похитителя со следами помощников Снегурочки и вместо того, чтобы выйти на след злоумышленника, оказался прямо среди лесных зверей.</p>
+<p>Возможно, теперь стоит расспросить их. Вдруг кто-нибудь заметил что-то необычное в тот день, когда пропал подарок?</p>
+</div><nav class="choices"><a class="choice" href="animals.html">РАССПРОСИТЬ ЗВЕРЕЙ</a></nav></article></section></main>
+</body></html>
