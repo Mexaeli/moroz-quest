@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>По следам похитителя — Тайна Зимнего Леса</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#f4f0e6;background:radial-gradient(circle at 50% 25%,#263b59 0%,#101b2d 48%,#070d16 100%)}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(circle,white 1px,transparent 1px),radial-gradient(circle,white 1px,transparent 1px);background-size:90px 90px,137px 137px;background-position:10px 20px,50px 70px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;opacity:.8;animation:fall linear infinite}
+.flake:nth-child(1){left:8%;animation-duration:9s;font-size:14px}
+.flake:nth-child(2){left:29%;animation-duration:8s;font-size:20px}
+.flake:nth-child(3){left:53%;animation-duration:10s;font-size:11px}
+.flake:nth-child(4){left:78%;animation-duration:9s;font-size:17px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="snow"><div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div></div>
+</body>
+</html>
