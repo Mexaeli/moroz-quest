@@ -32,10 +32,10 @@
         .message p + p { margin-top: 17px; }
         .choice-title { margin-top: 30px; color: #f0d58a; text-align: center; font-size: 24px; font-weight: normal; }
         .choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 18px; }
-        .choice { display: block; color: inherit; text-decoration: none; padding: 20px; cursor: pointer; border: 1px solid rgba(216,183,106,.45); background: rgba(4,11,20,.42); border-radius: 4px; text-align: center; }
-        .choice:hover { border-color: rgba(240,213,138,.9); background: rgba(216,183,106,.09); }
-        .choice strong { display: block; color: #f0d58a; font-size: 18px; font-weight: normal; }
-        .choice p { margin-top: 9px; color: #c9d5e5; font-size: 15px; line-height: 1.55; }
+        .choices .choice { display: block; min-width: 0; color: #101b2d; text-decoration: none; padding: 15px 24px; cursor: pointer; border: 1px solid #d8b76a; background: linear-gradient(135deg,#d8b76a,#b88d3e); border-radius: 3px; text-align: center; font: bold 14px Georgia,serif; letter-spacing: 1px; transition: filter .2s,transform .2s; }
+        .choices .choice:hover { border-color: #d8b76a; background: linear-gradient(135deg,#d8b76a,#b88d3e); filter: brightness(1.12); transform: translateY(-1px); }
+        .choices .choice strong { display: block; color: #101b2d; font-size: 15px; font-weight: bold; }
+        .choices .choice p { margin-top: 9px; color: #263b59; font-size: 13px; line-height: 1.5; letter-spacing: 0; font-weight: normal; }
         .back { display: block; width: fit-content; margin: 25px auto 0; color: #aebdce; font-size: 14px; text-decoration: none; }
         .back:hover { color: #f0d58a; }
         @media (max-width: 620px) { .choices { grid-template-columns: 1fr; } .ornament { letter-spacing: 7px; } }
