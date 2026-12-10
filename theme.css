@@ -81,7 +81,7 @@ button, .start-button, .story-button, .send-button, .retry-button, .match-button
   padding: 17px 42px;
   border: 1px solid var(--winter-gold) !important;
   border-radius: 3px;
-  background: rgba(20,30,46,.8) !important;
+  background: rgba(10,19,32,.76) !important;
   color: var(--winter-text);
   font-family: inherit;
   font-size: 18px;
@@ -98,12 +98,12 @@ body button[class]:hover, body a[class*="button"]:hover {
 }
 
 /* Кнопки выбора: карточки из рассказа Снегурочки. */
-.choice {
+.choice, .choices .choice {
   display: block;
   padding: 20px;
   border: 1px solid rgba(243,174,52,.45) !important;
   border-radius: 4px;
-  background: rgba(4,11,20,.42) !important;
+  background: rgba(10,19,32,.76) !important;
   color: inherit;
   text-align: center;
   text-decoration: none;
