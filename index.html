@@ -91,7 +91,6 @@
         .content {
             width: min(850px, 100%);
             text-align: center;
-            top: 68px;
         }
 
         .ornament {
@@ -235,13 +234,11 @@
         /* Логотип-ссылка на Telegram */
         .telegram-logo {
             position: fixed;
-            top: auto;
-            bottom: 24px;
-            left: 50%;
+            position: relative;
             display: block;
-            width: 126px;
-            height: 126px;
-            margin: 0;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 22px;
             transform: translateX(-50%);
             overflow: hidden;
             border: 1px solid rgba(243, 174, 52, 0.42);
@@ -251,7 +248,7 @@
         }
 
         .telegram-logo:hover {
-            transform: translateX(-50%) translateY(-3px) scale(1.025);
+            transform: translateY(-3px) scale(1.025);
             box-shadow: 0 10px 32px rgba(243, 174, 52, 0.16);
         }
 
@@ -264,15 +261,10 @@
 
         @media (max-width: 600px) {
             .telegram-logo {
-                top: auto;
-                bottom: 14px;
-                width: 104px;
-                height: 104px;
+                width: 70px;
+                height: 70px;
+                margin-bottom: 18px;
                 border-radius: 18px;
-            }
-
-            .content {
-                top: 48px;
             }
         }
     </style>
@@ -297,6 +289,10 @@
     <main class="screen">
 
         <div class="content">
+
+            <a class="telegram-logo" href="https://t.me/MathCoterie" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал MathCoterie">
+                <img src="logo.webp" alt="Логотип MathCoterie">
+            </a>
 
             <div class="ornament">
                 ✦ ❄ ✦
@@ -327,10 +323,6 @@
             </div>
 
         </div>
-
-        <a class="telegram-logo" href="https://t.me/MathCoterie" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram-канал MathCoterie">
-            <img src="logo.webp" alt="Логотип MathCoterie">
-        </a>
 
     </main>
 
