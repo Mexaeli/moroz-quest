@@ -97,6 +97,14 @@
     return;
   }
 
+  // Фиксируем посещение ключевых страниц. Флаги сохраняются между сеансами.
+  if (currentPage === "investigation.html") {
+    localStorage.setItem("visitedInvestigation", "true");
+  }
+  if (currentPage === "animals.html") {
+    localStorage.setItem("visitedAnimals", "true");
+  }
+
   // Убираем старые ссылки на главную: вместо них остаётся единая кнопка сброса справа.
   document.querySelectorAll('a[href="index.html"], a[href="./index.html"], a[href="/moroz-quest/"]').forEach(function (link) {
     link.remove();
