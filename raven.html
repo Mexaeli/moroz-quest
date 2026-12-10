@@ -67,6 +67,23 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </nav>
 </section>
 </main>
+<script>
+const visitedInvestigation = localStorage.getItem("visitedInvestigation") === "true";
+const visitedInn = localStorage.getItem("visitedInn") === "true";
+
+const investigationChoice = document.querySelector('.choices a[href="investigation.html"]');
+const trailChoice = document.querySelector('.choices a[href="trail.html"]');
+
+if (visitedInvestigation) {
+    investigationChoice.hidden = true;
+} else {
+    trailChoice.hidden = true;
+}
+
+if (visitedInn) {
+    trailChoice.hidden = true;
+}
+</script>
 <script src="theme.js"></script>
 </body>
 </html>
