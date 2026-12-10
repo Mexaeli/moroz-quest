@@ -31,6 +31,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .choice:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:560px){.choices{flex-direction:column}.choice{width:100%}}
 </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="stars"></div>
@@ -72,5 +73,6 @@ addParagraph("Как поступишь?");
 addChoice("ОТПРАВИТЬСЯ ПО СЛЕДАМ", localStorage.getItem("tracksAnswerCorrect") === "true" ? "trail.html" : "tracks_wrong.html");
 addChoice("РАССПРОСИТЬ ЗВЕРЕЙ", "animals.html");
 </script>
+    <script src="theme.js"></script>
 </body>
 </html>
