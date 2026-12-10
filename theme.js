@@ -98,11 +98,11 @@
   }
 
   // Фиксируем посещение ключевых страниц. Флаги сохраняются между сеансами.
-  if (currentPage === "investigation.html") {
+  if (currentPage === "tracks_result.html") {
     localStorage.setItem("visitedInvestigation", "true");
   }
-  if (currentPage === "animals.html") {
-    localStorage.setItem("visitedAnimals", "true");
+  if (currentPage === "raven.html") {
+    localStorage.setItem("visitedRaven", "true");
   }
 
   // Убираем старые ссылки на главную: вместо них остаётся единая кнопка сброса справа.
