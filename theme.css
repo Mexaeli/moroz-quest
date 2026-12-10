@@ -90,10 +90,11 @@ button, .start-button, .story-button, .send-button, .retry-button, .match-button
   cursor: pointer;
   transition: background .3s, transform .3s, box-shadow .3s;
 }
-button:hover, .start-button:hover, .story-button:hover, .send-button:hover, .retry-button:hover, .match-button:hover, .talk-button:hover {
+/* Единая подсветка при наведении для всех кнопок на всех страницах. */
+body button[class]:hover, body a[class*="button"]:hover {
   background: rgba(243,174,52,.16) !important;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(243,174,52,.15);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(243,174,52,.15) !important;
 }
 
 /* Кнопки выбора: карточки из рассказа Снегурочки. */
