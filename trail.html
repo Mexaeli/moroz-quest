@@ -46,8 +46,7 @@ main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:cente
 <p><strong>Через сколько минут вы прибудете к корчме?</strong></p>
 </div>
 <form class="task" id="answerForm">
-<p>Введите ответ в минутах:</p>
-<input class="answer-input" id="answer" type="number" min="0" step="any" inputmode="decimal" aria-label="Ответ в минутах" required>
+<input class="answer-input" id="answer" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ в минутах" required>
 <button class="check-button" type="submit">Проверить</button>
 <div class="error-message" id="errorMessage" role="status" aria-live="polite"></div>
 </form>
