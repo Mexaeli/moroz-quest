@@ -57,13 +57,13 @@
         }
 
         .flake:nth-child(1) { left: 8%;  animation-duration: 9s;  font-size: 14px; }
-        .flake:nth-child(2) { left: 18%; animation-duration: 12s; font-size: 20px; }
-        .flake:nth-child(3) { left: 29%; animation-duration: 8s;  font-size: 11px; }
-        .flake:nth-child(4) { left: 41%; animation-duration: 14s; font-size: 17px; }
-        .flake:nth-child(5) { left: 53%; animation-duration: 10s; font-size: 13px; }
-        .flake:nth-child(6) { left: 66%; animation-duration: 13s; font-size: 21px; }
-        .flake:nth-child(7) { left: 78%; animation-duration: 9s;  font-size: 15px; }
-        .flake:nth-child(8) { left: 91%; animation-duration: 11s; font-size: 18px; }
+        .flake:nth-child(2) { left: 18%; animation-duration: 12s; font-size: 25px; }
+        .flake:nth-child(3) { left: 29%; animation-duration: 8s;  font-size: 12px; }
+        .flake:nth-child(4) { left: 41%; animation-duration: 14s; font-size: 21px; }
+        .flake:nth-child(5) { left: 53%; animation-duration: 10s; font-size: 16px; }
+        .flake:nth-child(6) { left: 66%; animation-duration: 13s; font-size: 29px; }
+        .flake:nth-child(7) { left: 78%; animation-duration: 9s;  font-size: 18px; }
+        .flake:nth-child(8) { left: 91%; animation-duration: 11s; font-size: 24px; }
 
         .koch-flake {
             position: absolute;
@@ -376,7 +376,8 @@
 
             orders.forEach((order, i) => {
                 const flake = document.createElement("div");
-                const size = 24 + Math.random() * 25;
+                // Фрактальные снежинки: от небольших до 2.4 размера самой крупной обычной снежинки.
+                const size = 12 + Math.random() * 57;
                 flake.className = "koch-flake";
                 flake.style.left = (Math.random() * 96) + "%";
                 flake.style.setProperty("--size", size + "px");
