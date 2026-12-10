@@ -51,6 +51,8 @@
 </section></article>
 <a class="back" href="story.html">← Вернуться к рассказу Снегурочки</a></section></main>
 <script>
+let matchErrorTimeout;
+
 document.getElementById("match-tracks").addEventListener("click", function () {
     const rows = [
         { direction: document.getElementById("boots-direction").value, time: document.getElementById("boots-time").value },
@@ -68,6 +70,10 @@ document.getElementById("match-tracks").addEventListener("click", function () {
 
     if (!allSelected || !eachDirectionOnce || !eachTimeOnce) {
         error.style.display = "block";
+        clearTimeout(matchErrorTimeout);
+        matchErrorTimeout = setTimeout(function () {
+            error.style.display = "none";
+        }, 30000);
         return;
     }
 
