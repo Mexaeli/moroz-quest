@@ -69,9 +69,10 @@
 
   // Не позволяем кнопке браузера возвращать игрока на уже пройденные развилки.
   if (currentPage !== homePage) {
-    history.pushState({ winterQuestPage: currentPage }, "", window.location.href);
+    const currentUrl = window.location.href;
+    history.pushState({ winterQuestPage: currentPage }, "", currentUrl);
     window.addEventListener("popstate", function () {
-      history.pushState({ winterQuestPage: currentPage }, "", window.location.href);
+      history.pushState({ winterQuestPage: currentPage }, "", currentUrl);
     });
   }
 
