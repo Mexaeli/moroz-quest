@@ -97,6 +97,11 @@
     return;
   }
 
+  // Убираем старые ссылки на главную: вместо них остаётся единая кнопка сброса справа.
+  document.querySelectorAll('a[href="index.html"], a[href="./index.html"], a[href="/moroz-quest/"]').forEach(function (link) {
+    link.remove();
+  });
+
   const style = document.createElement("style");
   style.textContent = `
     .quest-reset-button {
@@ -127,7 +132,6 @@
       border-radius: 3px; background: rgba(20,30,46,.85); color: #f4f0e6;
       font: 15px Georgia, "Times New Roman", serif; cursor: pointer;
     }
-    .quest-reset-actions button:first-child { background: linear-gradient(135deg,#d8b76a,#b88d3e); color: #101b2d; }
     .quest-reset-actions button:hover { filter: brightness(1.12); }
     @media (max-width: 480px) {
       .quest-reset-button { right: 10px; bottom: 10px; font-size: 11px; padding: 7px 9px; }
