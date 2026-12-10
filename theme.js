@@ -61,3 +61,119 @@
     snow.appendChild(flake);
   });
 })();
+
+/* Управление прогрессом и возвратом к началу истории. */
+(function () {
+  const homePage = "index.html";
+  const currentPage = (window.location.pathname.split("/").pop() || homePage).toLowerCase();
+
+  // Не позволяем кнопке браузера возвращать игрока на уже пройденные развилки.
+  if (currentPage !== homePage) {
+    history.pushState({ winterQuestPage: currentPage }, "", window.location.href);
+    window.addEventListener("popstate", function () {
+      history.pushState({ winterQuestPage: currentPage }, "", window.location.href);
+    });
+  }
+
+  // После выбора на странице рассказа альтернативная ветка становится недоступной.
+  const chosenPath = localStorage.getItem("investigationPath");
+  if (currentPage === "story.html" && (chosenPath === "tracks" || chosenPath === "animals")) {
+    document.querySelectorAll(".choices .choice").forEach(function (link) {
+      const isTracks = link.getAttribute("href") === "investigation.html";
+      const isAnimals = link.getAttribute("href") === "animals.html";
+      if ((chosenPath === "tracks" && isAnimals) || (chosenPath === "animals" && isTracks)) {
+        link.hidden = true;
+      }
+    });
+  }
+
+  // Если выбран путь через зверей, нельзя открыть ветку осмотра места пропажи напрямую.
+  if (
+    localStorage.getItem("investigationPath") === "animals" &&
+    ["investigation.html", "tracks_result.html", "tracks_wrong.html", "trail.html"].includes(currentPage)
+  ) {
+    window.location.replace("animals.html");
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .quest-reset-button {
+      position: fixed; right: 18px; bottom: 16px; z-index: 10000;
+      padding: 8px 12px; border: 1px solid rgba(216,183,106,.55);
+      border-radius: 3px; background: rgba(5,9,28,.82); color: #c9d5e5;
+      font: 12px Georgia, "Times New Roman", serif; letter-spacing: .2px;
+      cursor: pointer; opacity: .82; transition: .2s;
+    }
+    .quest-reset-button:hover { opacity: 1; color: #f0d58a; border-color: #d8b76a; }
+    .quest-reset-backdrop {
+      position: fixed; inset: 0; z-index: 10001; display: flex;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(0,0,0,.72);
+    }
+    .quest-reset-dialog {
+      width: min(440px, 100%); padding: 28px 24px;
+      border: 1px solid rgba(216,183,106,.75); border-radius: 5px;
+      background: radial-gradient(circle at 50% 0%, #263b59, #090f2b 75%);
+      box-shadow: 0 18px 60px rgba(0,0,0,.5); text-align: center;
+      color: #f2eee8; font-family: Georgia, "Times New Roman", serif;
+    }
+    .quest-reset-dialog h2 { margin: 0 0 14px; color: #d8b76a; font-size: 23px; font-weight: normal; }
+    .quest-reset-dialog p { margin: 0; color: #d8e0ea; font-size: 16px; line-height: 1.6; }
+    .quest-reset-actions { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+    .quest-reset-actions button {
+      min-width: 90px; padding: 10px 20px; border: 1px solid #d8b76a;
+      border-radius: 3px; background: rgba(20,30,46,.85); color: #f4f0e6;
+      font: 15px Georgia, "Times New Roman", serif; cursor: pointer;
+    }
+    .quest-reset-actions button:first-child { background: linear-gradient(135deg,#d8b76a,#b88d3e); color: #101b2d; }
+    .quest-reset-actions button:hover { filter: brightness(1.12); }
+    @media (max-width: 480px) {
+      .quest-reset-button { right: 10px; bottom: 10px; font-size: 11px; padding: 7px 9px; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  function showResetWarning() {
+    if (document.querySelector(".quest-reset-backdrop")) return;
+    const backdrop = document.createElement("div");
+    backdrop.className = "quest-reset-backdrop";
+    backdrop.innerHTML = `
+      <section class="quest-reset-dialog" role="dialog" aria-modal="true" aria-labelledby="quest-reset-title">
+        <h2 id="quest-reset-title">Вернуться к началу истории?</h2>
+        <p>Если вернуться к началу, весь накопленный прогресс будет сброшен. Вы уверены, что хотите начать сначала?</p>
+        <div class="quest-reset-actions">
+          <button type="button" data-reset-confirm>Да</button>
+          <button type="button" data-reset-cancel>Нет</button>
+        </div>
+      </section>
+    `;
+    document.body.appendChild(backdrop);
+    backdrop.querySelector("[data-reset-cancel]").addEventListener("click", function () {
+      backdrop.remove();
+    });
+    backdrop.querySelector("[data-reset-confirm]").addEventListener("click", function () {
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.href = homePage;
+    });
+    backdrop.addEventListener("click", function (event) {
+      if (event.target === backdrop) backdrop.remove();
+    });
+  }
+
+  const resetButton = document.createElement("button");
+  resetButton.type = "button";
+  resetButton.className = "quest-reset-button";
+  resetButton.textContent = "Вернуться к началу истории";
+  resetButton.addEventListener("click", showResetWarning);
+  document.body.appendChild(resetButton);
+
+  // Старые ссылки на главную также требуют подтверждения и сбрасывают прогресс.
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href="index.html"], a[href="./index.html"], a[href="/moroz-quest/"]');
+    if (!link) return;
+    event.preventDefault();
+    showResetWarning();
+  });
+})();
