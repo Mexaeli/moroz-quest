@@ -34,9 +34,10 @@
             opacity: 0.8;
             background-image:
                 radial-gradient(circle, white 1px, transparent 1px),
-                radial-gradient(circle, white 1px, transparent 1px);
-            background-size: 90px 90px, 137px 137px;
-            background-position: 10px 20px, 50px 70px;
+                radial-gradient(circle, white 1px, transparent 1px),
+                radial-gradient(circle, rgba(185, 165, 232, 0.75) 1px, transparent 1.5px);
+            background-size: 90px 90px, 137px 137px, 173px 173px;
+            background-position: 10px 20px, 50px 70px, 85px 35px;
         }
 
         /* Снег */
@@ -63,6 +64,13 @@
         .flake:nth-child(6) { left: 66%; animation-duration: 13s; font-size: 21px; }
         .flake:nth-child(7) { left: 78%; animation-duration: 9s;  font-size: 15px; }
         .flake:nth-child(8) { left: 91%; animation-duration: 11s; font-size: 18px; }
+
+        /* Лавандовые акценты */
+        .flake:nth-child(2),
+        .flake:nth-child(6) {
+            color: #b9a5e8;
+            text-shadow: 0 0 12px rgba(185, 165, 232, 0.35);
+        }
 
         @keyframes fall {
             0% {
