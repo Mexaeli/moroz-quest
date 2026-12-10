@@ -75,7 +75,15 @@ function addChoice(title, description, href) {
 addParagraph("Ты внимательно изучаешь все следы, сопоставляешь подсказки и наконец восстанавливаешь картину произошедшего.");
 addParagraph("Теперь всё становится ясно: следы сапожек принадлежат самой Снегурочке — она приходила к дубу совсем недавно. Звериные следы оставили её лесные помощники. А вот отпечатки валенок вызывают подозрение. Похоже, именно их оставил тот, кто похитил подарок!");
 addParagraph("Теперь ты можешь отправиться по следам валенок и попытаться выследить таинственного незнакомца.");
-addChoice("Отправиться по следам", "Проследить за отпечатками валенок и попытаться догнать незнакомца.", localStorage.getItem("tracksAnswerCorrect") === "true" ? "trail.html" : "tracks_wrong.html");
+const tracksSolvedCorrectly = localStorage.getItem("tracksAnswerCorrect") === "true";
+const hasVisitedAnimals = localStorage.getItem("visitedAnimals") === "true";
+const tracksDestination = tracksSolvedCorrectly
+    ? "trail.html"
+    : hasVisitedAnimals
+        ? "bear_den.html"
+        : "animals.html";
+
+addChoice("Отправиться по следам", "Проследить за отпечатками валенок и попытаться догнать незнакомца.", tracksDestination);
 
 if (localStorage.getItem("visitedAnimals") === "true") {
     addChoice("Отправиться к Василисе Премудрой", "Обратиться к знатоку леса, чтобы она помогла связать воедино найденные зацепки.", "vasilisa.html");
