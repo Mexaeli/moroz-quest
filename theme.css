@@ -75,13 +75,13 @@ main, .screen, .content { position: relative; z-index: 2; }
   border-color: rgba(243,174,52,.42) !important;
   box-shadow: 0 12px 38px rgba(0,0,0,.2);
 }
-button, .start-button, .story-button, .send-button, .retry-button, .match-button, .choice {
+button, .start-button, .story-button, .send-button, .retry-button, .match-button, .choice, .talk-button {
   border-color: var(--winter-gold) !important;
 }
-.start-button, .story-button, .send-button, .retry-button, .match-button, .choice {
+.start-button, .story-button, .send-button, .retry-button, .match-button, .choice, .talk-button {
   background-color: rgba(13,24,55,.86);
 }
-.start-button:hover, .story-button:hover, .send-button:hover, .retry-button:hover, .match-button:hover, .choice:hover {
+.start-button:hover, .story-button:hover, .send-button:hover, .retry-button:hover, .match-button:hover, .choice:hover, .talk-button:hover {
   background-color: rgba(243,174,52,.16);
   box-shadow: 0 8px 30px rgba(243,174,52,.15);
 }
