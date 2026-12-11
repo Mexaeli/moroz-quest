@@ -92,7 +92,7 @@
   // Сам осмотр места пропажи остаётся доступен со страницы Ворона.
   if (
     localStorage.getItem("investigationPath") === "animals" &&
-    ["tracks_result.html", "tracks_wrong.html", "trail.html"].includes(currentPage)
+    ["tracks_wrong.html", "trail.html"].includes(currentPage)
   ) {
     window.location.replace("animals.html");
     return;
