@@ -67,7 +67,7 @@
                     <p>Водяной хитро улыбается и потирает руки.</p>
                     <p>— Поможете мне разобраться с расчётами — покажу дорогу к замку. Ну что, согласны?</p>
                     <p>Вы соглашаетесь и слушаете в чём дело.</p>
-                    <p>Мне нужно заплатить 66 прислужникам. Кощей на это дело выделил 500 монет и сказал, что деньги нужно распределить между всеми отрядами поровну, без остатка. Но если в каком-нибудь отряде после распределения денег между прислужниками останутся лишние монеты, я могу оставить их себе!</p>
+                    <p>Мне нужно заплатить 66 прислужникам. Кощей на это дело выделил 100 монет и сказал, что деньги нужно распределить между всеми отрядами поровну, без остатка. Но если в каком-нибудь отряде после распределения денег между прислужниками останутся лишние монеты, я могу оставить их себе!</p>
                     <p>Так вот в чём хитрость: я могу сформировать сколько угодно отрядов и распределить прислужников между ними как угодно, лишь бы мне досталось побольше денег.</p>
                     <p>Помоги мне придумать, на сколько и какие отряды их разделить, чтобы я смог забрать себе как можно больше!</p>
                 <form class="task" id="watermanAnswerForm">
@@ -75,6 +75,12 @@
                     <input class="answer-input" id="watermanAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ в монетах" required>
                     <button class="check-button" type="submit">Ответить</button>
                     <div class="answer-feedback" id="watermanFeedback" role="status" aria-live="polite"></div>
+                </form>
+                <form class="task" id="squadAnswerForm" hidden>
+                    <p>62 монеты - здорово, а на сколько отрядов мне нужно разделить подчиненных?</p>
+                    <input class="answer-input" id="squadAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Количество отрядов" required>
+                    <button class="check-button" type="submit">Ответить</button>
+                    <div class="answer-feedback" id="squadFeedback" role="status" aria-live="polite"></div>
                 </form>
                 </div>
             </div>
@@ -85,15 +91,46 @@
         const watermanForm = document.getElementById("watermanAnswerForm");
         const watermanAnswer = document.getElementById("watermanAnswer");
         const watermanFeedback = document.getElementById("watermanFeedback");
+        const squadForm = document.getElementById("squadAnswerForm");
+        const squadAnswer = document.getElementById("squadAnswer");
+        const squadFeedback = document.getElementById("squadFeedback");
+        const retryText = "кажется в твоих расчётах какая-то ошибка, нужно подумать еще и попробуй ответить позже";
+        let watermanLocked = false;
+        let watermanLockTimer;
+
+        function showWatermanError() {
+            watermanLocked = true;
+            watermanFeedback.textContent = retryText;
+            watermanFeedback.style.color = "#ffd08a";
+            clearTimeout(watermanLockTimer);
+            watermanLockTimer = setTimeout(function() {
+                watermanFeedback.textContent = "";
+                watermanLocked = false;
+            }, 30000);
+        }
 
         watermanForm.addEventListener("submit", function(event) {
             event.preventDefault();
-            if (watermanAnswer.value.trim() !== "" && /^\\d+$/.test(watermanAnswer.value.trim()) && Number(watermanAnswer.value) === 62) {
-                watermanFeedback.textContent = "Верно!";
-                watermanFeedback.style.color = "#a9dfb0";
+            if (watermanLocked) return;
+
+            const value = watermanAnswer.value.trim();
+            if (/^\\d+$/.test(value) && Number(value) === 62) {
+                watermanForm.hidden = true;
+                squadForm.hidden = false;
             } else {
-                watermanFeedback.textContent = "Попробуй ещё раз.";
-                watermanFeedback.style.color = "#ffd08a";
+                showWatermanError();
+            }
+        });
+
+        squadForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            const value = squadAnswer.value.trim();
+            if (/^\\d+$/.test(value) && Number(value) === 4) {
+                squadFeedback.textContent = "Верно!";
+                squadFeedback.style.color = "#a9dfb0";
+            } else {
+                squadFeedback.textContent = retryText;
+                squadFeedback.style.color = "#ffd08a";
             }
         });
     </script>
