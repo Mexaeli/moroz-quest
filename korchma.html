@@ -95,7 +95,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 localStorage.setItem("visitedInn", "true");
 const visitedRaven = localStorage.getItem("visitedRaven") === "true";
 const visitedAnimals = localStorage.getItem("visitedAnimals") === "true";
-const showRavenVersion = visitedRaven && visitedAnimals;
+const showRavenVersion = visitedRaven;
 const showMinersVersion = !visitedRaven && !visitedAnimals;
 const showFallbackVersion = !showRavenVersion && !showMinersVersion;
 document.getElementById("raven-version").hidden = !showRavenVersion;
