@@ -23,6 +23,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .password-entry{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:20px}
 .password-entry input{width:min(280px,100%);padding:13px 15px;border:1px solid rgba(243,174,52,.55);border-radius:3px;background:#101b2d;color:#f4f0e6;font:18px Georgia,serif;text-align:center}
 .password-entry button{width:fit-content;max-width:100%;margin:0;padding:14px 34px;font-size:16px;letter-spacing:1.5px}
+.password-error{max-width:620px;margin:0!important;color:#f3ae34;text-align:center;font-size:16px;line-height:1.5}
+.password-error[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -50,10 +52,18 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <div class="password-entry">
 <input id="password" name="password" type="text" inputmode="numeric" autocomplete="off" aria-label="Введите пароль" placeholder="Введите пароль">
 <button class="match-button" type="button" id="name-password">Назвать пароль</button>
+<p class="password-error" id="password-error" role="status" aria-live="polite" hidden>Кажется это точно не пароль и такое говорить Троллю не следует, нужно подумать еще</p>
 </div>
 </div>
 </article>
 </section></main>
 <script src="theme.js"></script>
+<script>
+document.getElementById("name-password").addEventListener("click", function () {
+  const password = document.getElementById("password").value;
+  const isValid = /^\d+$/.test(password) && password.includes("7") && !password.includes("5");
+  document.getElementById("password-error").hidden = isValid;
+});
+</script>
 </body>
 </html>
