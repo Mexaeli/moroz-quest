@@ -33,6 +33,12 @@
         .letter { padding: clamp(26px, 5vw, 48px); border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.72); box-shadow: 0 18px 60px rgba(0,0,0,.22); text-align: left; }
         .message { color: #e3e9f0; font-size: clamp(19px, 3vw, 22px); line-height: 1.85; }
         .message p + p { margin-top: 18px; }
+        .task { margin: 28px auto 0; max-width: 620px; text-align: center; }
+        .task p { margin: 0 0 16px; line-height: 1.5; }
+        .answer-input { width: min(240px, 100%); padding: 12px 14px; border: 1px solid #b9c7d8; border-radius: 3px; background: rgba(4,11,20,.65); color: #f4f0e6; font: 18px Georgia, serif; text-align: center; }
+        .check-button { display: block; margin: 14px auto 0; }
+        .answer-feedback { min-height: 26px; margin-top: 12px; color: #ffd08a; font-size: 16px; }
+
     </style>
     <link rel="stylesheet" href="theme.css">
 </head>
@@ -64,10 +70,33 @@
                     <p>Мне нужно заплатить 66 прислужникам. Кощей на это дело выделил 500 монет и сказал, что деньги нужно распределить между всеми отрядами поровну, без остатка. Но если в каком-нибудь отряде после распределения денег между прислужниками останутся лишние монеты, я могу оставить их себе!</p>
                     <p>Так вот в чём хитрость: я могу сформировать сколько угодно отрядов и распределить прислужников между ними как угодно, лишь бы мне досталось побольше денег.</p>
                     <p>Помоги мне придумать, на сколько и какие отряды их разделить, чтобы я смог забрать себе как можно больше!</p>
+                <form class="task" id="watermanAnswerForm">
+                    <p>Ну сколько максимум я смог оставить монет себе?</p>
+                    <input class="answer-input" id="watermanAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Ответ в монетах" required>
+                    <button class="check-button" type="submit">Ответить</button>
+                    <div class="answer-feedback" id="watermanFeedback" role="status" aria-live="polite"></div>
+                </form>
                 </div>
             </div>
         </section>
     </main>
+
+    <script>
+        const watermanForm = document.getElementById("watermanAnswerForm");
+        const watermanAnswer = document.getElementById("watermanAnswer");
+        const watermanFeedback = document.getElementById("watermanFeedback");
+
+        watermanForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            if (watermanAnswer.value.trim() !== "" && /^\\d+$/.test(watermanAnswer.value.trim()) && Number(watermanAnswer.value) === 62) {
+                watermanFeedback.textContent = "Верно!";
+                watermanFeedback.style.color = "#a9dfb0";
+            } else {
+                watermanFeedback.textContent = "Попробуй ещё раз.";
+                watermanFeedback.style.color = "#ffd08a";
+            }
+        });
+    </script>
     <script src="theme.js"></script>
 </body>
 </html>
