@@ -88,8 +88,8 @@ if (localStorage.getItem(passwordStateKey) === "true") {
 }
 
 document.getElementById("name-password").addEventListener("click", function () {
-  const password = document.getElementById("password").value;
-  const isValid = /^\d+$/.test(password) && password.includes("7") && !password.includes("5");
+  const password = document.getElementById("password").value.trim();
+  const isValid = password === "2497";
 
   passwordError.hidden = isValid;
   passwordSuccess.hidden = !isValid;
