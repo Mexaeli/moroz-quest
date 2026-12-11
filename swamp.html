@@ -82,7 +82,7 @@
                     <button class="check-button" type="submit">Ответить</button>
                     <div class="answer-feedback" id="squadFeedback" role="status" aria-live="polite"></div>
                 </form>
-                <form class="task" id="distributionForm" hidden>
+                <form class="task" id="distributionForm" hidden novalidate>
                     <p>Так 62 монеты, 4 отряда и как же мне распределить прислужников по этим отрядам?</p>
                     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
                         <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Первый отряд" required>
@@ -91,6 +91,7 @@
                         <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Четвёртый отряд" required>
                     </div>
                     <button class="check-button" type="submit">Отправить</button>
+                    <div class="answer-feedback" id="distributionFeedback" role="status" aria-live="polite"></div>
                 </form>
                 </div>
             </div>
@@ -156,8 +157,34 @@
             }
         });
 
+        const distributionFeedback = document.getElementById("distributionFeedback");
+        let distributionLocked = false;
+        let distributionLockTimer;
+
         distributionForm.addEventListener("submit", function(event) {
             event.preventDefault();
+            if (distributionLocked) return;
+
+            const values = Array.from(distributionForm.querySelectorAll("input")).map(function(input) {
+                return input.value.trim();
+            });
+            const validNumbers = values.every(function(value) {
+                return /^\\d+$/.test(value);
+            });
+            const sortedValues = values.map(Number).sort(function(a, b) { return a - b; });
+
+            if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify([1, 13, 26, 26])) {
+                distributionForm.hidden = true;
+            } else {
+                distributionLocked = true;
+                distributionFeedback.textContent = retryText;
+                distributionFeedback.style.color = "#ffd08a";
+                clearTimeout(distributionLockTimer);
+                distributionLockTimer = setTimeout(function() {
+                    distributionFeedback.textContent = "";
+                    distributionLocked = false;
+                }, 30000);
+            }
         });
     </script>
     <script src="theme.js"></script>
