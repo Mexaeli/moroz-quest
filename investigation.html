@@ -84,11 +84,7 @@ document.getElementById("match-tracks").addEventListener("click", function () {
         rows[2].direction === "east" && rows[2].time === "this-morning" &&
         rows[3].direction === "west" && rows[3].time === "day-before-yesterday";
 
-    if (correct) {
-        localStorage.setItem("tracksAnswerCorrect", "true");
-    } else if (localStorage.getItem("tracksAnswerCorrect") !== "true") {
-        localStorage.setItem("tracksAnswerCorrect", "false");
-    }
+    localStorage.setItem("tracksAnswerCorrect", correct ? "true" : "false");
     window.location.href = "tracks_result.html";
 });
 </script>
