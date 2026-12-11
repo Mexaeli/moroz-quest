@@ -70,8 +70,13 @@ main, .screen, .content { position: relative; z-index: 2; }
 .ornament, .eyebrow, .gold { color: var(--winter-gold) !important; }
 .subtitle { color: #a9cbd4; }
 .description, .hint { color: var(--winter-muted); }
-/* Основной текст повествования — единый светлый оттенок на всех страницах. */
-.message { color: #e3e9f0; }
+/* Основной текст — как на странице с определением координат. */
+.message {
+  color: #e3e9f0 !important;
+  font-size: clamp(18px, 3vw, 21px) !important;
+  line-height: 1.75 !important;
+  text-align: left;
+}
 .line { background: linear-gradient(90deg, transparent, var(--winter-gold), transparent) !important; }
 .letter, .answer-panel {
   border-color: rgba(243,174,52,.42) !important;
