@@ -24,6 +24,10 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .choice{display:block;min-width:0;padding:20px;border:1px solid rgba(243,174,52,.45);border-radius:4px;background:rgba(4,11,20,.42);color:inherit;text-align:center;text-decoration:none;transition:border-color .2s,background .2s}
 .choice:hover{border-color:rgba(243,174,52,.9);background:rgba(243,174,52,.09)}
 .choice strong{display:block;color:#f3ae34;font-size:18px;font-weight:normal}
+.choices{display:grid;grid-template-columns:1fr;gap:16px;margin:24px auto 0;width:min(520px,100%)}
+.choice{display:block;min-width:0;padding:20px;border:1px solid rgba(243,174,52,.45);border-radius:4px;background:rgba(4,11,20,.42);color:inherit;text-align:center;text-decoration:none;transition:border-color .2s,background .2s}
+.choice:hover{border-color:rgba(243,174,52,.9);background:rgba(243,174,52,.09)}
+.choice strong{display:block;color:#f3ae34;font-size:18px;font-weight:normal}
 .choice p{margin-top:9px;color:#a9cbd4;font-size:15px;line-height:1.55}
 @media(max-width:760px){.choices{grid-template-columns:1fr}}
 </style>
@@ -57,14 +61,39 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </a>
 </nav>
 </div>
+<div id="animals-version" hidden>
+<div class="message">
+<p>После долгой дороги, продрогнув до костей и изрядно устав, вы наконец добираетесь до корчмы. Стоит лишь переступить порог, как вас окутывает приятное тепло. Пол устлан душистым сеном, а в небольшом помещении витает запах сушёных трав, смешанный с густым ароматом горячей еды, доносящимся с кухни.</p>
+<p>В корчме людно. За столами сидят мужики рабочего вида, а у входа сложены кирки и лопаты. Они шумно переговариваются, греются у очага и подкрепляются после долгой дороги. Хозяин корчмы, заметив вас, выходит навстречу.</p>
+<p>Вы решаете расспросить его и посетителей о подозрительном путнике: не встречался ли им человек в валенках, от которого пахло сыростью и плесенью? По вашим сведениям, он мог проходить здесь примерно день назад.</p>
+<p>Корчмарь лишь разводит руками:</p>
+<p class="quote">— Эх, мил человек, да тут разве разберёшь! По твоему описанию, все эти горняки — вылитые лиходеи!</p>
+<p>Вы решаете обратиться к самим горнякам. Поначалу те лишь пожимают плечами, но вскоре один из них вдруг хлопает себя по лбу:</p>
+<p class="quote">— Постойте-ка! А ведь вчера, когда мы только сюда прибыли, я и впрямь заметил странного человека. Держался особняком, с людьми почти не разговаривал. Ещё тогда показался мне подозрительным — в кромешной темноте сидел и книгу читал!</p>
+<p class="quote">— Да и разговорить его мы пытались, подумали, что из наших, — подхватывает другой. — Только он сразу угрожать начал! Говорил, что служит одной очень важной персоне и нам лучше не соваться куда не просят.</p>
+<p class="quote">— А мне он ещё в самом начале монету разменять попросил, — вспоминает третий горняк. — Я ему серебряную на медные обменял. Вот, кстати, одна из тех монет у меня сохранилась!</p>
+<p>Горняк протягивает вам небольшую медную монету. Вы внимательно рассматриваете её и вдруг замечаете на одной из сторон необычное изображение — коронованный череп.</p>
+<p>Вы замираете. Этот символ вам знаком! Корона и череп — знак самого Кощея Бессмертного. Похоже, загадочный незнакомец действительно служил ему.</p>
+<p>Кажется, вы наконец нашли настоящую зацепку.</p>
+</div>
+<nav class="choices" aria-label="Куда отправиться дальше">
+<a class="choice" href="koschei_path.html">
+<strong>Отправиться к замку Кощея</strong>
+</a>
+</nav>
+</div>
 <div id="default-version" class="message">Корчма «На перепутье»</div>
 </article>
 </section></main>
 <script>
 localStorage.setItem("visitedInn", "true");
 const visitedRaven = localStorage.getItem("visitedRaven") === "true";
-document.getElementById("raven-version").hidden = !visitedRaven;
-document.getElementById("default-version").hidden = visitedRaven;
+const visitedAnimals = localStorage.getItem("visitedAnimals") === "true";
+const showRavenVersion = visitedRaven;
+const showAnimalsVersion = !visitedRaven && visitedAnimals;
+document.getElementById("raven-version").hidden = !showRavenVersion;
+document.getElementById("animals-version").hidden = !showAnimalsVersion;
+document.getElementById("default-version").hidden = showRavenVersion || showAnimalsVersion;
 </script>
 <script src="theme.js"></script>
 </body>
