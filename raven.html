@@ -78,7 +78,14 @@ const investigationChoice = document.querySelector('.choices a[href="investigati
 const trailChoice = document.querySelector('.choices a[href="trail.html"]');
 
 investigationChoice.hidden = visitedInvestigation;
-trailChoice.hidden = !visitedInvestigation || visitedTrail;
+const followedTracksFromResult = localStorage.getItem("followedTracksFromResult") === "true";
+trailChoice.hidden = !visitedInvestigation || visitedTrail || followedTracksFromResult;
+
+if (!followedTracksFromResult) {
+    trailChoice.href = localStorage.getItem("tracksAnswerCorrect") === "true"
+        ? "trail.html"
+        : "bear_den.html";
+}
 
 const choices = document.querySelector(".choices");
 const visibleChoicesCount = [...choices.querySelectorAll(".choice")].filter(choice => !choice.hidden).length;
