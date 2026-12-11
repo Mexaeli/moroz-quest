@@ -114,7 +114,7 @@
             if (watermanLocked) return;
 
             const value = watermanAnswer.value.trim();
-            if (/^\\d+$/.test(value) && Number(value) === 62) {
+            if (/^\d+$/.test(value) && Number(value) === 62) {
                 watermanForm.hidden = true;
                 squadForm.hidden = false;
             } else {
@@ -125,7 +125,7 @@
         squadForm.addEventListener("submit", function(event) {
             event.preventDefault();
             const value = squadAnswer.value.trim();
-            if (/^\\d+$/.test(value) && Number(value) === 4) {
+            if (/^\d+$/.test(value) && Number(value) === 4) {
                 squadFeedback.textContent = "Верно!";
                 squadFeedback.style.color = "#a9dfb0";
             } else {
