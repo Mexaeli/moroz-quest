@@ -143,3 +143,8 @@ h1, h1 .gold, .gold { color: var(--winter-gold) !important; }
 .subtitle, .eyebrow {
   color: #a9cbd4 !important;
 }
+
+/* Единая гарнитура для всего текста и элементов управления на страницах квеста. */
+body, body * {
+  font-family: Georgia, "Times New Roman", serif !important;
+}
