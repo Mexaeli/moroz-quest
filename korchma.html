@@ -30,6 +30,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .choice strong{display:block;color:#f3ae34;font-size:18px;font-weight:normal}
 .choice p{margin-top:9px;color:#a9cbd4;font-size:15px;line-height:1.55}
 @media(max-width:760px){.choices{grid-template-columns:1fr}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -61,7 +62,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </a>
 </nav>
 </div>
-<div id="animals-version" hidden>
+<div id="miners-version" hidden>
 <div class="message">
 <p>После долгой дороги, продрогнув до костей и изрядно устав, вы наконец добираетесь до корчмы. Стоит лишь переступить порог, как вас окутывает приятное тепло. Пол устлан душистым сеном, а в небольшом помещении витает запах сушёных трав, смешанный с густым ароматом горячей еды, доносящимся с кухни.</p>
 <p>В корчме людно. За столами сидят мужики рабочего вида, а у входа сложены кирки и лопаты. Они шумно переговариваются, греются у очага и подкрепляются после долгой дороги. Хозяин корчмы, заметив вас, выходит навстречу.</p>
@@ -82,18 +83,24 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </a>
 </nav>
 </div>
-<div id="default-version" class="message">Корчма «На перепутье»</div>
+<div id="default-version" class="message" hidden>
+<p>Вы оглядываете корчму, но пока не знаете, с чего начать расспросы.</p>
+<nav class="choices" aria-label="Куда отправиться дальше">
+<a class="choice" href="vasilisa.html"><strong>Отправиться к Василисе Премудрой</strong><p>Найти Василису и попросить её помочь разобраться в собранных зацепках.</p></a>
+</nav>
+</div>
 </article>
 </section></main>
 <script>
 localStorage.setItem("visitedInn", "true");
 const visitedRaven = localStorage.getItem("visitedRaven") === "true";
 const visitedAnimals = localStorage.getItem("visitedAnimals") === "true";
-const showRavenVersion = visitedRaven;
-const showAnimalsVersion = !visitedRaven && visitedAnimals;
+const showRavenVersion = visitedRaven && visitedAnimals;
+const showMinersVersion = !visitedRaven && !visitedAnimals;
+const showFallbackVersion = !showRavenVersion && !showMinersVersion;
 document.getElementById("raven-version").hidden = !showRavenVersion;
-document.getElementById("animals-version").hidden = !showAnimalsVersion;
-document.getElementById("default-version").hidden = showRavenVersion || showAnimalsVersion;
+document.getElementById("miners-version").hidden = !showMinersVersion;
+document.getElementById("default-version").hidden = !showFallbackVersion;
 </script>
 <script src="theme.js"></script>
 </body>
