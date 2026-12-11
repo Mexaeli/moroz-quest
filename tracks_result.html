@@ -69,6 +69,11 @@ function addChoice(title, description, href) {
     const detail = document.createElement("p");
     detail.textContent = description;
     link.append(heading, detail);
+    if (title === "Отправиться по следам") {
+        link.addEventListener("click", function () {
+            localStorage.setItem("followedTracksFromResult", "true");
+        });
+    }
     choices.appendChild(link);
 }
 
