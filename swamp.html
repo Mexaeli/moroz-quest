@@ -77,10 +77,20 @@
                     <div class="answer-feedback" id="watermanFeedback" role="status" aria-live="polite"></div>
                 </form>
                 <form class="task" id="squadAnswerForm" hidden>
-                    <p>62 монеты - здорово, а на сколько отрядов мне нужно разделить подчиненных?</p>
+                    <p id="squadQuestion">62 монеты - здорово, а на сколько отрядов мне нужно разделить подчиненных?</p>
                     <input class="answer-input" id="squadAnswer" type="text" inputmode="numeric" autocomplete="off" aria-label="Количество отрядов" required>
                     <button class="check-button" type="submit">Ответить</button>
                     <div class="answer-feedback" id="squadFeedback" role="status" aria-live="polite"></div>
+                </form>
+                <form class="task" id="distributionForm" hidden>
+                    <p>Так 62 монеты, 4 отряда и как же мне распределить прислужников по этим отрядам?</p>
+                    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+                        <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Первый отряд" required>
+                        <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Второй отряд" required>
+                        <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Третий отряд" required>
+                        <input class="answer-input" style="width:min(120px,45%);" type="text" inputmode="numeric" aria-label="Четвёртый отряд" required>
+                    </div>
+                    <button class="check-button" type="submit">Отправить</button>
                 </form>
                 </div>
             </div>
@@ -94,9 +104,13 @@
         const squadForm = document.getElementById("squadAnswerForm");
         const squadAnswer = document.getElementById("squadAnswer");
         const squadFeedback = document.getElementById("squadFeedback");
+        const squadQuestion = document.getElementById("squadQuestion");
+        const distributionForm = document.getElementById("distributionForm");
         const retryText = "кажется в твоих расчётах какая-то ошибка, нужно подумать еще и попробуй ответить позже";
         let watermanLocked = false;
         let watermanLockTimer;
+        let squadLocked = false;
+        let squadLockTimer;
 
         function showWatermanError() {
             watermanLocked = true;
@@ -124,14 +138,26 @@
 
         squadForm.addEventListener("submit", function(event) {
             event.preventDefault();
+            if (squadLocked) return;
+
             const value = squadAnswer.value.trim();
             if (/^\d+$/.test(value) && Number(value) === 4) {
-                squadFeedback.textContent = "Верно!";
-                squadFeedback.style.color = "#a9dfb0";
+                squadForm.hidden = true;
+                distributionForm.hidden = false;
             } else {
+                squadLocked = true;
                 squadFeedback.textContent = retryText;
                 squadFeedback.style.color = "#ffd08a";
+                clearTimeout(squadLockTimer);
+                squadLockTimer = setTimeout(function() {
+                    squadFeedback.textContent = "";
+                    squadLocked = false;
+                }, 30000);
             }
+        });
+
+        distributionForm.addEventListener("submit", function(event) {
+            event.preventDefault();
         });
     </script>
     <script src="theme.js"></script>
