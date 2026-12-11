@@ -88,10 +88,11 @@
     });
   }
 
-  // Если выбран путь через зверей, нельзя открыть ветку осмотра места пропажи напрямую.
+  // Если выбран путь через зверей, нельзя продолжить маршрут по следам напрямую.
+  // Сам осмотр места пропажи остаётся доступен со страницы Ворона.
   if (
     localStorage.getItem("investigationPath") === "animals" &&
-    ["investigation.html", "tracks_result.html", "tracks_wrong.html", "trail.html"].includes(currentPage)
+    ["tracks_result.html", "tracks_wrong.html", "trail.html"].includes(currentPage)
   ) {
     window.location.replace("animals.html");
     return;
