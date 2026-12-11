@@ -72,12 +72,32 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </section></main>
 <script src="theme.js"></script>
 <script>
+const passwordStateKey = "koscheiPasswordAccepted";
+const passwordEntry = document.querySelector(".password-entry");
+const passwordSuccess = document.getElementById("password-success");
+const passwordError = document.getElementById("password-error");
+
+function showPasswordAcceptedState() {
+  passwordEntry.hidden = true;
+  passwordError.hidden = true;
+  passwordSuccess.hidden = false;
+}
+
+if (localStorage.getItem(passwordStateKey) === "true") {
+  showPasswordAcceptedState();
+}
+
 document.getElementById("name-password").addEventListener("click", function () {
   const password = document.getElementById("password").value;
-  const isValid = /^\d+$/.test(password) && password.includes("7") && !password.includes("5");
-  document.getElementById("password-error").hidden = isValid;
-  document.getElementById("password-success").hidden = !isValid;
-  document.querySelector(".password-entry").hidden = isValid;
+  const isValid = /^\\d+$/.test(password) && password.includes("7") && !password.includes("5");
+
+  passwordError.hidden = isValid;
+  passwordSuccess.hidden = !isValid;
+
+  if (isValid) {
+    localStorage.setItem(passwordStateKey, "true");
+    showPasswordAcceptedState();
+  }
 });
 </script>
 </body>
