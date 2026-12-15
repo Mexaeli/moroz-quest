@@ -169,6 +169,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       draw();
       setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
       document.getElementById("next-scene").hidden = false;
+      document.querySelector(".puzzle-actions").hidden = true;
       return;
     }
     setStatus("Перелито " + transferred + (transferred === 1 ? " напёрсток." : transferred < 5 ? " напёрстка." : " напёрстков.") + " Выберите следующую колбу-источник.");
@@ -180,6 +181,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     selected = null;
     completed = false;
     document.getElementById("next-scene").hidden = true;
+    document.querySelector(".puzzle-actions").hidden = false;
     draw();
     setStatus("Задача начата заново. Выберите колбу, из которой будете переливать зелье.");
   });
