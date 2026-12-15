@@ -16,6 +16,8 @@ main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:cente
 h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bottom:24px;text-align:center}
 .line{width:160px;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#f3ae34,transparent)}
 .letter{padding:clamp(25px,5vw,46px);border:1px solid rgba(243,174,52,.55);border-radius:4px;background:rgba(10,19,32,.76);box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.next-scene{margin-top:28px}
+.next-scene[hidden]{display:none}
 .message{color:#e3e9f0;font-size:clamp(18px,2.6vw,21px);line-height:1.8;text-align:left}
 
 .message p+p{margin-top:17px}
@@ -96,6 +98,11 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <p class="pour-help">За один раз можно перелить зелье только до тех пор, пока исходная колба не опустеет или принимающая не наполнится.</p>
 <div class="puzzle-actions"><button class="puzzle-button" id="reset-puzzle" type="button">Начать заново</button></div>
 </section>
+<article class="letter next-scene" id="next-scene" hidden>
+<div class="message">
+<p>Вы справились и зовёте Василису Премудрую.</p>
+</div>
+</article>
 </section>
 </main>
 <script>
@@ -160,7 +167,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     if (amounts[2] === 3 && amounts[3] === 3) {
       completed = true;
       draw();
-      setStatus("Прекрасно! В каждой маленькой колбе ровно по три напёрстка зелья. Василиса довольно улыбается: ты справился с её задачей!", true);
+      setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
+      document.getElementById("next-scene").hidden = false;
       return;
     }
     setStatus("Перелито " + transferred + (transferred === 1 ? " напёрсток." : transferred < 5 ? " напёрстка." : " напёрстков.") + " Выберите следующую колбу-источник.");
@@ -171,6 +179,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     amounts = [...initial];
     selected = null;
     completed = false;
+    document.getElementById("next-scene").hidden = true;
     draw();
     setStatus("Задача начата заново. Выберите колбу, из которой будете переливать зелье.");
   });
