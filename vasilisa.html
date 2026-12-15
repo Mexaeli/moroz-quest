@@ -125,6 +125,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       nextScene.hidden = false;
       puzzleActions.hidden = true;
       setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
+      document.getElementById("puzzle-title").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   } catch (error) {
     // Если хранилище недоступно, задача всё равно работает в обычном режиме.
@@ -185,6 +186,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
       nextScene.hidden = false;
       puzzleActions.hidden = true;
+      document.getElementById("puzzle-title").scrollIntoView({ behavior: "smooth", block: "start" });
       try {
         localStorage.setItem(progressKey, "true");
       } catch (error) {
