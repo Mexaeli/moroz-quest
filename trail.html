@@ -24,7 +24,13 @@ main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:cente
 .answer-input{width:min(240px,100%);padding:12px 14px;border:1px solid #b9c7d8;border-radius:3px;background:rgba(4,11,20,.65);color:#f4f0e6;font:18px Georgia,serif;text-align:center}
 .check-button{display:block;margin:14px auto 0}
 .error-message{min-height:26px;margin-top:12px;color:#ffd08a;font-size:16px}
-@media(max-width:600px){.message{font-size:18px}.letter{padding:24px 20px}}</style>
+.route-task{max-width:760px;margin:28px 0 0;text-align:left;font-size:clamp(18px,2.6vw,21px);line-height:1.9;color:#e3e9f0}
+.route-task p{margin:0 0 16px}
+.route-select{display:inline-block;max-width:100%;margin:4px 2px;padding:7px 30px 7px 10px;border:1px solid rgba(243,174,52,.65);border-radius:3px;background:#101b2d;color:#f4f0e6;font:inherit;font-size:.88em;vertical-align:baseline}
+.route-select:focus{outline:2px solid #f3ae34;outline-offset:2px}
+.route-submit{display:block;margin:22px 0 0}
+.route-error{min-height:26px;margin-top:12px;color:#ffd08a;font-size:16px;line-height:1.5}
+@media(max-width:600px){.message{font-size:18px}.letter{padding:24px 20px}.route-task{font-size:18px}.route-select{font-size:16px}}</style>
     <link rel="stylesheet" href="theme.css">
 </head>
 <body>
@@ -46,25 +52,79 @@ main{position:relative;z-index:1;min-height:100vh;display:flex;align-items:cente
 <p>Все эти промежутки времени указаны для кратчайшего пути по кольцевой дороге.</p>
 <p>Теперь Вам предстоит разобраться, как расположены эти места, и решить, в каком порядке их лучше посетить, чтобы проверить все три и потратить на дорогу как можно меньше времени!</p>
 </div>
+<form class="route-task" id="routeForm">
+<p>Просчитывая кратчайший путь, вы понимаете, что от развилки вы направитесь сначала к
+<select class="route-select" id="place1" aria-label="Первое место" required>
+<option value="">выберите место</option>
+<option value="tavern">Корчме «На распутье»</option>
+<option value="tower">Сказочному терему</option>
+<option value="hut">Заброшенной избе</option>
+</select>
+так как это займёт
+<select class="route-select" id="time1" aria-label="Время пути до первого места" required>
+<option value="">выберите время</option>
+<option>1 час</option><option>1 час 30 минут</option><option>2 часа</option><option>2 часа 30 минут</option><option>3 часа</option><option>3 часа 30 минут</option><option>4 часа</option><option>4 часа 30 минут</option><option>5 часов</option><option>5 часов 30 минут</option><option>6 часов</option>
+</select>.
+</p>
+<p>После вы направитесь
+<select class="route-select" id="place2" aria-label="Второе место" required>
+<option value="">выберите место</option>
+<option value="tavern">Корчме «На распутье»</option>
+<option value="tower">Сказочному терему</option>
+<option value="hut">Заброшенной избе</option>
+</select>,
+и на эту дорогу уйдёт
+<select class="route-select" id="time2" aria-label="Время пути до второго места" required>
+<option value="">выберите время</option>
+<option>1 час</option><option>1 час 30 минут</option><option>2 часа</option><option>2 часа 30 минут</option><option>3 часа</option><option>3 часа 30 минут</option><option>4 часа</option><option>4 часа 30 минут</option><option>5 часов</option><option>5 часов 30 минут</option><option>6 часов</option>
+</select>.
+</p>
+<p>И до
+<select class="route-select" id="place3" aria-label="Третье место" required>
+<option value="">выберите место</option>
+<option value="tavern">Корчмы «На распутье»</option>
+<option value="tower">Сказочного терема</option>
+<option value="hut">Заброшенной избы</option>
+</select>
+вы доберётесь за
+<select class="route-select" id="time3" aria-label="Время пути до третьего места" required>
+<option value="">выберите время</option>
+<option>1 час</option><option>1 час 30 минут</option><option>2 часа</option><option>2 часа 30 минут</option><option>3 часа</option><option>3 часа 30 минут</option><option>4 часа</option><option>4 часа 30 минут</option><option>5 часов</option><option>5 часов 30 минут</option><option>6 часов</option>
+</select>.
+</p>
+<button class="check-button route-submit" type="submit">Отправиться</button>
+<div class="route-error" id="routeError" role="status" aria-live="polite"></div>
+</form>
 </article>
 </section></main>
 <script>
 localStorage.setItem("visitedTrail", "true");
-const answerForm = document.getElementById("answerForm");
-const answerInput = document.getElementById("answer");
-const errorMessage = document.getElementById("errorMessage");
-let errorTimeout;
-answerForm.addEventListener("submit", function(event) {
+const routeForm = document.getElementById("routeForm");
+const routeError = document.getElementById("routeError");
+let routeErrorTimeout;
+routeForm.addEventListener("submit", function(event) {
   event.preventDefault();
-  if (Number(answerInput.value) === 120 && answerInput.value.trim() !== "") {
+  const places = [
+    document.getElementById("place1").value,
+    document.getElementById("place2").value,
+    document.getElementById("place3").value
+  ];
+  const times = [
+    document.getElementById("time1").value,
+    document.getElementById("time2").value,
+    document.getElementById("time3").value
+  ];
+  const correct = places.join(",") === "tower,hut,tavern" &&
+    times.join(",") === "2 часа 30 минут,3 часа 30 минут,1 час";
+  if (correct) {
     window.location.href = "korchma.html";
     return;
   }
-  errorMessage.textContent = "Попробуйте пересчитать задачу.";
-  clearTimeout(errorTimeout);
-  errorTimeout = setTimeout(function() {
-    errorMessage.textContent = "";
-  }, 30000);
+  routeError.textContent = "Вы понимаете, что где-то в ваши расчёты закралась ошибка, и решаете пересчитать, так как неверный путь может стоить вам многих часов.";
+  clearTimeout(routeErrorTimeout);
+  routeErrorTimeout = setTimeout(function() {
+    routeError.textContent = "";
+  }, 20000);
 });
 </script>
 <script src="theme.js"></script>
