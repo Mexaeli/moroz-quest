@@ -109,11 +109,26 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 (() => {
   const capacities = [12, 12, 6, 5];
   const initial = [12, 12, 0, 0];
+  const progressKey = "moroz-quest-vasilisa-completed";
   let amounts = [...initial];
   let selected = null;
   let completed = false;
   const cards = [...document.querySelectorAll(".vessel-card")];
   const status = document.getElementById("puzzle-status");
+  const nextScene = document.getElementById("next-scene");
+  const puzzleActions = document.querySelector(".puzzle-actions");
+
+  try {
+    if (localStorage.getItem(progressKey) === "true") {
+      completed = true;
+      amounts = [12, 6, 3, 3];
+      nextScene.hidden = false;
+      puzzleActions.hidden = true;
+      setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
+    }
+  } catch (error) {
+    // Если хранилище недоступно, задача всё равно работает в обычном режиме.
+  }
 
   function draw() {
     cards.forEach((card, index) => {
@@ -168,8 +183,13 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       completed = true;
       draw();
       setStatus("Вы справились! В каждой маленькой колбе ровно по три напёрстка зелья!", true);
-      document.getElementById("next-scene").hidden = false;
-      document.querySelector(".puzzle-actions").hidden = true;
+      nextScene.hidden = false;
+      puzzleActions.hidden = true;
+      try {
+        localStorage.setItem(progressKey, "true");
+      } catch (error) {
+        // Без сохранения прогресса решение останется доступным до закрытия страницы.
+      }
       return;
     }
     setStatus("Перелито " + transferred + (transferred === 1 ? " напёрсток." : transferred < 5 ? " напёрстка." : " напёрстков.") + " Выберите следующую колбу-источник.");
@@ -180,8 +200,13 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     amounts = [...initial];
     selected = null;
     completed = false;
-    document.getElementById("next-scene").hidden = true;
-    document.querySelector(".puzzle-actions").hidden = false;
+    nextScene.hidden = true;
+    puzzleActions.hidden = false;
+    try {
+      localStorage.removeItem(progressKey);
+    } catch (error) {
+      // Сброс задачи работает и без доступа к хранилищу.
+    }
     draw();
     setStatus("Задача начата заново. Выберите колбу, из которой будете переливать зелье.");
   });
