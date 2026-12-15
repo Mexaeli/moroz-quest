@@ -28,14 +28,13 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .vessel-card.selected{border-color:#f3ae34;background:rgba(243,174,52,.12)}
 .vessel-card:focus-visible{outline:2px solid #f3ae34;outline-offset:3px}
 .vessel-name{font-size:15px;color:#e3e9f0;text-align:center}
+.vessel-volume{font-size:15px;color:#c9d5e5;text-align:center}
+.vessel-amount{font-size:16px;color:#f3ae34;font-variant-numeric:tabular-nums;text-align:center;min-height:20px}
 .vessel{position:relative;width:76px;height:calc(var(--capacity) * 22px);min-height:110px;border:2px solid rgba(205,226,239,.85);border-top-width:3px;border-radius:12px 12px 27px 27px;background:rgba(188,220,235,.045);overflow:hidden;box-shadow:inset 0 0 12px rgba(190,225,245,.08),0 4px 14px rgba(0,0,0,.2)}
 .vessel:before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:2px;background:rgba(235,247,255,.7)}
 .liquid{position:absolute;z-index:1;left:0;right:0;bottom:0;height:var(--fill);background:linear-gradient(90deg,rgba(99,54,166,.92),rgba(171,103,221,.9) 48%,rgba(91,51,158,.95));transition:height .45s ease;box-shadow:inset 0 7px 10px rgba(235,205,255,.22)}
 .liquid:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:rgba(226,196,255,.45);border-radius:50%}
-.scale{position:absolute;z-index:3;left:5px;right:5px;top:0;bottom:0;pointer-events:none}
-.tick{position:absolute;left:0;width:12px;height:1px;background:rgba(235,245,255,.8)}
-.tick span{position:absolute;left:15px;top:-7px;color:#f1eafa;font:10px Arial,sans-serif;text-shadow:0 1px 3px #101020}
-.vessel-amount{font-size:15px;color:#f3ae34;font-variant-numeric:tabular-nums}
+
 .pour-help{margin:12px 0 0;text-align:center;color:#c9d5e5;font-size:15px;line-height:1.55}
 .puzzle-status{min-height:28px;margin:18px 0 0;text-align:center;color:#dce8f2;font-size:17px;line-height:1.5}
 .puzzle-status.success{color:#a9e5bd}
@@ -72,16 +71,16 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <p class="puzzle-intro">Перелейте зелье так, чтобы в каждой из двух маленьких колб оказалось ровно по три напёрстка. Нажмите на колбу, из которой хотите перелить зелье, а затем — на колбу, в которую хотите его перелить.</p>
 <div class="vessels" id="vessels" aria-label="Колбы с зельем">
 <button class="vessel-card" type="button" data-index="0" aria-label="Первая колба, вместимость 12 напёрстков">
-<span class="vessel-name">Первая большая</span><span class="vessel" style="--capacity:12"><span class="liquid"></span><span class="scale"></span></span><span class="vessel-amount"></span>
+<span class="vessel-name">Первая большая</span><span class="vessel-amount"></span><span class="vessel" style="--capacity:12"><span class="liquid"></span></span><span class="vessel-volume">Объём: 12</span>
 </button>
 <button class="vessel-card" type="button" data-index="1" aria-label="Вторая колба, вместимость 12 напёрстков">
-<span class="vessel-name">Вторая большая</span><span class="vessel" style="--capacity:12"><span class="liquid"></span><span class="scale"></span></span><span class="vessel-amount"></span>
+<span class="vessel-name">Вторая большая</span><span class="vessel-amount"></span><span class="vessel" style="--capacity:12"><span class="liquid"></span></span><span class="vessel-volume">Объём: 12</span>
 </button>
 <button class="vessel-card" type="button" data-index="2" aria-label="Колба вместимостью 6 напёрстков">
-<span class="vessel-name">Колба на 6</span><span class="vessel" style="--capacity:6"><span class="liquid"></span><span class="scale"></span></span><span class="vessel-amount"></span>
+<span class="vessel-name">Колба на 6</span><span class="vessel-amount"></span><span class="vessel" style="--capacity:6"><span class="liquid"></span></span><span class="vessel-volume">Объём: 6</span>
 </button>
 <button class="vessel-card" type="button" data-index="3" aria-label="Колба вместимостью 5 напёрстков">
-<span class="vessel-name">Колба на 5</span><span class="vessel" style="--capacity:5"><span class="liquid"></span><span class="scale"></span></span><span class="vessel-amount"></span>
+<span class="vessel-name">Колба на 5</span><span class="vessel-amount"></span><span class="vessel" style="--capacity:5"><span class="liquid"></span></span><span class="vessel-volume">Объём: 5</span>
 </button>
 </div>
 <p class="pour-help">За один раз можно перелить зелье только до тех пор, пока исходная колба не опустеет или принимающая не наполнится.</p>
@@ -105,10 +104,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       const capacity = capacities[index];
       const amount = amounts[index];
       card.querySelector(".liquid").style.setProperty("--fill", (amount / capacity * 100) + "%");
-      card.querySelector(".vessel-amount").textContent = amount + " / " + capacity + " напёрстков";
-      card.querySelector(".scale").innerHTML = Array.from({length: capacity + 1}, (_, unit) =>
-        '<span class="tick" style="bottom:' + (unit / capacity * 100) + '%"><span>' + unit + '</span></span>'
-      ).join("");
+      card.querySelector(".vessel-amount").textContent = "Налито: " + amount;
       card.classList.toggle("selected", selected === index);
       card.setAttribute("aria-pressed", selected === index ? "true" : "false");
       card.disabled = completed;
