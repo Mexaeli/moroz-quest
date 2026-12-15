@@ -93,6 +93,11 @@
                     <button class="check-button" type="submit">Отправить</button>
                     <div class="answer-feedback" id="distributionFeedback" role="status" aria-live="polite"></div>
                 </form>
+                <div class="task" id="distributionSuccess" hidden>
+                    <p>Вот это отличная схема, 62 золотые монеты, считай, уже мои. Ну что же, слушай, как тебе выйти к замку...</p>
+                    <p>Вам указывают путь к замку, и теперь вы, кажется, можете наконец-то добраться до него.</p>
+                    <a class="story-button" href="koschei.html">Отправить к замку Кощея</a>
+                </div>
                 </div>
             </div>
         </section>
@@ -169,12 +174,13 @@
                 return input.value.trim();
             });
             const validNumbers = values.every(function(value) {
-                return /^\\d+$/.test(value);
+                return /^\d+$/.test(value);
             });
             const sortedValues = values.map(Number).sort(function(a, b) { return a - b; });
 
             if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify([1, 13, 26, 26])) {
                 distributionForm.hidden = true;
+                document.getElementById("distributionSuccess").hidden = false;
             } else {
                 distributionLocked = true;
                 distributionFeedback.textContent = retryText;
