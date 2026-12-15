@@ -67,6 +67,86 @@
   const homePage = "index.html";
   const currentPage = (window.location.pathname.split("/").pop() || homePage).toLowerCase();
 
+  // Единое сохранение сюжетного прогресса с полной совместимостью
+  // с существующими ключами localStorage, которые используют страницы квеста.
+  const progressStorageKey = "morozQuestProgress";
+  const progressKeys = new Set([
+    "investigationPath",
+    "tracksAnswerCorrect",
+    "visitedInvestigation",
+    "visitedRaven",
+    "followedTracksFromResult",
+    "visitedAnimals",
+    "visitedTrail",
+    "visitedInn",
+    "moroz-quest-vasilisa-completed",
+    "koscheiPasswordAccepted",
+    "koscheiPasswordCorrect"
+  ]);
+
+  const questStorage = window.localStorage;
+  const nativeGetItem = Storage.prototype.getItem;
+  const nativeSetItem = Storage.prototype.setItem;
+  const nativeRemoveItem = Storage.prototype.removeItem;
+  const nativeClear = Storage.prototype.clear;
+
+  let savedProgress = {};
+  try {
+    const storedProgress = nativeGetItem.call(questStorage, progressStorageKey);
+    if (storedProgress) {
+      const parsedProgress = JSON.parse(storedProgress);
+      if (parsedProgress && typeof parsedProgress === "object" && !Array.isArray(parsedProgress)) {
+        savedProgress = parsedProgress;
+      }
+    }
+  } catch (error) {
+    savedProgress = {};
+  }
+
+  // Старые ключи имеют приоритет: так уже накопленный прогресс не перезаписывается.
+  progressKeys.forEach(function (key) {
+    const legacyValue = nativeGetItem.call(questStorage, key);
+    if (legacyValue !== null) {
+      savedProgress[key] = legacyValue;
+    } else if (Object.prototype.hasOwnProperty.call(savedProgress, key)) {
+      nativeSetItem.call(questStorage, key, String(savedProgress[key]));
+    }
+  });
+
+  function saveUnifiedProgress() {
+    try {
+      nativeSetItem.call(questStorage, progressStorageKey, JSON.stringify(savedProgress));
+    } catch (error) {
+      // Даже если общий снимок не удалось записать, исходные ключи остаются сохранены.
+    }
+  }
+
+  saveUnifiedProgress();
+
+  // Любая существующая запись флага автоматически обновляет общий снимок.
+  Storage.prototype.setItem = function (key, value) {
+    nativeSetItem.call(this, key, value);
+    if (this === questStorage && progressKeys.has(String(key))) {
+      savedProgress[String(key)] = String(value);
+      saveUnifiedProgress();
+    }
+  };
+
+  // Удаление отдельного флага также отражается в общем снимке.
+  Storage.prototype.removeItem = function (key) {
+    nativeRemoveItem.call(this, key);
+    if (this === questStorage && progressKeys.has(String(key))) {
+      delete savedProgress[String(key)];
+      saveUnifiedProgress();
+    }
+  };
+
+  // Полный сброс квеста по-прежнему очищает всё хранилище целиком.
+  Storage.prototype.clear = function () {
+    return nativeClear.call(this);
+  };
+
+
   // Не позволяем кнопке браузера возвращать игрока на уже пройденные развилки.
   if (currentPage !== homePage) {
     const currentUrl = window.location.href;
