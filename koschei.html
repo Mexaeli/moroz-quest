@@ -121,12 +121,11 @@
                 <div class="split-controls" id="splitControls" hidden>
                     <h3>Разделение стопки</h3>
                     <div class="split-values">
-                        <div class="split-value"><strong id="sourceRemaining">9</strong><span>Останется в исходной стопке</span></div>
-                        <div class="split-value"><strong id="destinationAmount">1</strong><span>Перейдёт в пустую стопку</span></div>
+                        <div class="split-value"><strong id="sourceRemaining">9</strong></div>
+                        <div class="split-value"><strong id="destinationAmount">1</strong></div>
                     </div>
                     <div class="split-buttons">
                         <button type="button" id="splitMinus" aria-label="Уменьшить количество переносимых монет">−</button>
-                        <span id="splitAmountLabel">1 монета</span>
                         <button type="button" id="splitPlus" aria-label="Увеличить количество переносимых монет">+</button>
                     </div>
                     <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
@@ -140,12 +139,11 @@
                 <div class="split-controls" id="splitControls" hidden>
                     <h3>Разделение стопки</h3>
                     <div class="split-values">
-                        <div class="split-value"><strong id="sourceRemaining">9</strong><span>Останется в исходной стопке</span></div>
-                        <div class="split-value"><strong id="destinationAmount">1</strong><span>Перейдёт в пустую стопку</span></div>
+                        <div class="split-value"><strong id="sourceRemaining">9</strong></div>
+                        <div class="split-value"><strong id="destinationAmount">1</strong></div>
                     </div>
                     <div class="split-buttons">
                         <button type="button" id="splitMinus" aria-label="Уменьшить количество переносимых монет">−</button>
-                        <span id="splitAmountLabel">1 монета</span>
                         <button type="button" id="splitPlus" aria-label="Увеличить количество переносимых монет">+</button>
                     </div>
                     <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
@@ -259,7 +257,6 @@
             const splitControls = document.getElementById("splitControls");
             const sourceRemaining = document.getElementById("sourceRemaining");
             const destinationAmount = document.getElementById("destinationAmount");
-            const splitAmountLabel = document.getElementById("splitAmountLabel");
             const splitMinus = document.getElementById("splitMinus");
             const splitPlus = document.getElementById("splitPlus");
             const confirmSplit = document.getElementById("confirmSplit");
@@ -347,7 +344,6 @@
             function updateSplitControls() {
                 sourceRemaining.textContent = sourceCountAtSelection - transferAmount;
                 destinationAmount.textContent = transferAmount;
-                splitAmountLabel.textContent = transferAmount + " " + coinWord(transferAmount);
                 splitMinus.disabled = transferAmount <= 1;
                 splitPlus.disabled = transferAmount >= sourceCountAtSelection - 1;
             }
