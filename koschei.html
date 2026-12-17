@@ -363,7 +363,7 @@
                 setPileCount(destination, transferAmount);
                 sourceCoins.forEach(function (coin, index) {
                     if (index >= remaining) {
-                        coin.style.animationDelay = ((index - remaining) * 180) + "ms";
+                        coin.style.animationDelay = ((sourceCount - 1 - index) * 180) + "ms";
                         coin.classList.add("coin-vanish");
                     }
                 });
