@@ -360,13 +360,77 @@
                 turnDescription.textContent = "Сначала выберите стопку монет, которую уберете из игры.";
             }
 
+            // Все позиции приводим к отсортированному виду:
+            // порядок физических стопок не влияет на математический результат.
+            const positionCache = new Map();
+
+            function getLegalMoves(counts) {
+                const moves = [];
+                for (let removedIndex = 0; removedIndex < counts.length; removedIndex++) {
+                    if (counts[removedIndex] <= 0) continue;
+                    for (let sourceIndex = 0; sourceIndex < counts.length; sourceIndex++) {
+                        if (sourceIndex === removedIndex || counts[sourceIndex] < 2) continue;
+                        for (let transferAmount = 1; transferAmount < counts[sourceIndex]; transferAmount++) {
+                            moves.push({
+                                removedIndex: removedIndex,
+                                sourceIndex: sourceIndex,
+                                transferAmount: transferAmount
+                            });
+                        }
+                    }
+                }
+                return moves;
+            }
+
+            function getPositionAfterMove(counts, move) {
+                const next = counts.slice();
+                const sourceCount = counts[move.sourceIndex];
+                next[move.removedIndex] = move.transferAmount;
+                next[move.sourceIndex] = sourceCount - move.transferAmount;
+                return next;
+            }
+
+            function isLosingPosition(counts) {
+                const key = counts.slice().sort(function (a, b) { return a - b; }).join(",");
+                if (positionCache.has(key)) return positionCache.get(key);
+
+                const moves = getLegalMoves(counts);
+                if (moves.length === 0) {
+                    positionCache.set(key, true);
+                    return true;
+                }
+
+                // Позиция выигрышная, если есть хотя бы один ход в проигрышную.
+                for (const move of moves) {
+                    if (isLosingPosition(getPositionAfterMove(counts, move))) {
+                        positionCache.set(key, false);
+                        return false;
+                    }
+                }
+
+                // Если все ходы ведут в выигрышные позиции, текущая позиция проигрышная.
+                positionCache.set(key, true);
+                return true;
+            }
+
+            function chooseRandom(items) {
+                return items[Math.floor(Math.random() * items.length)];
+            }
+
             function beginBotTurn() {
                 gameResult.hidden = true;
                 gameResult.textContent = "";
-                if (allPilesHaveOneCoin()) {
+                const counts = Array.from(coinPiles).map(function (pile) {
+                    return Number(pile.dataset.count) || 0;
+                });
+                const legalMoves = getLegalMoves(counts);
+
+                if (legalMoves.length === 0) {
                     finishGame("won");
+                    saveGameProgress();
                     return;
                 }
+
                 gameState = "bot";
                 removedPile = null;
                 sourcePile = null;
@@ -375,7 +439,25 @@
                 splitControls.hidden = true;
                 clearPileSelection();
                 turnStatus.textContent = "Ход Кощея";
-                turnDescription.textContent = "Теперь очередь Кощея.";
+                turnDescription.textContent = "Кощей выбирает ход...";
+
+                // Кощей случайно выбирает только среди ходов,
+                // после которых игрок получает проигрышную позицию.
+                const winningMoves = legalMoves.filter(function (move) {
+                    return isLosingPosition(getPositionAfterMove(counts, move));
+                });
+
+                // Если позиция уже проигрышная для Кощея, избежать поражения нельзя.
+                // В этом случае он выбирает случайный допустимый ход.
+                const selectedMove = chooseRandom(winningMoves.length ? winningMoves : legalMoves);
+                const nextCounts = getPositionAfterMove(counts, selectedMove);
+
+                coinPiles.forEach(function (pile, index) {
+                    setPileCount(pile, nextCounts[index]);
+                });
+
+                beginPlayerTurn();
+                saveGameProgress();
             }
 
             function resetBoard() {
@@ -523,8 +605,7 @@
                             splitControls.hidden = false;
                             updateSplitControls();
                         } else if (gameState === "bot") {
-                            turnStatus.textContent = "Ход Кощея";
-                            turnDescription.textContent = "Теперь очередь Кощея.";
+                            beginBotTurn();
                         } else if (gameState === "lost" || gameState === "won") {
                             finishGame(gameState);
                         }
