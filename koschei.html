@@ -64,6 +64,8 @@
         .coin-stand { position: absolute; z-index: 0; bottom: 7px; left: 50%; width: 176px; height: 27px; transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.32)); }
         .coin-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-count { display: block; margin-top: 3px; margin-bottom: 8px; color: #f3ae34; font-size: 16px; }
+        .game-result { margin: 22px auto 0; max-width: 620px; color: #e3e9f0; font-size: 18px; line-height: 1.7; text-align: left; }
+        .game-result[hidden] { display: none; }
         .restart-choice { margin-top: 24px; text-align: center; }
         .restart-choice button { padding: 12px 26px; border: 1px solid rgba(243,174,52,.75); border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
         .restart-choice button:hover { background: rgba(243,174,52,.14); color: #f3ae34; }
@@ -148,6 +150,7 @@
                     </div>
                     <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
                 </div>
+                <div class="game-result" id="gameResult" hidden></div>
                 <div class="restart-choice"><button type="button" id="restartPage">Начать заново</button></div>
             </section>
         </section>
@@ -160,6 +163,7 @@
             const secondButton = document.getElementById("playSecond");
             const gamePanel = document.getElementById("gamePanel");
             const turnDescription = document.getElementById("turnDescription");
+            const gameResult = document.getElementById("gameResult");
             const coinPiles = document.querySelectorAll(".coin-pile");
 
             function updateCoinCountLabel(pile) {
@@ -307,7 +311,34 @@
                 coinPiles.forEach(function (pile) { pile.classList.remove("pile-selected"); });
             }
 
+            function allPilesHaveOneCoin() {
+                return Array.from(coinPiles).every(function (pile) {
+                    return Number(pile.dataset.count) === 1;
+                });
+            }
+
+            function finishGame(outcome) {
+                gameState = outcome;
+                splitControls.hidden = true;
+                clearPileSelection();
+                gameResult.hidden = false;
+                if (outcome === "lost") {
+                    turnStatus.textContent = "Вы проиграли";
+                    turnDescription.textContent = "Во всех стопках осталась по одной монете. Вы не можете сделать ход.";
+                    gameResult.textContent = "Вы внимательно обдумываете каждый ход, пытаясь найти способ перехитрить Кощея. Однако, сколько бы вариантов вы ни перебирали в уме, ни один из них не приводит к победе. Кажется, Кощей и вправду знает эту игру как свои пять пальцев.\nНо сдаваться рано! Нужно ещё раз обдумать стратегию и попытаться найти верный путь к победе.";
+                } else {
+                    turnStatus.textContent = "Вы победили!";
+                    turnDescription.textContent = "Кощей не может разделить ни одну стопку.";
+                    gameResult.textContent = "Вы победили! Кощей не смог сделать ход.";
+                }
+            }
+
             function beginPlayerTurn() {
+                gameResult.hidden = true;
+                if (allPilesHaveOneCoin()) {
+                    finishGame("lost");
+                    return;
+                }
                 gameState = "remove";
                 removedPile = null;
                 sourcePile = null;
@@ -320,6 +351,11 @@
             }
 
             function beginBotTurn() {
+                gameResult.hidden = true;
+                if (allPilesHaveOneCoin()) {
+                    finishGame("won");
+                    return;
+                }
                 gameState = "bot";
                 removedPile = null;
                 sourcePile = null;
@@ -332,6 +368,8 @@
             }
 
             function resetBoard() {
+                gameResult.hidden = true;
+                gameResult.textContent = "";
                 coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
                 removedPile = null;
                 sourcePile = null;
@@ -476,6 +514,8 @@
                         } else if (gameState === "bot") {
                             turnStatus.textContent = "Ход Кощея";
                             turnDescription.textContent = "Теперь очередь Кощея.";
+                        } else if (gameState === "lost" || gameState === "won") {
+                            finishGame(gameState);
                         }
                     }
                 } catch (error) {
