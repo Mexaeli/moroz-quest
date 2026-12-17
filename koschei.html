@@ -139,6 +139,19 @@
                     </div>
                     <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
                 </div>
+                <div class="split-controls" id="splitControls" hidden>
+                    <h3>Разделение стопки</h3>
+                    <div class="split-values">
+                        <div class="split-value"><strong id="sourceRemaining">9</strong><span>Останется в исходной стопке</span></div>
+                        <div class="split-value"><strong id="destinationAmount">1</strong><span>Перейдёт в пустую стопку</span></div>
+                    </div>
+                    <div class="split-buttons">
+                        <button type="button" id="splitMinus" aria-label="Уменьшить количество переносимых монет">−</button>
+                        <span id="splitAmountLabel">1 монета</span>
+                        <button type="button" id="splitPlus" aria-label="Увеличить количество переносимых монет">+</button>
+                    </div>
+                    <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
+                </div>
                 <div class="restart-choice"><button type="button" id="restartPage">Начать заново</button></div>
             </section>
         </section>
