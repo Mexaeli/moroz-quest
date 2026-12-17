@@ -41,7 +41,7 @@
         .coin-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
         .coin-pile { min-width: 0; padding: 14px 8px 12px; border: 1px solid rgba(243,174,52,.35); background: linear-gradient(180deg, rgba(243,174,52,.08), rgba(10,19,32,.25)); border-radius: 5px; color: #f3ae34; }
         .coin-stack { height: 210px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 25px; }
-        .coin-disc { position: absolute; z-index: var(--coin-index); bottom: calc(24px + var(--coin-index) * 12px); left: calc(50% + var(--coin-shift, 0px)); width: 112px; height: 56px; transform: translateX(-50%) rotate(var(--coin-tilt, 0deg)); overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
+        .coin-disc { position: absolute; z-index: var(--coin-index); bottom: calc(24px + var(--coin-index) * 12px - var(--coin-drop, 0px)); left: calc(50% + var(--coin-shift, 0px)); width: 112px; height: 56px; transform: translateX(-50%) rotate(var(--coin-tilt, 0deg)); overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
         .coin-disc svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 17px; transform: translateX(-50%); border: 1px solid #80501d; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #d5a45a, #79502a); box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,177,.45); }
         .coin-stand::before { content: ""; position: absolute; left: 8px; right: 8px; top: -4px; height: 5px; border-radius: 50%; background: #e5bd78; border: 1px solid #80501d; }
@@ -117,13 +117,19 @@
             coinPiles.forEach(function (pile) {
                 const count = Number(pile.dataset.count) || 0;
                 const stack = pile.querySelector(".coin-stack");
+                let cumulativeLeftShift = 0;
+                let cumulativeDownShift = 0;
                 for (let i = 0; i < count; i++) {
                     const coin = document.createElement("span");
                     coin.className = "coin-disc";
                     coin.style.setProperty("--coin-index", i);
-                    const offsets = [-5, 3, -2, 6, -4, 4, -6, 2, -1, 5];
+                    if (i > 0) {
+                        cumulativeLeftShift += Math.random() * 2.4;
+                        cumulativeDownShift += Math.random() * 1.2;
+                    }
                     const tilts = [-0.8, 0.5, -0.4, 0.7, -0.6, 0.4, -0.7, 0.5, -0.3, 0];
-                    coin.style.setProperty("--coin-shift", offsets[i % offsets.length] + "px");
+                    coin.style.setProperty("--coin-shift", (-cumulativeLeftShift) + "px");
+                    coin.style.setProperty("--coin-drop", cumulativeDownShift + "px");
                     coin.style.setProperty("--coin-tilt", tilts[i % tilts.length] + "deg");
                     const id = "coinSideClip" + coinSvgId++;
                     const isTop = i === count - 1;
