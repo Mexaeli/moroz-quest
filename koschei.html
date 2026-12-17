@@ -46,6 +46,9 @@
         .coin-stand { position: absolute; z-index: 0; bottom: 7px; left: 50%; width: 176px; height: 27px; transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.32)); }
         .coin-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-count { display: block; margin-top: 3px; color: #f3ae34; font-size: 16px; }
+        .restart-choice { margin-top: 24px; text-align: center; }
+        .restart-choice button { padding: 12px 26px; border: 1px solid rgba(243,174,52,.75); border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
+        .restart-choice button:hover { background: rgba(243,174,52,.14); color: #f3ae34; }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
     </style>
@@ -101,6 +104,7 @@
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                 </div>
             </section>
+            <div class="restart-choice"><button type="button" id="restartPage">Начать заново</button></div>
         </section>
     </main>
     <script src="theme.js"></script>
@@ -202,6 +206,10 @@
 
             firstButton.addEventListener("click", function () { setPlayerOrder("first"); });
             secondButton.addEventListener("click", function () { setPlayerOrder("second"); });
+            document.getElementById("restartPage").addEventListener("click", function () {
+                localStorage.removeItem(storageKey);
+                window.location.reload();
+            });
 
             const savedOrder = localStorage.getItem(storageKey);
             if (savedOrder === "first" || savedOrder === "second") {
