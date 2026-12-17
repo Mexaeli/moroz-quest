@@ -117,9 +117,24 @@
             const turnDescription = document.getElementById("turnDescription");
             const coinPiles = document.querySelectorAll(".coin-pile");
 
+            function updateCoinCountLabel(pile) {
+                const count = Math.max(0, Number(pile.dataset.count) || 0);
+                const lastTwo = count % 100;
+                const lastOne = count % 10;
+                let word = "монет";
+                if (lastTwo < 11 || lastTwo > 14) {
+                    if (lastOne === 1) word = "монета";
+                    else if (lastOne >= 2 && lastOne <= 4) word = "монеты";
+                }
+                pile.querySelector(".coin-count").textContent = count + " " + word;
+            }
+
             let coinSvgId = 0;
             coinPiles.forEach(function (pile) {
                 const count = Number(pile.dataset.count) || 0;
+                updateCoinCountLabel(pile);
+                new MutationObserver(function () { updateCoinCountLabel(pile); })
+                    .observe(pile, { attributes: true, attributeFilter: ["data-count"] });
                 const stack = pile.querySelector(".coin-stack");
                 let cumulativeLeftShift = 0;
                 let cumulativeUpShift = 0;
