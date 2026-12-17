@@ -300,6 +300,8 @@
                 gameState = "remove";
                 removedPile = null;
                 sourcePile = null;
+                sourceCountAtSelection = 0;
+                transferAmount = 1;
                 splitControls.hidden = true;
                 clearPileSelection();
                 turnStatus.textContent = "Ваш ход";
@@ -309,11 +311,25 @@
 
             function beginBotTurn() {
                 gameState = "bot";
+                removedPile = null;
+                sourcePile = null;
+                sourceCountAtSelection = 0;
+                transferAmount = 1;
                 splitControls.hidden = true;
                 clearPileSelection();
                 turnStatus.textContent = "Ход Кощея";
                 turnDescription.textContent = "Теперь очередь Кощея.";
                 turnPrompt.textContent = "Кащей думает над своим ходом.";
+            }
+
+            function resetBoard() {
+                coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
+                removedPile = null;
+                sourcePile = null;
+                sourceCountAtSelection = 0;
+                transferAmount = 1;
+                splitControls.hidden = true;
+                clearPileSelection();
             }
 
             function updateSplitControls() {
@@ -388,7 +404,7 @@
                 const isFirst = order === "first";
                 firstButton.setAttribute("aria-pressed", String(isFirst));
                 secondButton.setAttribute("aria-pressed", String(!isFirst));
-                coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
+                resetBoard();
                 gamePanel.hidden = false;
                 if (isFirst) beginPlayerTurn();
                 else beginBotTurn();
@@ -397,8 +413,16 @@
             firstButton.addEventListener("click", function () { setPlayerOrder("first"); });
             secondButton.addEventListener("click", function () { setPlayerOrder("second"); });
             document.getElementById("restartPage").addEventListener("click", function () {
-                localStorage.removeItem(storageKey);
-                window.location.reload();
+                const currentOrder = localStorage.getItem(storageKey);
+                resetBoard();
+                if (currentOrder === "first") beginPlayerTurn();
+                else if (currentOrder === "second") beginBotTurn();
+                else {
+                    gamePanel.hidden = true;
+                    turnStatus.textContent = "Ваш ход";
+                    turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                    turnPrompt.textContent = "Выберите стопку, которую хотите забрать.";
+                }
             });
 
             const savedOrder = localStorage.getItem(storageKey);
