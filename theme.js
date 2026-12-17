@@ -81,7 +81,8 @@
     "visitedInn",
     "moroz-quest-vasilisa-completed",
     "koscheiPasswordAccepted",
-    "koscheiPasswordCorrect"
+    "koscheiPasswordCorrect",
+    "koscheiPlayerOrder"
   ]);
 
   const questStorage = window.localStorage;
