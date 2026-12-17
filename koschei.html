@@ -40,7 +40,6 @@
         .game-panel p { color: #e3e9f0; font-size: 18px; line-height: 1.6; }
         .turn-status { padding: 14px 16px; border: 1px solid rgba(243,174,52,.45); border-radius: 4px; background: rgba(243,174,52,.08); }
         .turn-status strong { display: block; color: #f3ae34; font-size: 20px; font-weight: normal; margin-bottom: 5px; }
-        #turnPrompt { margin-top: 12px; }
         .coin-pile { cursor: pointer; transition: border-color .2s, background .2s, opacity .2s; }
         .coin-pile:hover:not(.pile-disabled) { border-color: #f3ae34; background: linear-gradient(180deg, rgba(243,174,52,.16), rgba(10,19,32,.35)); }
         .coin-pile.pile-selected { border-color: #f3ae34; box-shadow: 0 0 0 1px rgba(243,174,52,.35), 0 0 18px rgba(243,174,52,.12); }
@@ -119,7 +118,6 @@
                     <strong id="turnStatus">Ваш ход</strong>
                     <p id="turnDescription">Сначала заберите одну стопку целиком.</p>
                 </div>
-                <p id="turnPrompt">Выберите стопку, которую хотите забрать.</p>
                 <div class="coin-piles" id="coinPiles" aria-label="Начальное расположение стопок монет">
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
@@ -258,7 +256,6 @@
             });
 
             const turnStatus = document.getElementById("turnStatus");
-            const turnPrompt = document.getElementById("turnPrompt");
             const splitControls = document.getElementById("splitControls");
             const sourceRemaining = document.getElementById("sourceRemaining");
             const destinationAmount = document.getElementById("destinationAmount");
@@ -306,7 +303,6 @@
                 clearPileSelection();
                 turnStatus.textContent = "Ваш ход";
                 turnDescription.textContent = "Сначала заберите одну стопку целиком.";
-                turnPrompt.textContent = "Выберите стопку, которую хотите забрать.";
             }
 
             function beginBotTurn() {
@@ -319,7 +315,6 @@
                 clearPileSelection();
                 turnStatus.textContent = "Ход Кощея";
                 turnDescription.textContent = "Теперь очередь Кощея.";
-                turnPrompt.textContent = "Кащей думает над своим ходом.";
             }
 
             function resetBoard() {
@@ -349,7 +344,6 @@
                     pile.classList.add("pile-selected");
                     gameState = "split-source";
                     turnDescription.textContent = "Стопка убрана. Теперь выберите другую стопку, которую разделите на две меньшие.";
-                    turnPrompt.textContent = "Выберите стопку, которую хотите разделить на две меньшие.";
                     return;
                 }
                 if (gameState === "split-source") {
@@ -363,7 +357,6 @@
                     splitControls.hidden = false;
                     gameState = "adjust-split";
                     turnDescription.textContent = "Решите на какие две меньшие стопки разделите выбранную стопку монет.";
-                    turnPrompt.textContent = "Нажимайте «−» и «+», чтобы выбрать, сколько монет перенести в пустую стопку.";
                     updateSplitControls();
                 }
             }
@@ -421,7 +414,6 @@
                     gamePanel.hidden = true;
                     turnStatus.textContent = "Ваш ход";
                     turnDescription.textContent = "Сначала заберите одну стопку целиком.";
-                    turnPrompt.textContent = "Выберите стопку, которую хотите забрать.";
                 }
             });
 
