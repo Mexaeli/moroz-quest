@@ -32,14 +32,14 @@
         .line { width: 160px; height: 1px; margin: 0 auto 28px; background: linear-gradient(90deg, transparent, #f3ae34, transparent); }
         .letter { min-height: 120px; padding: clamp(26px, 5vw, 48px); border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.72); box-shadow: 0 18px 60px rgba(0,0,0,.22); text-align: left; }
         .turn-choice { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
-        .turn-choice button { padding: 12px 22px; border: 1px solid #d8b76a; border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
-        .turn-choice button:hover, .turn-choice button[aria-pressed="true"] { background: rgba(105,77,31,.55); border-color: #f3c96b; color: #ffe3a0; }
+        .turn-choice button { padding: 12px 22px; border: 1px solid #f3ae34; border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
+        .turn-choice button:hover, .turn-choice button[aria-pressed="true"] { background: rgba(243,174,52,.14); border-color: #f3ae34; color: #f3ae34; }
         .game-panel { margin-top: 24px; padding: 26px; border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.82); text-align: center; }
         .game-panel[hidden] { display: none; }
-        .game-panel h2 { margin-bottom: 12px; color: #f3c96b; font-size: 25px; font-weight: normal; }
+        .game-panel h2 { margin-bottom: 12px; color: #f3ae34; font-size: 25px; font-weight: normal; }
         .game-panel p { color: #e3e9f0; font-size: 18px; line-height: 1.6; }
         .coin-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
-        .coin-pile { padding: 16px 8px; border: 1px solid rgba(243,174,52,.35); background: rgba(243,174,52,.08); border-radius: 4px; color: #f4d58b; }
+        .coin-pile { padding: 16px 8px; border: 1px solid rgba(243,174,52,.55); background: rgba(243,174,52,.10); border-radius: 4px; color: #f3ae34; }
         .coin-pile strong { display: block; margin-bottom: 6px; font-size: 24px; font-weight: normal; }
         .coin-pile span { font-size: 14px; color: #d8e0ea; }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
@@ -81,8 +81,7 @@
                     <p style="margin-top:18px;">Кощей с лёгкой усмешкой смотрит на вас и добавляет:</p>
                     <p style="margin-top:18px;">— Я в этой игре ещё ни разу не проигрывал. Так что можете сами выбрать, каким по счёту хотите ходить.</p>
                 </div>
-            </div>
-            <div class="turn-choice" aria-label="Выбор очередности хода">
+                <div class="turn-choice" aria-label="Выбор очередности хода">
                 <button type="button" id="playFirst" aria-pressed="false">Играть первым</button>
                 <button type="button" id="playSecond" aria-pressed="false">Играть вторым</button>
             </div>
@@ -96,6 +95,7 @@
                     <div class="coin-pile"><strong>10</strong><span>монет</span></div>
                 </div>
             </section>
+            </div>
         </section>
     </main>
     <script src="theme.js"></script>
