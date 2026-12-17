@@ -604,9 +604,18 @@
                 turnDescription.textContent = "Кощей разделяет стопку на две...";
                 if (!await animatePileSplit(sourceTarget, removedTarget, counts[selectedMove.sourceIndex], selectedMove.transferAmount, animationId)) return;
 
-                koscheiHand.classList.remove("is-visible");
-                await waitForAnimation(220);
+                const handWidth = Number.parseFloat(koscheiHand.style.width) || Math.min(207, Math.max(140, window.innerWidth * 0.227));
+                const handLeft = Number.parseFloat(koscheiHand.style.left) || 0;
+                const handTop = Number.parseFloat(koscheiHand.style.top) || 0;
+                const retreat = koscheiHand.animate([
+                    { left: handLeft + "px", top: handTop + "px", opacity: 1, transform: "rotate(0deg)" },
+                    { left: (-handWidth * 1.05) + "px", top: handTop + "px", opacity: 0, transform: "rotate(-9deg)" }
+                ], { duration: 1500, easing: "cubic-bezier(.22,.75,.25,1)", fill: "forwards" });
+                try { await retreat.finished; } catch (error) {}
                 if (animationId !== botAnimationId) return;
+                koscheiHand.style.left = (-handWidth * 1.05) + "px";
+                koscheiHand.style.opacity = "0";
+                koscheiHand.classList.remove("is-visible");
                 koscheiHand.style.visibility = "hidden";
 
                 coinPiles.forEach(function (pile, index) {
