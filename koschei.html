@@ -270,6 +270,23 @@
             let sourceCountAtSelection = 0;
             let transferAmount = 1;
 
+            const progressKey = "koscheiGameProgress";
+
+            function saveGameProgress() {
+                const order = localStorage.getItem(storageKey);
+                const snapshot = {
+                    order: order,
+                    counts: Array.from(coinPiles).map(function (pile) { return Number(pile.dataset.count) || 0; }),
+                    gameState: gameState,
+                    removedIndex: removedPile ? Array.from(coinPiles).indexOf(removedPile) : null,
+                    sourceIndex: sourcePile ? Array.from(coinPiles).indexOf(sourcePile) : null,
+                    sourceCountAtSelection: sourceCountAtSelection,
+                    transferAmount: transferAmount,
+                    panelVisible: !gamePanel.hidden
+                };
+                localStorage.setItem(progressKey, JSON.stringify(snapshot));
+            }
+
             function coinWord(count) {
                 const lastTwo = count % 100;
                 const lastOne = count % 10;
@@ -344,6 +361,7 @@
                     pile.classList.add("pile-selected");
                     gameState = "split-source";
                     turnDescription.textContent = "Стопка убрана. Теперь выберите другую стопку, которую разделите на две меньшие.";
+                    saveGameProgress();
                     return;
                 }
                 if (gameState === "split-source") {
@@ -358,6 +376,7 @@
                     gameState = "adjust-split";
                     turnDescription.textContent = "Решите на какие две меньшие стопки разделите выбранную стопку монет.";
                     updateSplitControls();
+                    saveGameProgress();
                 }
             }
 
@@ -377,11 +396,13 @@
                 if (gameState !== "adjust-split" || transferAmount <= 1) return;
                 transferAmount--;
                 updateSplitControls();
+                saveGameProgress();
             });
             splitPlus.addEventListener("click", function () {
                 if (gameState !== "adjust-split" || transferAmount >= sourceCountAtSelection - 1) return;
                 transferAmount++;
                 updateSplitControls();
+                saveGameProgress();
             });
             confirmSplit.addEventListener("click", function () {
                 if (gameState !== "adjust-split" || !removedPile || !sourcePile) return;
@@ -390,6 +411,7 @@
                 splitControls.hidden = true;
                 clearPileSelection();
                 beginBotTurn();
+                saveGameProgress();
             });
 
             function setPlayerOrder(order) {
@@ -401,6 +423,7 @@
                 gamePanel.hidden = false;
                 if (isFirst) beginPlayerTurn();
                 else beginBotTurn();
+                saveGameProgress();
             }
 
             firstButton.addEventListener("click", function () { setPlayerOrder("first"); });
@@ -415,11 +438,56 @@
                     turnStatus.textContent = "Ваш ход";
                     turnDescription.textContent = "Сначала заберите одну стопку целиком.";
                 }
+                saveGameProgress();
             });
 
-            const savedOrder = localStorage.getItem(storageKey);
-            if (savedOrder === "first" || savedOrder === "second") {
-                setPlayerOrder(savedOrder);
+            const savedProgress = localStorage.getItem(progressKey);
+            if (savedProgress) {
+                try {
+                    const snapshot = JSON.parse(savedProgress);
+                    if (Array.isArray(snapshot.counts) && snapshot.counts.length === coinPiles.length) {
+                        snapshot.counts.forEach(function (count, index) {
+                            const safeCount = Math.max(0, Math.min(10, Number(count) || 0));
+                            setPileCount(coinPiles[index], safeCount);
+                        });
+                        if (snapshot.order === "first" || snapshot.order === "second") {
+                            localStorage.setItem(storageKey, snapshot.order);
+                            firstButton.setAttribute("aria-pressed", String(snapshot.order === "first"));
+                            secondButton.setAttribute("aria-pressed", String(snapshot.order === "second"));
+                        }
+                        gamePanel.hidden = snapshot.panelVisible === false;
+                        gameState = snapshot.gameState || "not-started";
+                        removedPile = Number.isInteger(snapshot.removedIndex) ? coinPiles[snapshot.removedIndex] || null : null;
+                        sourcePile = Number.isInteger(snapshot.sourceIndex) ? coinPiles[snapshot.sourceIndex] || null : null;
+                        sourceCountAtSelection = Number(snapshot.sourceCountAtSelection) || 0;
+                        transferAmount = Number(snapshot.transferAmount) || 1;
+                        clearPileSelection();
+                        splitControls.hidden = true;
+                        if (gameState === "remove") {
+                            turnStatus.textContent = "Ваш ход";
+                            turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                        } else if (gameState === "split-source") {
+                            turnStatus.textContent = "Ваш ход";
+                            turnDescription.textContent = "Стопка убрана. Теперь выберите другую стопку, которую разделите на две меньшие.";
+                            if (removedPile) removedPile.classList.add("pile-selected");
+                        } else if (gameState === "adjust-split") {
+                            turnStatus.textContent = "Ваш ход";
+                            turnDescription.textContent = "Решите на какие две меньшие стопки разделите выбранную стопку монет.";
+                            if (removedPile) removedPile.classList.add("pile-selected");
+                            if (sourcePile) sourcePile.classList.add("pile-selected");
+                            splitControls.hidden = false;
+                            updateSplitControls();
+                        } else if (gameState === "bot") {
+                            turnStatus.textContent = "Ход Кощея";
+                            turnDescription.textContent = "Теперь очередь Кощея.";
+                        }
+                    }
+                } catch (error) {
+                    localStorage.removeItem(progressKey);
+                }
+            } else {
+                const savedOrder = localStorage.getItem(storageKey);
+                if (savedOrder === "first" || savedOrder === "second") setPlayerOrder(savedOrder);
             }
         })();
     </script>
