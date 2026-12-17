@@ -43,8 +43,8 @@
         .coin-stack { height: 210px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 25px; }
         .coin-disc { position: absolute; z-index: var(--coin-index); bottom: calc(24px + var(--coin-index) * 12px + var(--coin-rise, 0px)); left: calc(50% + var(--coin-shift, 0px)); width: 112px; height: 56px; transform: translateX(-50%) rotate(var(--coin-tilt, 0deg)); overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.28)); }
         .coin-disc svg { display: block; width: 100%; height: 100%; overflow: visible; }
-        .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 17px; transform: translateX(-50%); border: 1px solid #80501d; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #d5a45a, #79502a); box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,177,.45); }
-        .coin-stand::before { content: ""; position: absolute; left: 8px; right: 8px; top: -4px; height: 5px; border-radius: 50%; background: #e5bd78; border: 1px solid #80501d; }
+        .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 17px; transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.32)); }
+        .coin-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-count { display: block; margin-top: 3px; color: #f3ae34; font-size: 16px; }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
@@ -167,6 +167,24 @@
                 const stand = document.createElement("span");
                 stand.className = "coin-stand";
                 stand.setAttribute("aria-hidden", "true");
+                stand.innerHTML = `<svg viewBox="0 0 120 18" focusable="false">
+                    <defs>
+                        <linearGradient id="standSide${coinSvgId}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#d9a75d"/>
+                            <stop offset=".45" stop-color="#a96c32"/>
+                            <stop offset="1" stop-color="#68401f"/>
+                        </linearGradient>
+                        <linearGradient id="standTop${coinSvgId}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#f4d08a"/>
+                            <stop offset=".65" stop-color="#d5a45a"/>
+                            <stop offset="1" stop-color="#b77a3d"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M8 4 C8 9.3 112 9.3 112 4 L112 11 C112 16.3 8 16.3 8 11 Z" fill="url(#standSide${coinSvgId})" stroke="#70451f" stroke-width="1.2"/>
+                    <path d="M8 11 C8 16.3 112 16.3 112 11" fill="none" stroke="#633a1b" stroke-width="1"/>
+                    <ellipse cx="60" cy="4" rx="52" ry="4" fill="url(#standTop${coinSvgId})" stroke="#80501d" stroke-width="1.2"/>
+                    <ellipse cx="60" cy="3.7" rx="47" ry="2.7" fill="none" stroke="#ffe2a5" stroke-width=".8" opacity=".85"/>
+                </svg>`;
                 stack.appendChild(stand);
             });
 
