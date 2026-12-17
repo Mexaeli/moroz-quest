@@ -66,7 +66,7 @@
         .coin-count { display: block; margin-top: 3px; margin-bottom: 8px; color: #f3ae34; font-size: 16px; }
         .koschei-hand { position: fixed; z-index: 30; left: 0; top: 0; width: clamp(140px, 22.7vw, 207px); height: auto; pointer-events: none; opacity: 0; visibility: hidden; filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); transform-origin: 72% 82%; }
         .koschei-hand.is-visible { visibility: visible; opacity: 1; }
-        .coin-disc.coin-vanish { animation: coinVanish .32s ease forwards; }
+        .coin-disc.coin-vanish { animation: coinVanish .55s ease forwards; }
         .coin-disc.coin-reveal { animation: coinReveal .7s cubic-bezier(.2,.8,.2,1) both; }
         @keyframes coinVanish { to { opacity: 0; filter: blur(2px); } }
         @keyframes coinReveal { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
@@ -340,10 +340,10 @@
                     return coin.style.display !== "none";
                 });
                 coins.forEach(function (coin, index) {
-                    coin.style.animationDelay = (index * 18) + "ms";
+                    coin.style.animationDelay = (index * 90) + "ms";
                     coin.classList.add("coin-vanish");
                 });
-                await waitForAnimation(360 + coins.length * 18);
+                await waitForAnimation(600 + Math.max(0, coins.length - 1) * 90);
                 if (animationId !== botAnimationId) return false;
                 coins.forEach(function (coin) {
                     coin.classList.remove("coin-vanish");
@@ -356,27 +356,35 @@
             async function animatePileSplit(source, destination, sourceCount, transferAmount, animationId) {
                 const remaining = sourceCount - transferAmount;
                 const sourceCoins = Array.from(source.querySelectorAll(".coin-disc"));
-                sourceCoins.forEach(function (coin, index) {
-                    if (index >= remaining && coin.style.display !== "none") coin.classList.add("coin-vanish");
-                });
-                await waitForAnimation(320);
-                if (animationId !== botAnimationId) return false;
-                sourceCoins.forEach(function (coin) { coin.classList.remove("coin-vanish"); });
-                setPileCount(source, remaining);
+                const destinationCoins = Array.from(destination.querySelectorAll(".coin-disc")).slice(0, transferAmount);
+
+                // Монеты одновременно и по одной уходят из исходной стопки
+                // и появляются в освободившейся стопке.
                 setPileCount(destination, transferAmount);
-                const revealed = Array.from(destination.querySelectorAll(".coin-disc")).filter(function (coin) {
-                    return coin.style.display !== "none";
+                sourceCoins.forEach(function (coin, index) {
+                    if (index >= remaining) {
+                        coin.style.animationDelay = ((index - remaining) * 180) + "ms";
+                        coin.classList.add("coin-vanish");
+                    }
                 });
-                revealed.forEach(function (coin, index) {
+                destinationCoins.forEach(function (coin, index) {
                     coin.style.animationDelay = (index * 180) + "ms";
                     coin.classList.add("coin-reveal");
                 });
-                await waitForAnimation(760 + revealed.length * 180);
-                revealed.forEach(function (coin) {
+
+                await waitForAnimation(760 + Math.max(0, transferAmount - 1) * 180);
+                if (animationId !== botAnimationId) return false;
+
+                sourceCoins.forEach(function (coin) {
+                    coin.classList.remove("coin-vanish");
+                    coin.style.animationDelay = "";
+                });
+                destinationCoins.forEach(function (coin) {
                     coin.classList.remove("coin-reveal");
                     coin.style.animationDelay = "";
                 });
-                return animationId === botAnimationId;
+                setPileCount(source, remaining);
+                return true;
             }
 
             function saveGameProgress() {
