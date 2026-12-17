@@ -550,10 +550,28 @@
                 turnStatus.textContent = "Ход Кощея";
                 turnDescription.textContent = "Кощей выбирает ход...";
 
-                const winningMoves = legalMoves.filter(function (move) {
-                    return isLosingPosition(getPositionAfterMove(counts, move));
-                });
-                const selectedMove = chooseRandom(winningMoves.length ? winningMoves : legalMoves);
+                let selectedMove;
+
+                if (isLosingPosition(counts)) {
+                    // В проигрышной позиции Кощей старается запутать игрока:
+                    // выбирает ход в позицию с тремя чётными и одной нечётной
+                    // стопкой либо с четырьмя чётными стопками.
+                    const confusingMoves = legalMoves.filter(function (move) {
+                        const nextCounts = getPositionAfterMove(counts, move);
+                        const evenCount = nextCounts.filter(function (count) {
+                            return count % 2 === 0;
+                        }).length;
+                        return evenCount === 3 || evenCount === 4;
+                    });
+
+                    selectedMove = chooseRandom(confusingMoves.length ? confusingMoves : legalMoves);
+                } else {
+                    // В выигрышной позиции Кощей продолжает играть оптимально.
+                    const winningMoves = legalMoves.filter(function (move) {
+                        return isLosingPosition(getPositionAfterMove(counts, move));
+                    });
+                    selectedMove = chooseRandom(winningMoves.length ? winningMoves : legalMoves);
+                }
                 const nextCounts = getPositionAfterMove(counts, selectedMove);
                 const removedTarget = coinPiles[selectedMove.removedIndex];
                 const sourceTarget = coinPiles[selectedMove.sourceIndex];
