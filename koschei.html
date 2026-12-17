@@ -38,7 +38,25 @@
         .game-panel[hidden] { display: none; }
         .game-panel h2 { margin-bottom: 12px; color: #f3ae34; font-size: 25px; font-weight: normal; }
         .game-panel p { color: #e3e9f0; font-size: 18px; line-height: 1.6; }
-        #turnDescription { margin-top: 18px; }
+        .turn-status { padding: 14px 16px; border: 1px solid rgba(243,174,52,.45); border-radius: 4px; background: rgba(243,174,52,.08); }
+        .turn-status strong { display: block; color: #f3ae34; font-size: 20px; font-weight: normal; margin-bottom: 5px; }
+        #turnPrompt { margin-top: 12px; }
+        .coin-pile { cursor: pointer; transition: border-color .2s, background .2s, opacity .2s; }
+        .coin-pile:hover:not(.pile-disabled) { border-color: #f3ae34; background: linear-gradient(180deg, rgba(243,174,52,.16), rgba(10,19,32,.35)); }
+        .coin-pile.pile-selected { border-color: #f3ae34; box-shadow: 0 0 0 1px rgba(243,174,52,.35), 0 0 18px rgba(243,174,52,.12); }
+        .coin-pile.pile-disabled { cursor: default; opacity: .55; }
+        .split-controls { margin: 20px auto 0; max-width: 440px; padding: 18px; border: 1px solid rgba(243,174,52,.45); border-radius: 5px; background: rgba(243,174,52,.07); }
+        .split-controls[hidden] { display: none; }
+        .split-controls h3 { color: #f3ae34; font-size: 19px; font-weight: normal; margin-bottom: 14px; }
+        .split-values { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+        .split-value { padding: 12px; border-radius: 4px; background: rgba(10,19,32,.55); }
+        .split-value strong { display: block; color: #f3ae34; font-size: 28px; font-weight: normal; }
+        .split-value span { color: #c9d5e5; font-size: 13px; }
+        .split-buttons { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 12px 0 16px; }
+        .split-buttons button, .split-confirm { padding: 9px 17px; border: 1px solid #f3ae34; border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, serif; cursor: pointer; }
+        .split-buttons button { min-width: 44px; font-size: 22px; }
+        .split-confirm { background: rgba(243,174,52,.15); }
+        .split-buttons button:disabled { opacity: .4; cursor: not-allowed; }
         .coin-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
         .coin-pile { min-width: 0; padding: 20px 12px 16px; border: 1px solid rgba(243,174,52,.35); background: linear-gradient(180deg, rgba(243,174,52,.08), rgba(10,19,32,.25)); border-radius: 5px; color: #f3ae34; }
         .coin-stack { height: 290px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 25px; margin-top: -8px; }
@@ -97,13 +115,30 @@
             </div>
             <section class="game-panel" id="gamePanel" aria-live="polite" hidden>
                 <h2 id="gameHeading">Игра с Кощеем</h2>
+                <div class="turn-status" aria-live="polite">
+                    <strong id="turnStatus">Ваш ход</strong>
+                    <p id="turnDescription">Сначала заберите одну стопку целиком.</p>
+                </div>
+                <p id="turnPrompt">Выберите стопку, которую хотите забрать.</p>
                 <div class="coin-piles" id="coinPiles" aria-label="Начальное расположение стопок монет">
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                 </div>
-                <p id="turnDescription">Вы выбрали очередность хода.</p>
+                <div class="split-controls" id="splitControls" hidden>
+                    <h3>Разделение стопки</h3>
+                    <div class="split-values">
+                        <div class="split-value"><strong id="sourceRemaining">9</strong><span>Останется в исходной стопке</span></div>
+                        <div class="split-value"><strong id="destinationAmount">1</strong><span>Перейдёт в пустую стопку</span></div>
+                    </div>
+                    <div class="split-buttons">
+                        <button type="button" id="splitMinus" aria-label="Уменьшить количество переносимых монет">−</button>
+                        <span id="splitAmountLabel">1 монета</span>
+                        <button type="button" id="splitPlus" aria-label="Увеличить количество переносимых монет">+</button>
+                    </div>
+                    <button type="button" class="split-confirm" id="confirmSplit">Подтвердить разделение</button>
+                </div>
                 <div class="restart-choice"><button type="button" id="restartPage">Начать заново</button></div>
             </section>
         </section>
@@ -209,15 +244,141 @@
                 stack.appendChild(stand);
             });
 
+            const turnStatus = document.getElementById("turnStatus");
+            const turnPrompt = document.getElementById("turnPrompt");
+            const splitControls = document.getElementById("splitControls");
+            const sourceRemaining = document.getElementById("sourceRemaining");
+            const destinationAmount = document.getElementById("destinationAmount");
+            const splitAmountLabel = document.getElementById("splitAmountLabel");
+            const splitMinus = document.getElementById("splitMinus");
+            const splitPlus = document.getElementById("splitPlus");
+            const confirmSplit = document.getElementById("confirmSplit");
+
+            let gameState = "not-started";
+            let removedPile = null;
+            let sourcePile = null;
+            let sourceCountAtSelection = 0;
+            let transferAmount = 1;
+
+            function coinWord(count) {
+                const lastTwo = count % 100;
+                const lastOne = count % 10;
+                if (lastTwo >= 11 && lastTwo <= 14) return "монет";
+                if (lastOne === 1) return "монета";
+                if (lastOne >= 2 && lastOne <= 4) return "монеты";
+                return "монет";
+            }
+
+            function setPileCount(pile, count) {
+                pile.dataset.count = String(count);
+                updateCoinCountLabel(pile);
+                pile.querySelectorAll(".coin-disc").forEach(function (coin, index) {
+                    coin.style.display = index < count ? "" : "none";
+                });
+                pile.classList.toggle("pile-disabled", count === 0);
+                pile.setAttribute("aria-label", "Стопка: " + count + " " + coinWord(count));
+            }
+
+            function clearPileSelection() {
+                coinPiles.forEach(function (pile) { pile.classList.remove("pile-selected"); });
+            }
+
+            function beginPlayerTurn() {
+                gameState = "remove";
+                removedPile = null;
+                sourcePile = null;
+                splitControls.hidden = true;
+                clearPileSelection();
+                turnStatus.textContent = "Ваш ход";
+                turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                turnPrompt.textContent = "Выберите стопку, которую хотите забрать.";
+            }
+
+            function beginBotTurn() {
+                gameState = "bot";
+                splitControls.hidden = true;
+                clearPileSelection();
+                turnStatus.textContent = "Ход Кощея";
+                turnDescription.textContent = "Теперь очередь Кощея.";
+                turnPrompt.textContent = "Кащей думает над своим ходом.";
+            }
+
+            function updateSplitControls() {
+                sourceRemaining.textContent = sourceCountAtSelection - transferAmount;
+                destinationAmount.textContent = transferAmount;
+                splitAmountLabel.textContent = transferAmount + " " + coinWord(transferAmount);
+                splitMinus.disabled = transferAmount <= 1;
+                splitPlus.disabled = transferAmount >= sourceCountAtSelection - 1;
+            }
+
+            function handlePileClick(pile) {
+                const count = Number(pile.dataset.count) || 0;
+                if (gameState === "remove") {
+                    if (count < 1) return;
+                    removedPile = pile;
+                    setPileCount(pile, 0);
+                    pile.classList.add("pile-selected");
+                    gameState = "split-source";
+                    turnDescription.textContent = "Стопка убрана. Теперь выберите другую стопку, которую разделите на две меньшие.";
+                    turnPrompt.textContent = "Выберите стопку, которую хотите разделить на две меньшие.";
+                    return;
+                }
+                if (gameState === "split-source") {
+                    if (pile === removedPile || count < 2) return;
+                    sourcePile = pile;
+                    sourceCountAtSelection = count;
+                    transferAmount = 1;
+                    clearPileSelection();
+                    removedPile.classList.add("pile-selected");
+                    sourcePile.classList.add("pile-selected");
+                    splitControls.hidden = false;
+                    gameState = "adjust-split";
+                    turnDescription.textContent = "Настройте количество монет для двух меньших стопок.";
+                    turnPrompt.textContent = "Нажимайте «−» и «+», чтобы выбрать, сколько монет перенести в пустую стопку.";
+                    updateSplitControls();
+                }
+            }
+
+            coinPiles.forEach(function (pile) {
+                pile.setAttribute("role", "button");
+                pile.setAttribute("tabindex", "0");
+                pile.addEventListener("click", function () { handlePileClick(pile); });
+                pile.addEventListener("keydown", function (event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        handlePileClick(pile);
+                    }
+                });
+            });
+
+            splitMinus.addEventListener("click", function () {
+                if (gameState !== "adjust-split" || transferAmount <= 1) return;
+                transferAmount--;
+                updateSplitControls();
+            });
+            splitPlus.addEventListener("click", function () {
+                if (gameState !== "adjust-split" || transferAmount >= sourceCountAtSelection - 1) return;
+                transferAmount++;
+                updateSplitControls();
+            });
+            confirmSplit.addEventListener("click", function () {
+                if (gameState !== "adjust-split" || !removedPile || !sourcePile) return;
+                setPileCount(sourcePile, sourceCountAtSelection - transferAmount);
+                setPileCount(removedPile, transferAmount);
+                splitControls.hidden = true;
+                clearPileSelection();
+                beginBotTurn();
+            });
+
             function setPlayerOrder(order) {
                 localStorage.setItem(storageKey, order);
                 const isFirst = order === "first";
                 firstButton.setAttribute("aria-pressed", String(isFirst));
                 secondButton.setAttribute("aria-pressed", String(!isFirst));
-                turnDescription.textContent = isFirst
-                    ? "Вы выбрали играть первым. Ваш ход будет первым, затем ходит Кощей."
-                    : "Вы выбрали играть вторым. Первым ходит Кощей, затем ваш ход.";
+                coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
                 gamePanel.hidden = false;
+                if (isFirst) beginPlayerTurn();
+                else beginBotTurn();
             }
 
             firstButton.addEventListener("click", function () { setPlayerOrder("first"); });
