@@ -344,6 +344,7 @@
 
             function beginPlayerTurn() {
                 gameResult.hidden = true;
+                gameResult.textContent = "";
                 if (allPilesHaveOneCoin()) {
                     finishGame("lost");
                     return;
@@ -361,6 +362,7 @@
 
             function beginBotTurn() {
                 gameResult.hidden = true;
+                gameResult.textContent = "";
                 if (allPilesHaveOneCoin()) {
                     finishGame("won");
                     return;
