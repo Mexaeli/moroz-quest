@@ -40,10 +40,11 @@
         .game-panel p { color: #e3e9f0; font-size: 18px; line-height: 1.6; }
         .coin-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
         .coin-pile { min-width: 0; padding: 14px 8px 12px; border: 1px solid rgba(243,174,52,.35); background: linear-gradient(180deg, rgba(243,174,52,.08), rgba(10,19,32,.25)); border-radius: 5px; color: #f3ae34; }
-        .coin-stack { height: 158px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 24px; }
-        .coin-disc { position: absolute; bottom: calc(23px + var(--coin-index) * 9px); left: calc(50% + var(--coin-shift, 0px)); width: 96px; height: 19px; transform: translateX(-50%); border: 1px solid #9b5d0d; border-radius: 3px; background: linear-gradient(180deg, #e6a52d 0%, #bd7617 18%, #f2b83e 38%, #d58a1e 72%, #96540d 100%); box-shadow: inset 0 2px 2px rgba(255,239,177,.55), inset 0 -3px 2px rgba(92,48,5,.48), 0 3px 4px rgba(0,0,0,.42); }
-        .coin-disc::before { content: ""; position: absolute; left: 2px; right: 2px; top: -6px; height: 7px; border: 1px solid #e8b64e; border-bottom-color: #a86612; border-radius: 2px 2px 1px 1px; background: linear-gradient(180deg, #fff0ad 0%, #f8cf68 55%, #d99527 100%); clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); }
-        .coin-disc::after { content: ""; position: absolute; left: 7px; right: 7px; top: 2px; height: 2px; border-radius: 2px; background: rgba(255,239,178,.65); }
+        .coin-stack { height: 178px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 25px; }
+        .coin-disc { position: absolute; bottom: calc(23px + var(--coin-index) * 10px); left: calc(50% + var(--coin-shift, 0px)); width: 104px; height: 25px; transform: translateX(-50%) rotate(var(--coin-tilt, 0deg)); border: 1px solid #a65d08; border-radius: 50%; background: repeating-linear-gradient(90deg, rgba(255,239,155,.72) 0 2px, transparent 2px 5px), linear-gradient(180deg, #f9c64e 0%, #d9820d 18%, #f4ad22 48%, #b96708 83%, #884604 100%); box-shadow: inset 0 3px 2px rgba(255,244,183,.7), inset 0 -4px 2px rgba(105,49,0,.48), 0 3px 4px rgba(0,0,0,.42); }
+        .coin-disc::before { content: ""; position: absolute; left: 1px; right: 1px; top: -12px; height: 24px; border: 2px solid #d88a12; border-bottom: 1px solid #a85c08; border-radius: 50%; background: radial-gradient(ellipse at 35% 25%, #fff4b7 0%, #ffdc73 28%, #f5b52f 62%, #c9780b 100%); box-shadow: inset 0 2px 3px rgba(255,255,220,.8), inset 0 -2px 4px rgba(139,73,0,.35); }
+        .coin-disc:last-of-type::before { content: "☠"; display: flex; align-items: center; justify-content: center; color: #9b5708; font-family: Georgia, serif; font-size: 17px; font-weight: bold; text-shadow: 0 1px 0 rgba(255,246,190,.9); }
+        .coin-disc::after { content: ""; position: absolute; left: 5px; right: 5px; top: 3px; height: 2px; border-radius: 50%; background: rgba(255,247,196,.75); }
         .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 17px; transform: translateX(-50%); border: 1px solid #80501d; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #d5a45a, #79502a); box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,177,.45); }
         .coin-stand::before { content: ""; position: absolute; left: 8px; right: 8px; top: -4px; height: 5px; border-radius: 50%; background: #e5bd78; border: 1px solid #80501d; }
         .coin-count { display: block; margin-top: 3px; color: #f3ae34; font-size: 16px; }
@@ -121,8 +122,10 @@
                     const coin = document.createElement("span");
                     coin.className = "coin-disc";
                     coin.style.setProperty("--coin-index", i);
-                    const offsets = [-7, 4, -3, 8, -5, 5, -8, 3, -2, 6];
+                    const offsets = [-5, 3, -2, 6, -4, 4, -6, 2, -1, 5];
+                    const tilts = [-2, 1.5, -1, 2, -1.5, 1, -2, 1.5, -1, 0];
                     coin.style.setProperty("--coin-shift", offsets[i % offsets.length] + "px");
+                    coin.style.setProperty("--coin-tilt", tilts[i % tilts.length] + "deg");
                     stack.appendChild(coin);
                 }
                 const stand = document.createElement("span");
