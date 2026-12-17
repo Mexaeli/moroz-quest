@@ -40,11 +40,10 @@
         .game-panel p { color: #e3e9f0; font-size: 18px; line-height: 1.6; }
         .coin-piles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
         .coin-pile { min-width: 0; padding: 14px 8px 12px; border: 1px solid rgba(243,174,52,.35); background: linear-gradient(180deg, rgba(243,174,52,.08), rgba(10,19,32,.25)); border-radius: 5px; color: #f3ae34; }
-        .coin-pile-label { display: block; margin-bottom: 10px; color: #d8e0ea; font-size: 14px; }
         .coin-stack { height: 126px; display: flex; align-items: flex-end; justify-content: center; position: relative; padding-bottom: 24px; }
-        .coin-disc { position: absolute; bottom: calc(23px + var(--coin-index) * 8px); left: 50%; width: 72px; height: 15px; transform: translateX(-50%); border: 1px solid #a96812; border-radius: 50%; background: linear-gradient(180deg, #ffe49a 0%, #f3ae34 45%, #c77a17 100%); box-shadow: inset 0 2px 0 rgba(255,255,220,.7), inset 0 -2px 0 rgba(112,62,8,.35), 0 2px 2px rgba(0,0,0,.35); }
+        .coin-disc { position: absolute; bottom: calc(23px + var(--coin-index) * 8px); left: 50%; width: 72px; height: 20px; transform: translateX(-50%); border: 1px solid #a96812; border-radius: 50%; background: linear-gradient(180deg, #fff0bd 0%, #ffd66d 20%, #f3ae34 52%, #d8891d 82%, #a96312 100%); box-shadow: inset 0 3px 0 rgba(255,255,230,.8), inset 0 -3px 0 rgba(112,62,8,.45), 0 2px 3px rgba(0,0,0,.4); }
         .coin-disc::after { content: ""; position: absolute; inset: 3px 5px; border: 1px solid rgba(145,83,12,.55); border-radius: 50%; }
-        .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 104px; height: 15px; transform: translateX(-50%); border: 1px solid #80501d; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #d5a45a, #79502a); box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,177,.45); }
+        .coin-stand { position: absolute; bottom: 7px; left: 50%; width: 112px; height: 17px; transform: translateX(-50%); border: 1px solid #80501d; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #d5a45a, #79502a); box-shadow: 0 5px 8px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,230,177,.45); }
         .coin-stand::before { content: ""; position: absolute; left: 8px; right: 8px; top: -4px; height: 5px; border-radius: 50%; background: #e5bd78; border: 1px solid #80501d; }
         .coin-count { display: block; margin-top: 3px; color: #f3ae34; font-size: 16px; }
         @media (max-width: 520px) { .coin-piles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .turn-choice button { width: 100%; } }
@@ -96,10 +95,10 @@
                 <h2 id="gameHeading">Игра с Кощеем</h2>
                 <p id="turnDescription">Вы выбрали очередность хода.</p>
                 <div class="coin-piles" id="coinPiles" aria-label="Начальное расположение стопок монет">
-                    <div class="coin-pile" data-count="10"><span class="coin-pile-label">Стопка 1</span><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
-                    <div class="coin-pile" data-count="10"><span class="coin-pile-label">Стопка 2</span><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
-                    <div class="coin-pile" data-count="10"><span class="coin-pile-label">Стопка 3</span><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
-                    <div class="coin-pile" data-count="10"><span class="coin-pile-label">Стопка 4</span><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
+                    <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
+                    <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
+                    <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
+                    <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
                 </div>
             </section>
         </section>
