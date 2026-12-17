@@ -65,7 +65,8 @@
         .coin-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-count { display: block; margin-top: 3px; margin-bottom: 8px; color: #f3ae34; font-size: 16px; }
         .game-result { margin: 22px auto 0; max-width: 620px; color: #e3e9f0; font-size: 18px; line-height: 1.7; text-align: left; }
-        .game-result[hidden] { display: none; }
+        .game-result[hidden], .victory-story[hidden] { display: none; }
+        .victory-story { margin-top: 24px; padding: clamp(26px, 5vw, 48px); border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.72); box-shadow: 0 18px 60px rgba(0,0,0,.22); color: #e3e9f0; font-size: 20px; line-height: 1.8; text-align: left; }
         .restart-choice { margin-top: 24px; text-align: center; }
         .restart-choice button { padding: 12px 26px; border: 1px solid rgba(243,174,52,.75); border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
         .restart-choice button:hover { background: rgba(243,174,52,.14); color: #f3ae34; }
@@ -153,6 +154,7 @@
                 <div class="game-result" id="gameResult" hidden></div>
                 <div class="restart-choice"><button type="button" id="restartPage">Начать заново</button></div>
             </section>
+            <section class="victory-story" id="victoryStory" hidden>победа над кощеем</section>
         </section>
     </main>
     <script src="theme.js"></script>
@@ -164,6 +166,9 @@
             const gamePanel = document.getElementById("gamePanel");
             const turnDescription = document.getElementById("turnDescription");
             const gameResult = document.getElementById("gameResult");
+            const victoryStory = document.getElementById("victoryStory");
+            const victoryKey = "koscheiDefeated";
+            victoryStory.hidden = localStorage.getItem(victoryKey) !== "true";
             const coinPiles = document.querySelectorAll(".coin-pile");
 
             function updateCoinCountLabel(pile) {
@@ -319,6 +324,10 @@
 
             function finishGame(outcome) {
                 gameState = outcome;
+                if (outcome === "won") {
+                    localStorage.setItem(victoryKey, "true");
+                    victoryStory.hidden = false;
+                }
                 splitControls.hidden = true;
                 clearPileSelection();
                 gameResult.hidden = false;
