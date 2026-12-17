@@ -64,6 +64,12 @@
         .coin-stand { position: absolute; z-index: 0; bottom: 7px; left: 50%; width: 176px; height: 27px; transform: translateX(-50%); filter: drop-shadow(0 4px 4px rgba(0,0,0,.32)); }
         .coin-stand svg { display: block; width: 100%; height: 100%; overflow: visible; }
         .coin-count { display: block; margin-top: 3px; margin-bottom: 8px; color: #f3ae34; font-size: 16px; }
+        .koschei-hand { position: fixed; z-index: 30; left: 0; top: 0; width: clamp(210px, 34vw, 310px); height: auto; pointer-events: none; opacity: 0; visibility: hidden; filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); transform-origin: 72% 82%; }
+        .koschei-hand.is-visible { visibility: visible; opacity: 1; }
+        .coin-disc.coin-vanish { animation: coinVanish .32s ease forwards; }
+        .coin-disc.coin-reveal { animation: coinReveal .42s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes coinVanish { to { opacity: 0; filter: blur(2px); } }
+        @keyframes coinReveal { from { opacity: 0; translate: 0 -18px; } to { opacity: 1; translate: 0 0; } }
         .game-result { margin: 22px auto 0; max-width: 620px; color: #e3e9f0; font-size: 18px; line-height: 1.7; text-align: left; }
         .game-result[hidden], .victory-story[hidden] { display: none; }
         .victory-story { margin-top: 24px; padding: clamp(26px, 5vw, 48px); border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.72); box-shadow: 0 18px 60px rgba(0,0,0,.22); color: #e3e9f0; font-size: 20px; line-height: 1.8; text-align: left; }
@@ -81,6 +87,7 @@
         <div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div>
         <div class="flake">❄</div><div class="flake">❅</div><div class="flake">❄</div><div class="flake">❅</div>
     </div>
+    <img class="koschei-hand" id="koscheiHand" alt="" aria-hidden="true" src="data:image/webp;base64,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">
     <main>
         <section class="content">
             <div class="ornament">✦ ❄ ✦</div>
@@ -170,6 +177,8 @@
             const victoryKey = "koscheiDefeated";
             victoryStory.hidden = localStorage.getItem(victoryKey) !== "true";
             const coinPiles = document.querySelectorAll(".coin-pile");
+            const koscheiHand = document.getElementById("koscheiHand");
+            let botAnimationId = 0;
 
             function updateCoinCountLabel(pile) {
                 const count = Math.max(0, Number(pile.dataset.count) || 0);
@@ -277,6 +286,98 @@
             let transferAmount = 1;
 
             const progressKey = "koscheiGameProgress";
+
+            function waitForAnimation(ms) {
+                return new Promise(function (resolve) { setTimeout(resolve, ms); });
+            }
+
+            function hideKoscheiHand() {
+                botAnimationId++;
+                koscheiHand.classList.remove("is-visible");
+                koscheiHand.style.visibility = "hidden";
+            }
+
+            async function moveKoscheiHandToPile(pile, animationId, fromLeft) {
+                const stack = pile.querySelector(".coin-stack");
+                const rect = stack.getBoundingClientRect();
+                const handWidth = Math.min(310, Math.max(210, window.innerWidth * 0.34));
+                const handHeight = handWidth * 345 / 520;
+                const targetX = rect.left + rect.width * 0.53 - handWidth * 0.75;
+                const targetY = rect.top + rect.height * 0.58 - handHeight * 0.88;
+                const startX = fromLeft ? -handWidth * 0.92 : Number.parseFloat(koscheiHand.style.left) || targetX;
+                const startY = fromLeft ? targetY : Number.parseFloat(koscheiHand.style.top) || targetY;
+
+                koscheiHand.style.width = handWidth + "px";
+                koscheiHand.style.left = startX + "px";
+                koscheiHand.style.top = startY + "px";
+                koscheiHand.style.visibility = "visible";
+                koscheiHand.classList.add("is-visible");
+
+                const movement = koscheiHand.animate([
+                    { left: startX + "px", top: startY + "px", opacity: fromLeft ? 0 : 1, transform: "rotate(-9deg)" },
+                    { left: targetX + "px", top: targetY + "px", opacity: 1, transform: "rotate(0deg)" }
+                ], { duration: fromLeft ? 620 : 480, easing: "cubic-bezier(.22,.75,.25,1)", fill: "forwards" });
+                try { await movement.finished; } catch (error) {}
+                if (animationId !== botAnimationId) return false;
+                koscheiHand.style.left = targetX + "px";
+                koscheiHand.style.top = targetY + "px";
+                koscheiHand.style.opacity = "1";
+                return true;
+            }
+
+            async function pressWithKoscheiHand(animationId) {
+                const press = koscheiHand.animate([
+                    { transform: "rotate(0deg) translateY(0)" },
+                    { transform: "rotate(5deg) translateY(13px)" },
+                    { transform: "rotate(-2deg) translateY(1px)" }
+                ], { duration: 360, easing: "ease-in-out" });
+                try { await press.finished; } catch (error) {}
+                return animationId === botAnimationId;
+            }
+
+            async function animatePileRemoval(pile, animationId) {
+                const coins = Array.from(pile.querySelectorAll(".coin-disc")).filter(function (coin) {
+                    return coin.style.display !== "none";
+                });
+                coins.forEach(function (coin, index) {
+                    coin.style.animationDelay = (index * 18) + "ms";
+                    coin.classList.add("coin-vanish");
+                });
+                await waitForAnimation(360 + coins.length * 18);
+                if (animationId !== botAnimationId) return false;
+                coins.forEach(function (coin) {
+                    coin.classList.remove("coin-vanish");
+                    coin.style.animationDelay = "";
+                });
+                setPileCount(pile, 0);
+                return true;
+            }
+
+            async function animatePileSplit(source, destination, sourceCount, transferAmount, animationId) {
+                const remaining = sourceCount - transferAmount;
+                const sourceCoins = Array.from(source.querySelectorAll(".coin-disc"));
+                sourceCoins.forEach(function (coin, index) {
+                    if (index >= remaining && coin.style.display !== "none") coin.classList.add("coin-vanish");
+                });
+                await waitForAnimation(320);
+                if (animationId !== botAnimationId) return false;
+                sourceCoins.forEach(function (coin) { coin.classList.remove("coin-vanish"); });
+                setPileCount(source, remaining);
+                setPileCount(destination, transferAmount);
+                const revealed = Array.from(destination.querySelectorAll(".coin-disc")).filter(function (coin) {
+                    return coin.style.display !== "none";
+                });
+                revealed.forEach(function (coin, index) {
+                    coin.style.animationDelay = (index * 24) + "ms";
+                    coin.classList.add("coin-reveal");
+                });
+                await waitForAnimation(460 + revealed.length * 24);
+                revealed.forEach(function (coin) {
+                    coin.classList.remove("coin-reveal");
+                    coin.style.animationDelay = "";
+                });
+                return animationId === botAnimationId;
+            }
 
             function saveGameProgress() {
                 const order = localStorage.getItem(storageKey);
@@ -417,13 +518,21 @@
                 return items[Math.floor(Math.random() * items.length)];
             }
 
-            function beginBotTurn() {
+            async function beginBotTurn() {
+                hideKoscheiHand();
+                const animationId = botAnimationId;
                 gameResult.hidden = true;
                 gameResult.textContent = "";
                 const counts = Array.from(coinPiles).map(function (pile) {
                     return Number(pile.dataset.count) || 0;
                 });
                 const legalMoves = getLegalMoves(counts);
+
+                if (allPilesHaveOneCoin()) {
+                    finishGame("won");
+                    saveGameProgress();
+                    return;
+                }
 
                 if (legalMoves.length === 0) {
                     finishGame("won");
@@ -441,26 +550,42 @@
                 turnStatus.textContent = "Ход Кощея";
                 turnDescription.textContent = "Кощей выбирает ход...";
 
-                // Кощей случайно выбирает только среди ходов,
-                // после которых игрок получает проигрышную позицию.
                 const winningMoves = legalMoves.filter(function (move) {
                     return isLosingPosition(getPositionAfterMove(counts, move));
                 });
-
-                // Если позиция уже проигрышная для Кощея, избежать поражения нельзя.
-                // В этом случае он выбирает случайный допустимый ход.
                 const selectedMove = chooseRandom(winningMoves.length ? winningMoves : legalMoves);
                 const nextCounts = getPositionAfterMove(counts, selectedMove);
+                const removedTarget = coinPiles[selectedMove.removedIndex];
+                const sourceTarget = coinPiles[selectedMove.sourceIndex];
+
+                turnDescription.textContent = "Кощей тянется к первой стопке...";
+                if (!await moveKoscheiHandToPile(removedTarget, animationId, true)) return;
+                if (!await pressWithKoscheiHand(animationId)) return;
+                turnDescription.textContent = "Кощей убирает стопку монет...";
+                if (!await animatePileRemoval(removedTarget, animationId)) return;
+
+                turnDescription.textContent = "Теперь Кощей выбирает вторую стопку...";
+                if (!await moveKoscheiHandToPile(sourceTarget, animationId, false)) return;
+                if (!await pressWithKoscheiHand(animationId)) return;
+                turnDescription.textContent = "Кощей разделяет стопку на две...";
+                if (!await animatePileSplit(sourceTarget, removedTarget, counts[selectedMove.sourceIndex], selectedMove.transferAmount, animationId)) return;
+
+                koscheiHand.classList.remove("is-visible");
+                await waitForAnimation(220);
+                if (animationId !== botAnimationId) return;
+                koscheiHand.style.visibility = "hidden";
 
                 coinPiles.forEach(function (pile, index) {
-                    setPileCount(pile, nextCounts[index]);
+                    if (Number(pile.dataset.count) !== nextCounts[index]) {
+                        setPileCount(pile, nextCounts[index]);
+                    }
                 });
-
                 beginPlayerTurn();
                 saveGameProgress();
             }
 
             function resetBoard() {
+                hideKoscheiHand();
                 gameResult.hidden = true;
                 gameResult.textContent = "";
                 coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
