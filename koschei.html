@@ -116,7 +116,7 @@
                 <h2 id="gameHeading">Игра с Кощеем</h2>
                 <div class="turn-status" aria-live="polite">
                     <strong id="turnStatus">Ваш ход</strong>
-                    <p id="turnDescription">Сначала заберите одну стопку целиком.</p>
+                    <p id="turnDescription">Сначала выберите стопку монет, которую уберете из игры.</p>
                 </div>
                 <div class="coin-piles" id="coinPiles" aria-label="Начальное расположение стопок монет">
                     <div class="coin-pile" data-count="10"><div class="coin-stack" aria-hidden="true"></div><span class="coin-count">10 монет</span></div>
@@ -319,7 +319,7 @@
                 splitControls.hidden = true;
                 clearPileSelection();
                 turnStatus.textContent = "Ваш ход";
-                turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                turnDescription.textContent = "Сначала выберите стопку монет, которую уберете из игры.";
             }
 
             function beginBotTurn() {
@@ -436,7 +436,7 @@
                 else {
                     gamePanel.hidden = true;
                     turnStatus.textContent = "Ваш ход";
-                    turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                    turnDescription.textContent = "Сначала выберите стопку монет, которую уберете из игры.";
                 }
                 saveGameProgress();
             });
@@ -465,7 +465,7 @@
                         splitControls.hidden = true;
                         if (gameState === "remove") {
                             turnStatus.textContent = "Ваш ход";
-                            turnDescription.textContent = "Сначала заберите одну стопку целиком.";
+                            turnDescription.textContent = "Сначала выберите стопку монет, которую уберете из игры.";
                         } else if (gameState === "split-source") {
                             turnStatus.textContent = "Ваш ход";
                             turnDescription.textContent = "Стопка убрана. Теперь выберите другую стопку, которую разделите на две меньшие.";
