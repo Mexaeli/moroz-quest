@@ -124,8 +124,8 @@
                     coin.className = "coin-disc";
                     coin.style.setProperty("--coin-index", i);
                     if (i > 0) {
-                        cumulativeLeftShift += (Math.random() * 2 - 1) * 2.4;
-                        cumulativeUpShift += Math.random() * 3.5;
+                        cumulativeLeftShift += (Math.random() < 0.5 ? -1 : 1) * (0.1 + Math.random() * 2.3);
+                        cumulativeUpShift += 0.5 + Math.random() * 5.5;
                     }
                     const tilts = [-0.8, 0.5, -0.4, 0.7, -0.6, 0.4, -0.7, 0.5, -0.3, 0];
                     coin.style.setProperty("--coin-shift", cumulativeLeftShift + "px");
