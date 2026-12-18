@@ -124,7 +124,41 @@
         let watermanLocked = false;
         let watermanLockTimer;
         let squadLocked = false;
+
         let squadLockTimer;
+
+        // Сохраняем пройденные этапы, чтобы обновление страницы
+        // не возвращало игрока к уже решённым вопросам.
+        const swampProgressKey = "morozQuestSwampProgress";
+        let swampStage = 0;
+
+        try {
+            const savedStage = Number(localStorage.getItem(swampProgressKey));
+            if (Number.isInteger(savedStage) && savedStage >= 0 && savedStage <= 3) {
+                swampStage = savedStage;
+            }
+        } catch (error) {
+            // Если хранилище недоступно, игра продолжит работать без сохранения.
+        }
+
+        function saveSwampStage(stage) {
+            swampStage = stage;
+            try {
+                localStorage.setItem(swampProgressKey, String(stage));
+            } catch (error) {
+                // Недоступность хранилища не должна мешать прохождению.
+            }
+        }
+
+        function restoreSwampStage() {
+            watermanForm.hidden = swampStage !== 0;
+            squadForm.hidden = swampStage !== 1;
+            distributionForm.hidden = swampStage !== 2;
+            document.getElementById("distributionSuccess").hidden = swampStage !== 3;
+            document.getElementById("distributionSuccessLink").hidden = swampStage !== 3;
+        }
+
+        restoreSwampStage();
 
         function showWatermanError() {
             watermanLocked = true;
@@ -143,6 +177,7 @@
 
             const value = watermanAnswer.value.trim();
             if (/^\d+$/.test(value) && Number(value) === 62) {
+                saveSwampStage(1);
                 watermanForm.hidden = true;
                 squadForm.hidden = false;
             } else {
@@ -156,6 +191,7 @@
 
             const value = squadAnswer.value.trim();
             if (/^\d+$/.test(value) && Number(value) === 4) {
+                saveSwampStage(2);
                 squadForm.hidden = true;
                 distributionForm.hidden = false;
             } else {
@@ -187,6 +223,7 @@
             const sortedValues = values.map(Number).sort(function(a, b) { return a - b; });
 
             if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify([1, 13, 26, 26])) {
+                saveSwampStage(3);
                 distributionForm.hidden = true;
                 document.getElementById("distributionSuccess").hidden = false;
                 document.getElementById("distributionSuccessLink").hidden = false;
