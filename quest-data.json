@@ -46,10 +46,6 @@
         "mustContain": "7",
         "mustNotContain": "5"
       }
-    },
-    "vasilisa": {
-      "targetAmounts": [3, 3],
-      "targetVesselIndexes": [2, 3]
     }
   },
   "routes": {
