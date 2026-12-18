@@ -35,7 +35,7 @@
         .message p + p { margin-top: 18px; }
         .task { margin: 28px auto 0; max-width: 620px; text-align: center; }
         .task p { margin: 0 0 16px; line-height: 1.5; text-align: left; }
-        #distributionSuccess { text-align: left; }
+        #distributionSuccess { margin: 0; max-width: none; text-align: left; }
         #distributionSuccess p { text-align: left !important; }
         .answer-input { width: min(240px, 100%); padding: 12px 14px; border: 1px solid #b9c7d8; border-radius: 3px; background: rgba(4,11,20,.65); color: #f4f0e6; font: 18px Georgia, serif; text-align: center; }
         .check-button { display: block; margin: 14px auto 0; }
@@ -95,7 +95,7 @@
                     <button class="check-button" type="submit">ОТПРАВИТЬ</button>
                     <div class="answer-feedback" id="distributionFeedback" role="status" aria-live="polite"></div>
                 </form>
-                <div class="task" id="distributionSuccess" hidden>
+                <div id="distributionSuccess" hidden>
                     <p>Вот это отличная схема, 62 золотые монеты, считай, уже мои. Ну что же, слушай, как тебе выйти к замку...</p>
                     <p>Вам указывают путь к замку, и теперь вы, кажется, можете наконец-то добраться до него.</p>
 
@@ -168,7 +168,7 @@
             watermanLockTimer = setTimeout(function() {
                 watermanFeedback.textContent = "";
                 watermanLocked = false;
-            }, 15000);
+            }, 10000);
         }
 
         watermanForm.addEventListener("submit", function(event) {
@@ -202,7 +202,7 @@
                 squadLockTimer = setTimeout(function() {
                     squadFeedback.textContent = "";
                     squadLocked = false;
-                }, 15000);
+                }, 10000);
             }
         });
 
@@ -235,7 +235,7 @@
                 distributionLockTimer = setTimeout(function() {
                     distributionFeedback.textContent = "";
                     distributionLocked = false;
-                }, 15000);
+                }, 10000);
             }
         });
     </script>
