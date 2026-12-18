@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зал славы — Тайна Зимнего Леса</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#f4f0e6;background:radial-gradient(circle at 50% 25%,#263b59 0%,#101b2d 48%,#070d16 100%)}
+main{position:relative;z-index:2;min-height:100vh;padding:48px 20px 60px}
+.content{width:min(1050px,100%);margin:0 auto}
+.ornament{text-align:center;font-size:23px;letter-spacing:12px;color:#f3ae34;margin-bottom:18px}
+.eyebrow{text-align:center;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#a9cbd4;margin-bottom:14px}
+h1{text-align:center;font-size:clamp(36px,6vw,56px);font-weight:normal;color:#f3ae34;margin-bottom:16px}
+.line{width:170px;height:1px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,#f3ae34,transparent)}
+.intro{text-align:center;color:#d8e0ea;font-size:18px;line-height:1.7;margin:0 auto 30px;max-width:720px}
+.hall-panel{padding:clamp(18px,4vw,32px);border:1px solid rgba(243,174,52,.5);border-radius:5px;background:rgba(10,19,32,.82);box-shadow:0 18px 60px rgba(0,0,0,.22)}
+.hall-status{text-align:center;color:#c9d5e5;padding:24px 8px;line-height:1.6}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:14px 12px;border-bottom:1px solid rgba(243,174,52,.2);text-align:left;color:#e3e9f0;font-size:15px}
+th{color:#f3ae34;font-weight:normal;letter-spacing:.4px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:rgba(243,174,52,.06)}
+.number{color:#a9cbd4;width:55px}
+.footer-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+.footer-actions a{display:inline-block;padding:13px 22px;border:1px solid #f3ae34;border-radius:3px;color:#f4f0e6;text-decoration:none;background:rgba(20,30,46,.8);font-size:15px;letter-spacing:1px}
+.footer-actions a:hover{background:rgba(243,174,52,.16)}
+@media(max-width:600px){main{padding:34px 14px 45px}.intro{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="snow"></div>
+<main>
+<section class="content">
+<div class="ornament">✦ ❄ ✦</div>
+<div class="eyebrow">Тайна Зимнего Леса</div>
+<h1>Зал славы</h1>
+<div class="line"></div>
+<p class="intro">Здесь собираются отважные путешественники, которые прошли испытания Зимнего Леса и помогли вернуть подарок Снегурочке.</p>
+<div class="hall-panel">
+  <div class="hall-status" id="hallStatus" role="status" aria-live="polite">Загружаем имена героев…</div>
+  <div class="table-wrap" id="hallTableWrap" hidden>
+    <table>
+      <thead><tr><th>№</th><th>Имя / ник</th><th>Город</th><th>Возраст</th><th>Дата</th><th>Время</th></tr></thead>
+      <tbody id="hallRows"></tbody>
+    </table>
+  </div>
+</div>
+<div class="footer-actions">
+  <a href="return-gift.html?v=8">Вернуться к подарку</a>
+  <a href="index.html">На главную</a>
+</div>
+</section>
+</main>
+<script>
+(function () {
+  const endpoint = "https://script.google.com/macros/s/AKfycbz4ZqKIP-90oSY4CiSm_51m6ekjr9NcM4W8j3-QltfBtxRsgzM69HNXYKAb8Wtkks4nRA/exec";
+  const status = document.getElementById("hallStatus");
+  const wrap = document.getElementById("hallTableWrap");
+  const rows = document.getElementById("hallRows");
+  function cell(value) {
+    const td = document.createElement("td");
+    td.textContent = value == null || value === "" ? "—" : String(value);
+    return td;
+  }
+  fetch(endpoint)
+    .then(function (response) {
+      if (!response.ok) throw new Error("Сервер вернул ошибку.");
+      return response.json();
+    })
+    .then(function (result) {
+      if (!result.success) throw new Error(result.error || "Не удалось загрузить список.");
+      const people = Array.isArray(result.participants) ? result.participants : [];
+      if (!people.length) {
+        status.textContent = "Пока здесь нет записей. Станьте первым участником зала славы!";
+        return;
+      }
+      people.forEach(function (person) {
+        const tr = document.createElement("tr");
+        tr.appendChild(cell(person.number));
+        tr.appendChild(cell(person.name));
+        tr.appendChild(cell(person.city));
+        tr.appendChild(cell(person.age));
+        tr.appendChild(cell(person.date));
+        tr.appendChild(cell(person.time));
+        rows.appendChild(tr);
+      });
+      status.hidden = true;
+      wrap.hidden = false;
+    })
+    .catch(function () {
+      status.textContent = "Не удалось загрузить зал славы. Обновите страницу немного позже.";
+    });
+})();
+</script>
+<script src="theme.js"></script>
+</body>
+</html>
