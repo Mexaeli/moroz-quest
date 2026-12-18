@@ -121,6 +121,7 @@ document.getElementById("name-password").addEventListener("click", async functio
 
   localStorage.setItem(passwordStateKey, "true");
   localStorage.setItem(passwordCorrectKey, password === correctPassword ? "true" : "false");
+  localStorage.setItem("morozQuestAchievement8", password === correctPassword ? "1" : "0");
   showPasswordAcceptedState();
 });
 
