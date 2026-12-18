@@ -203,7 +203,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       markAlreadyAdded();
       form.reset();
       panel.hidden = true;
-      setTimeout(function () { window.location.href = "hall-of-fame.html?v=1"; }, 1200);
+      setTimeout(function () { window.questNavigate("return-gift.hallOfFame"); }, 1200);
     } catch (error) {
       status.textContent = error.message || "Не удалось отправить данные. Попробуйте ещё раз.";
       submit.disabled = false;
@@ -213,5 +213,6 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </script>
 
 <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
