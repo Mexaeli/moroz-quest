@@ -96,12 +96,15 @@
                 <div class="task" id="distributionSuccess" hidden>
                     <p>Вот это отличная схема, 62 золотые монеты, считай, уже мои. Ну что же, слушай, как тебе выйти к замку...</p>
                     <p>Вам указывают путь к замку, и теперь вы, кажется, можете наконец-то добраться до него.</p>
-                    <a class="story-button" href="koschei.html" style="display:block;max-width:520px;margin:20px auto 0;padding:20px 24px;text-align:center;border:1px solid rgba(243,174,52,.55);border-radius:4px;background:rgba(10,19,32,.76);text-decoration:none;">
-                        <span style="display:block;color:#f3ae34;font-size:22px;letter-spacing:1px;">Пойти дальше</span>
-                        <span style="display:block;margin-top:9px;color:#a9cbd4;font-size:16px;letter-spacing:0;line-height:1.5;">Вы держите путь по указанной Водяным дороге.</span>
-                    </a>
+
                 </div>
                 </div>
+            </div>
+            <div id="distributionSuccessLink" hidden>
+                <a class="story-button" href="koschei.html" style="display:block;max-width:520px;margin:20px auto 0;padding:20px 24px;text-align:center;border:1px solid rgba(243,174,52,.55);border-radius:4px;background:rgba(10,19,32,.76);text-decoration:none;">
+                    <span style="display:block;color:#f3ae34;font-size:22px;letter-spacing:1px;">Пойти дальше</span>
+                    <span style="display:block;margin-top:9px;color:#a9cbd4;font-size:16px;letter-spacing:0;line-height:1.5;">Вы держите путь по указанной Водяным дороге.</span>
+                </a>
             </div>
         </section>
     </main>
@@ -184,6 +187,7 @@
             if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify([1, 13, 26, 26])) {
                 distributionForm.hidden = true;
                 document.getElementById("distributionSuccess").hidden = false;
+                document.getElementById("distributionSuccessLink").hidden = false;
             } else {
                 distributionLocked = true;
                 distributionFeedback.textContent = retryText;
