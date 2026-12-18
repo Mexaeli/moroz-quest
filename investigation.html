@@ -95,6 +95,7 @@ document.getElementById("match-tracks").addEventListener("click", async function
     );
 
     localStorage.setItem("tracksAnswerCorrect", correct ? "true" : "false");
+    localStorage.setItem("morozQuestAchievement4", correct ? "1" : "0");
     window.questNavigate("investigation.afterAnswer");
 });
 </script>
