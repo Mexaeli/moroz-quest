@@ -128,7 +128,6 @@ routeForm.addEventListener("submit", async function(event) {
   const correct = places.join(",") === expectedRoute.places.join(",") &&
     times.join(",") === expectedRoute.times.join(",");
   if (correct) {
-    localStorage.setItem("tavernUnlockedByTracks", "true");
     window.questNavigate("trail.afterCorrectAnswer");
     return;
   }
