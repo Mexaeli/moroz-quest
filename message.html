@@ -183,7 +183,7 @@
                 </figure>
                 </div>
             </div>
-            <a class="back" href="index.html">← Вернуться на главную</a>
+            <a class="back" data-route-key="message.backToStart" role="link" tabindex="0">← Вернуться на главную</a>
         </section>
     </main>
     <script>
@@ -204,12 +204,13 @@
                 return;
             }
             if (latitude === "66.35" && longitude === "66.51") {
-                window.location.href = "arrival.html";
+                window.questNavigate("message.afterCorrectAnswer");
                 return;
             }
             showError("Вы отправились по указанным координатам, пробираясь сквозь снежные сугробы и заснеженные леса. Но, добравшись до места, обнаружили лишь нетронутый снег… Похоже, никого здесь нет. Возможно, в расчётах закралась ошибка. Попробуйте ещё раз!");
         });
     </script>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
