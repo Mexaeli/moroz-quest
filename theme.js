@@ -196,17 +196,22 @@
   style.textContent = `
     .quest-reset-button {
       position: fixed; right: 18px; bottom: 16px; z-index: 10000;
-      padding: 0 !important; border: 0 !important; border-radius: 0 !important;
-      background: transparent !important; color: #aebdce !important;
-      font: 14px Georgia, "Times New Roman", serif !important;
-      letter-spacing: 0 !important; text-decoration: none;
-      cursor: pointer; opacity: .9; box-shadow: none !important;
-      transition: color .2s, opacity .2s;
+      padding: 14px 34px !important;
+      border: 1px solid #f3ae34 !important;
+      border-radius: 3px !important;
+      background: rgba(10,19,32,.76) !important;
+      color: #f2eee8 !important;
+      font: 16px Georgia, "Times New Roman", serif !important;
+      letter-spacing: 1.5px !important; text-decoration: none;
+      cursor: pointer; opacity: 1; box-shadow: none !important;
+      transition: background .3s, transform .3s, box-shadow .3s;
     }
     .quest-reset-button:hover {
-      opacity: 1; color: #f3ae34 !important;
-      border: 0 !important; background: transparent !important;
-      transform: none !important; box-shadow: none !important;
+      background: rgba(243,174,52,.16) !important;
+      color: #f2eee8 !important;
+      border: 1px solid #f3ae34 !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 30px rgba(243,174,52,.15) !important;
     }
     .quest-reset-backdrop {
       position: fixed; inset: 0; z-index: 10001; display: flex;
