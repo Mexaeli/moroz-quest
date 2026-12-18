@@ -22,21 +22,46 @@
     },
     "investigation": {
       "rows": [
-        { "direction": "north", "time": "2-hours" },
-        { "direction": "south", "time": "yesterday-evening" },
-        { "direction": "east", "time": "this-morning" },
-        { "direction": "west", "time": "day-before-yesterday" }
+        {
+          "direction": "north",
+          "time": "2-hours"
+        },
+        {
+          "direction": "south",
+          "time": "yesterday-evening"
+        },
+        {
+          "direction": "east",
+          "time": "this-morning"
+        },
+        {
+          "direction": "west",
+          "time": "day-before-yesterday"
+        }
       ]
     },
     "trail": {
-      "places": ["tower", "hut", "tavern"],
-      "times": ["2 часа 30 минут", "3 часа 30 минут", "1 час"]
+      "places": [
+        "tower",
+        "hut",
+        "tavern"
+      ],
+      "times": [
+        "2 часа 30 минут",
+        "3 часа 30 минут",
+        "1 час"
+      ]
     },
     "swamp": {
       "stages": {
         "waterman": 62,
         "squads": 4,
-        "distribution": [1, 13, 26, 26]
+        "distribution": [
+          1,
+          13,
+          26,
+          26
+        ]
       }
     },
     "koschei_path": {
@@ -50,10 +75,12 @@
   },
   "routes": {
     "message": {
-      "afterCorrectAnswer": "arrival.html"
+      "afterCorrectAnswer": "arrival.html",
+      "backToStart": "index.html"
     },
     "message_copy": {
-      "afterCorrectAnswer": "message.html"
+      "afterCorrectAnswer": "message.html",
+      "backToStart": "index.html"
     },
     "animals": {
       "afterCorrectAnswer": "raven.html"
@@ -127,6 +154,12 @@
     },
     "tracks_wrong": {
       "askAnimals": "animals.html"
+    },
+    "index": {
+      "startQuest": "message_copy.html"
+    },
+    "return-gift": {
+      "hallOfFame": "hall-of-fame.html?v=1"
     }
   }
 }
