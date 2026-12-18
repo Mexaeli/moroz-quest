@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "answers": {
+    "message": {
+      "latitude": "66.35",
+      "longitude": "66.51"
+    },
+    "message_copy": {
+      "codeword": "трихиты"
+    },
+    "animals": {
+      "order": {
+        "hare": "1",
+        "squirrel": "2",
+        "hedgehog": "3",
+        "fox": "4",
+        "moose": "5",
+        "badger": "6",
+        "wolf": "7",
+        "raven": "8"
+      }
+    },
+    "investigation": {
+      "rows": [
+        { "direction": "north", "time": "2-hours" },
+        { "direction": "south", "time": "yesterday-evening" },
+        { "direction": "east", "time": "this-morning" },
+        { "direction": "west", "time": "day-before-yesterday" }
+      ]
+    },
+    "trail": {
+      "places": ["tower", "hut", "tavern"],
+      "times": ["2 часа 30 минут", "3 часа 30 минут", "1 час"]
+    },
+    "swamp": {
+      "stages": {
+        "waterman": 62,
+        "squads": 4,
+        "distribution": [1, 13, 26, 26]
+      }
+    },
+    "koschei_path": {
+      "password": "2497",
+      "format": {
+        "digitsOnly": true,
+        "mustContain": "7",
+        "mustNotContain": "5"
+      }
+    },
+    "vasilisa": {
+      "targetAmounts": [3, 3],
+      "targetVesselIndexes": [2, 3]
+    }
+  },
+  "routes": {
+    "message": {
+      "afterCorrectAnswer": "arrival.html"
+    },
+    "message_copy": {
+      "afterCorrectAnswer": "message.html"
+    },
+    "animals": {
+      "afterCorrectAnswer": "raven.html"
+    },
+    "investigation": {
+      "afterAnswer": "tracks_result.html"
+    },
+    "trail": {
+      "afterCorrectAnswer": "korchma.html"
+    },
+    "swamp": {
+      "afterAllStages": "koschei.html"
+    },
+    "koschei_path": {
+      "afterCorrectPassword": "koschei.html",
+      "afterOtherAcceptedPassword": "swamp.html"
+    },
+    "vasilisa": {
+      "afterPuzzleSolved": "koschei_path.html"
+    },
+    "koschei": {
+      "afterVictory": {
+        "returnWithoutKoschei": {
+          "page": "return-gift.html",
+          "choice": "alone"
+        },
+        "returnWithKoschei": {
+          "page": "return-gift.html",
+          "choice": "with-koschei"
+        }
+      }
+    },
+    "arrival": {
+      "continueStory": "story.html"
+    },
+    "story": {
+      "chooseInvestigation": {
+        "page": "investigation.html",
+        "investigationPath": "tracks"
+      },
+      "chooseAnimals": {
+        "page": "animals.html",
+        "investigationPath": "animals"
+      }
+    },
+    "tracks_result": {
+      "mainChoice": {
+        "ifTracksAnswerCorrect": "trail.html",
+        "ifTracksAnswerIncorrectAndRavenVisited": "bear_den.html",
+        "ifTracksAnswerIncorrectAndRavenNotVisited": "animals.html"
+      },
+      "secondChoice": {
+        "ifRavenVisited": "vasilisa.html",
+        "otherwise": "animals.html"
+      }
+    },
+    "raven": {
+      "investigationChoice": "investigation.html",
+      "vasilisaChoice": "vasilisa.html",
+      "trailChoice": {
+        "ifTracksAnswerCorrect": "trail.html",
+        "otherwise": "bear_den.html"
+      }
+    },
+    "korchma": {
+      "vasilisaChoice": "vasilisa.html",
+      "koscheiChoice": "koschei_path.html"
+    },
+    "bear_den": {
+      "continue": "vasilisa.html"
+    },
+    "tracks_wrong": {
+      "askAnimals": "animals.html"
+    }
+  }
+}
