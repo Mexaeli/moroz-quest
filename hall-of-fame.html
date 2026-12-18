@@ -17,21 +17,22 @@ h1{text-align:center;font-size:clamp(36px,6vw,56px);font-weight:normal;color:#f3
 .intro{text-align:center;color:#d8e0ea;font-size:18px;line-height:1.7;margin:0 auto 30px;max-width:720px}
 .hall-panel{padding:clamp(18px,4vw,32px);border:1px solid rgba(243,174,52,.5);border-radius:5px;background:rgba(10,19,32,.82);box-shadow:0 18px 60px rgba(0,0,0,.22)}
 .hall-status{text-align:center;color:#c9d5e5;padding:24px 8px;line-height:1.6}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:760px}
-th,td{padding:14px 12px;border-bottom:1px solid rgba(243,174,52,.2);text-align:left;color:#e3e9f0;font-size:18px}
-th{color:#f3ae34;font-weight:normal;letter-spacing:.4px;font-size:17px}
+.table-wrap{width:100%;overflow:visible}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0}
+th,td{padding:10px 7px;border-bottom:1px solid rgba(243,174,52,.2);text-align:left;color:#e3e9f0;font-size:clamp(12px,1.1vw,16px);overflow-wrap:anywhere}
+th{color:#f3ae34;font-weight:normal;letter-spacing:.2px;font-size:clamp(11px,1vw,15px)}
+thead th:nth-child(1){width:4%}thead th:nth-child(2){width:15%}thead th:nth-child(3){width:13%}thead th:nth-child(4){width:8%}thead th:nth-child(5){width:12%}thead th:nth-child(6){width:9%}thead th:nth-child(7){width:39%}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:rgba(243,174,52,.06)}
-.achievement-list{display:flex;gap:5px;white-space:nowrap;font-size:19px;letter-spacing:0}
-.achievement{display:inline-flex;align-items:center;justify-content:center;width:36px;height:38px;color:#f3ae34;flex:0 0 36px}
-.achievement img{display:block;width:36px;height:36px;object-fit:contain}
-.achievement.is-missing{width:28px;flex-basis:28px;height:36px;border:1px solid rgba(169,203,212,.18);border-radius:3px;color:#687789}
+.achievement-list{display:flex;gap:3px;white-space:nowrap;font-size:16px;letter-spacing:0}
+.achievement{display:inline-flex;align-items:center;justify-content:center;width:25px;height:28px;color:#f3ae34;flex:0 0 25px}
+.achievement img{display:block;width:25px;height:25px;object-fit:contain}
+.achievement.is-missing{width:21px;flex-basis:21px;height:26px;border:1px solid rgba(169,203,212,.18);border-radius:3px;color:#687789}
 .number{color:#a9cbd4;width:55px}
 .hall-home-link-wrap{display:flex;justify-content:center;margin:30px auto 0;position:relative;z-index:5}
 .hall-home-link{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:1px solid #f3ae34;border-radius:3px;background:rgba(20,30,46,.95);color:#f4f0e6;text-decoration:none;font-size:17px;letter-spacing:1px;opacity:1;visibility:visible}
 .hall-home-link:hover{background:rgba(243,174,52,.18)}
-@media(max-width:600px){main{padding:34px 14px 45px}.content{width:100%}.intro{font-size:16px}.hall-home-link{font-size:16px;padding:13px 20px}}
+@media(max-width:600px){main{padding:34px 8px 45px}.content{width:100%}.intro{font-size:16px}.hall-panel{padding:8px 5px}.table-wrap{overflow:visible}th,td{padding:7px 2px;font-size:10px;line-height:1.25}th{font-size:10px;letter-spacing:0}thead th:nth-child(2){width:16%}thead th:nth-child(3){width:13%}thead th:nth-child(7){width:37%}.achievement-list{gap:1px}.achievement{width:14px;height:17px;flex-basis:14px}.achievement img{width:14px;height:14px}.achievement.is-missing{width:12px;flex-basis:12px;height:15px;font-size:10px}.hall-home-link{font-size:16px;padding:13px 20px}}
 </style>
 </head>
 <body>
