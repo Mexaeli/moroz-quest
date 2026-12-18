@@ -40,7 +40,7 @@
     } else if (page === "vasilisa.html" && !ravenVisited) {
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
     } else if (page === "korchma.html" && !(tracksCorrect && tavernUnlockedByTracks)) {
-      redirectTo = "investigation.html";
+      redirectTo = tracksCorrect ? "trail.html" : "investigation.html";
     } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
       else if (tracksCorrect && !tavernUnlockedByTracks) redirectTo = "trail.html";
