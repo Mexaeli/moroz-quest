@@ -70,9 +70,6 @@ function addChoice(title, description, routeKey) {
     link.setAttribute("tabindex", "0");
     const heading = document.createElement("strong");
     heading.textContent = title;
-    if (title === "Расспросить зверей") {
-        heading.style.setProperty("color", "#f4f0e6", "important");
-    }
     const detail = document.createElement("p");
     detail.textContent = description;
     link.append(heading, detail);
