@@ -85,7 +85,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </article>
 <div id="raven-choice" hidden>
 <nav class="choices" aria-label="Куда отправиться дальше">
-<a class="choice" href="vasilisa.html">
+<a class="choice" data-route-key="korchma.vasilisaChoice" role="link" tabindex="0">
 <strong>Отправиться к Василисе Премудрой</strong>
 <p>Найти Василису и попросить её помочь разобраться в собранных зацепках.</p>
 </a>
@@ -93,7 +93,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 </div>
 <div id="miners-choice" hidden>
 <nav class="choices" aria-label="Куда отправиться дальше">
-<a class="choice" href="koschei_path.html">
+<a class="choice" data-route-key="korchma.koscheiChoice" role="link" tabindex="0">
 <strong>Отправиться к Кощею</strong>
 <p>Отправиться к замку Кощея и попытаться вернуть похищенный подарок.</p>
 </a>
@@ -114,5 +114,6 @@ document.getElementById("raven-choice").hidden = !showRavenVersion;
 document.getElementById("miners-choice").hidden = !showMinersVersion;
 </script>
 <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
