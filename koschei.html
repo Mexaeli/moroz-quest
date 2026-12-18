@@ -178,11 +178,11 @@
                 <p>Вы бережно принимаете ларец. Радость от победы смешивается с облегчением: вам удалось вернуть подарок и сдержать обещание, данное Снегурочке. Теперь осталось лишь вернуться в лес и рассказать всем о случившемся.</p>
             </section>
             <nav class="choices next-scene" id="returnGiftScene" hidden aria-label="Что сделать дальше">
-                <a class="choice" href="return-gift.html" onclick="if (!localStorage.getItem('returnGiftChoice')) localStorage.setItem('returnGiftChoice', 'alone')">
+                <a class="choice" data-route-key="koschei.afterVictory.returnWithoutKoschei" role="link" tabindex="0" onclick="if (!localStorage.getItem('returnGiftChoice')) localStorage.setItem('returnGiftChoice', 'alone')">
                     <strong>Вернуться к Снегурочке</strong>
                     <p>Отправиться обратно в лес и вернуть Снегурочке её подарок</p>
                 </a>
-                <a class="choice" href="return-gift.html" onclick="if (!localStorage.getItem('returnGiftChoice')) localStorage.setItem('returnGiftChoice', 'with-koschei')">
+                <a class="choice" data-route-key="koschei.afterVictory.returnWithKoschei" role="link" tabindex="0" onclick="if (!localStorage.getItem('returnGiftChoice')) localStorage.setItem('returnGiftChoice', 'with-koschei')">
                     <strong>Позвать Кощея с собой</strong>
                     <p>Предложить Кощею вместе вернуться к Снегурочке, лично вручить ей подарок и разделить со всеми праздник</p>
                 </a>
@@ -827,5 +827,6 @@
             }
         })();
     </script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
