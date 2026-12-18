@@ -320,8 +320,15 @@
 
             function hideKoscheiHand() {
                 botAnimationId++;
+                // Отменяем движение и нажатие руки, чтобы старый ход
+                // не продолжал анимацию после сброса или смены стороны.
+                koscheiHand.getAnimations().forEach(function (animation) {
+                    animation.cancel();
+                });
                 koscheiHand.classList.remove("is-visible");
                 koscheiHand.style.visibility = "hidden";
+                koscheiHand.style.opacity = "";
+                koscheiHand.style.transform = "";
             }
 
             async function moveKoscheiHandToPile(pile, animationId, fromLeft) {
