@@ -70,18 +70,21 @@ tbody tr:hover{background:rgba(243,174,52,.06)}
   const achievementLabels = [
     "Зашифрованное послание", "Координаты", "Порядок зверей",
     "Исследование следов", "Маршрут по следам", "Болото — все три этапа",
-    "Задача Василисы", "Пароль Троля", "Победа в игре с Кощеем"
+    "Задача Василисы", "Пароль Троля", "Победа в игре с Кощеем",
+    "Секретное достижение — посещение Берлоги медведя"
   ];
-  const achievementIcons = ["✉", "⌖", "🐾", "⌕", "🧭", "🐸", "⚗", "🔐", "👑"];
+  const achievementIcons = ["✉", "⌖", "🐾", "⌕", "🧭", "🐸", "⚗", "🔐", "👑", "🐻"];
   function achievementCell(value) {
     const td = document.createElement("td");
     const list = document.createElement("div");
     list.className = "achievement-list";
-    const marks = /^([01]{9})$/.test(String(value || "")) ? String(value) : "000000000";
+    const rawMarks = String(value || "");
+    // Старые записи из 9 символов остаются совместимыми; секретное достижение для них не отмечено.
+    const marks = /^([01]{9}|[01]{10})$/.test(rawMarks) ? rawMarks.padEnd(10, "0") : "0000000000";
     achievementIcons.forEach(function (icon, index) {
       const mark = document.createElement("span");
       mark.className = "achievement" + (marks[index] === "1" ? "" : " is-missing");
-      mark.textContent = marks[index] === "1" ? icon : "·";
+      mark.textContent = marks[index] === "1" ? icon : "?";
       mark.title = achievementLabels[index] + (marks[index] === "1" ? " — выполнено" : " — не выполнено");
       mark.setAttribute("aria-label", mark.title);
       list.appendChild(mark);
