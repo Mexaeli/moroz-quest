@@ -469,6 +469,7 @@
                 gameState = outcome;
                 if (outcome === "won") {
                     localStorage.setItem(victoryKey, "true");
+                    localStorage.setItem("morozQuestAchievement9", "1");
                     victoryStory.hidden = false;
                     returnGiftScene.hidden = false;
                 }
