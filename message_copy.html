@@ -198,6 +198,7 @@
             try {
                 const correctAnswer = await loadMessageCopyAnswer();
                 if (codeword === correctAnswer) {
+                    localStorage.setItem("morozQuestAchievement1", "1");
                     window.questNavigate("message_copy.afterCorrectAnswer");
                 }
             } catch (error) {
