@@ -66,11 +66,11 @@
                 </div>
             </article>
             <div class="choices">
-                    <a class="choice" href="investigation.html" onclick="localStorage.setItem('investigationPath', 'tracks')">
+                    <a class="choice" data-route-key="story.chooseInvestigation" role="link" tabindex="0" onclick="localStorage.setItem('investigationPath', 'tracks')">
                         <strong>Осмотреть место пропажи</strong>
                         <p>Внимательно изучить дупло старого дуба и поискать следы вокруг.</p>
                     </a>
-                    <a class="choice" href="animals.html" onclick="localStorage.setItem('investigationPath', 'animals')">
+                    <a class="choice" data-route-key="story.chooseAnimals" role="link" tabindex="0" onclick="localStorage.setItem('investigationPath', 'animals')">
                         <strong>Опросить лесных зверят</strong>
                         <p>Отыскать обитателей леса и узнать, не заметили ли они чего-нибудь подозрительного.</p>
                     </a>
@@ -87,5 +87,6 @@
         }
     </style>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
