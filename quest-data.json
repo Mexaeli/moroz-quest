@@ -114,7 +114,8 @@
       }
     },
     "arrival": {
-      "continueStory": "story.html"
+      "continueStory": "story.html",
+      "backToStart": "index.html"
     },
     "story": {
       "chooseInvestigation": {
