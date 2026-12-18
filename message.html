@@ -213,6 +213,7 @@
                 return;
             }
             if (latitude === expectedCoordinates.latitude && longitude === expectedCoordinates.longitude) {
+                localStorage.setItem("morozQuestAchievement2", "1");
                 window.questNavigate("message.afterCorrectAnswer");
                 return;
             }
