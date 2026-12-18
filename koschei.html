@@ -178,11 +178,11 @@
                 <p>Вы бережно принимаете ларец. Радость от победы смешивается с облегчением: вам удалось вернуть подарок и сдержать обещание, данное Снегурочке. Теперь осталось лишь вернуться в лес и рассказать всем о случившемся.</p>
             </section>
             <nav class="choices next-scene" id="returnGiftScene" hidden aria-label="Что сделать дальше">
-                <a class="choice" href="return-gift.html">
+                <a class="choice" href="return-gift.html" onclick="localStorage.setItem('returnGiftChoice', 'alone')">
                     <strong>Вернуться к Снегурочке</strong>
                     <p>Отправиться обратно в лес и вернуть Снегурочке её подарок</p>
                 </a>
-                <a class="choice" href="return-gift.html">
+                <a class="choice" href="return-gift.html" onclick="localStorage.setItem('returnGiftChoice', 'with-koschei')">
                     <strong>Позвать Кощея с собой</strong>
                     <p>Предложить Кощею вместе вернуться к Снегурочке, лично вручить ей подарок и разделить со всеми праздник</p>
                 </a>
