@@ -250,11 +250,16 @@ button.retry-button:hover,
 }
 
 
-/* Общий фон и ширина контентных блоков — по странице «Осмотр места пропажи». */
+/* Единая более тёмная зимняя палитра и ширина основных блоков. */
 body {
-  background: radial-gradient(circle at 50% 25%, #263b59 0%, #101b2d 48%, #070d16 100%) !important;
+  background: radial-gradient(circle at 50% 30%, #172347 0%, #090f2b 45%, #05091c 100%) !important;
 }
 .content {
   width: min(850px, 100%) !important;
   max-width: 850px !important;
+}
+/* Страницы послания сохраняют исходную широкую компоновку. */
+.wide-message-page .content {
+  width: min(1120px, 100%) !important;
+  max-width: 1120px !important;
 }
