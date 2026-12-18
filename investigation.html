@@ -85,8 +85,9 @@ document.getElementById("match-tracks").addEventListener("click", function () {
         rows[3].direction === "west" && rows[3].time === "day-before-yesterday";
 
     localStorage.setItem("tracksAnswerCorrect", correct ? "true" : "false");
-    window.location.href = "tracks_result.html";
+    window.questNavigate("investigation.afterAnswer");
 });
 </script>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body></html>
