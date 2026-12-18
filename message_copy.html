@@ -175,7 +175,7 @@
                 </figure>
                 </div>
             </div>
-            <a class="back" href="index.html">← Вернуться на главную</a>
+            <a class="back" data-route-key="message_copy.backToStart" role="link" tabindex="0">← Вернуться на главную</a>
         </section>
     </main>
     <script>
@@ -183,10 +183,11 @@
             event.preventDefault();
             const codeword = document.getElementById("codeword").value.trim().toLocaleLowerCase("ru");
             if (codeword === "трихиты") {
-                window.location.href = "message.html";
+                window.questNavigate("message_copy.afterCorrectAnswer");
             }
         });
     </script>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
