@@ -153,3 +153,99 @@ h1, h1 .gold, .gold { color: var(--winter-gold) !important; }
 body, body * {
   font-family: Georgia, "Times New Roman", serif !important;
 }
+
+/* Финальная типографическая унификация всех страниц квеста. */
+h1 {
+  font-size: clamp(34px, 6vw, 54px) !important;
+  line-height: 1.1 !important;
+  font-weight: normal !important;
+  color: var(--winter-gold) !important;
+}
+/* На главной сохраняем исходный крупный заголовок. */
+.home-page h1 {
+  font-size: clamp(42px, 8vw, 82px) !important;
+  line-height: .95 !important;
+}
+h2 {
+  color: var(--winter-gold) !important;
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  font-weight: normal !important;
+}
+.eyebrow {
+  color: #a9cbd4 !important;
+  font-size: 14px !important;
+  letter-spacing: 4px !important;
+}
+.message, .letter {
+  color: #e3e9f0 !important;
+  font-size: clamp(18px, 3vw, 21px) !important;
+  line-height: 1.75 !important;
+}
+.description, .intro {
+  color: #e3e9f0 !important;
+}
+
+/* Карточки сюжетного выбора: единые заголовки и описания. */
+.choice strong, .choices .choice strong {
+  color: var(--winter-gold) !important;
+  font-size: 18px !important;
+  font-weight: normal !important;
+  line-height: 1.35 !important;
+}
+.choice p, .choices .choice p {
+  color: #c9d5e5 !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+a.choice:not(:has(strong)) {
+  color: var(--winter-gold) !important;
+  font-size: 18px !important;
+  font-weight: normal !important;
+  letter-spacing: normal !important;
+}
+
+/* Кнопки ответа и проверки задач: один размер и одно оформление. */
+button.check-button,
+button.route-submit,
+button.animal-check-button,
+button.puzzle-button,
+button.match-button,
+button.talk-button,
+button.send-button,
+button.retry-button,
+.password-entry button {
+  padding: 14px 34px !important;
+  border: 1px solid var(--winter-gold) !important;
+  border-radius: 3px !important;
+  background: rgba(10,19,32,.76) !important;
+  color: var(--winter-text) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: normal !important;
+  letter-spacing: 1.5px !important;
+  text-decoration: none !important;
+}
+button.check-button:hover,
+button.route-submit:hover,
+button.animal-check-button:hover,
+button.puzzle-button:hover,
+button.match-button:hover,
+button.talk-button:hover,
+button.send-button:hover,
+button.retry-button:hover,
+.password-entry button:hover {
+  background: rgba(243,174,52,.16) !important;
+  transform: translateY(-2px) !important;
+}
+.story-button span:first-child {
+  color: var(--winter-gold) !important;
+  font-size: 18px !important;
+  font-weight: normal !important;
+}
+.story-button span:last-child {
+  color: #c9d5e5 !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+
