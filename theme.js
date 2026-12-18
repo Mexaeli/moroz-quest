@@ -196,12 +196,18 @@
   style.textContent = `
     .quest-reset-button {
       position: fixed; right: 18px; bottom: 16px; z-index: 10000;
-      padding: 8px 12px; border: 1px solid rgba(216,183,106,.55);
-      border-radius: 3px; background: rgba(5,9,28,.82); color: #c9d5e5;
-      font: 12px Georgia, "Times New Roman", serif; letter-spacing: .2px;
-      cursor: pointer; opacity: .82; transition: .2s;
+      padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+      background: transparent !important; color: #aebdce !important;
+      font: 14px Georgia, "Times New Roman", serif !important;
+      letter-spacing: 0 !important; text-decoration: none;
+      cursor: pointer; opacity: .9; box-shadow: none !important;
+      transition: color .2s, opacity .2s;
     }
-    .quest-reset-button:hover { opacity: 1; color: #f0d58a; border-color: #d8b76a; }
+    .quest-reset-button:hover {
+      opacity: 1; color: #f3ae34 !important;
+      border: 0 !important; background: transparent !important;
+      transform: none !important; box-shadow: none !important;
+    }
     .quest-reset-backdrop {
       position: fixed; inset: 0; z-index: 10001; display: flex;
       align-items: center; justify-content: center; padding: 20px;
@@ -224,7 +230,7 @@
     }
     .quest-reset-actions button:hover { filter: brightness(1.12); }
     @media (max-width: 480px) {
-      .quest-reset-button { right: 10px; bottom: 10px; font-size: 11px; padding: 7px 9px; }
+      .quest-reset-button { right: 10px; bottom: 10px; font-size: 13px !important; }
     }
   `;
   document.head.appendChild(style);
