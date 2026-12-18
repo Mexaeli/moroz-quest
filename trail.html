@@ -118,7 +118,7 @@ routeForm.addEventListener("submit", function(event) {
   const correct = places.join(",") === "tower,hut,tavern" &&
     times.join(",") === "2 часа 30 минут,3 часа 30 минут,1 час";
   if (correct) {
-    window.location.href = "korchma.html";
+    window.questNavigate("trail.afterCorrectAnswer");
     return;
   }
   routeError.textContent = "Вы понимаете, что где-то в ваши расчёты закралась ошибка, и решаете пересчитать, так как неверный путь может стоить вам многих часов.";
@@ -129,5 +129,6 @@ routeForm.addEventListener("submit", function(event) {
 });
 </script>
 <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
