@@ -171,12 +171,22 @@
             }, 10000);
         }
 
-        watermanForm.addEventListener("submit", function(event) {
+        watermanForm.addEventListener("submit", async function(event) {
             event.preventDefault();
             if (watermanLocked) return;
 
             const value = watermanAnswer.value.trim();
-            if (/^\d+$/.test(value) && Number(value) === 62) {
+            let expected;
+            try {
+                const response = await fetch("quest-data.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("quest-data.json unavailable");
+                const data = await response.json();
+                expected = data.answers.swamp.stages.waterman;
+            } catch (error) {
+                watermanFeedback.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+                return;
+            }
+            if (/^\d+$/.test(value) && Number(value) === expected) {
                 saveSwampStage(1);
                 watermanForm.hidden = true;
                 squadForm.hidden = false;
@@ -185,12 +195,22 @@
             }
         });
 
-        squadForm.addEventListener("submit", function(event) {
+        squadForm.addEventListener("submit", async function(event) {
             event.preventDefault();
             if (squadLocked) return;
 
             const value = squadAnswer.value.trim();
-            if (/^\d+$/.test(value) && Number(value) === 4) {
+            let expected;
+            try {
+                const response = await fetch("quest-data.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("quest-data.json unavailable");
+                const data = await response.json();
+                expected = data.answers.swamp.stages.squads;
+            } catch (error) {
+                squadFeedback.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+                return;
+            }
+            if (/^\d+$/.test(value) && Number(value) === expected) {
                 saveSwampStage(2);
                 squadForm.hidden = true;
                 distributionForm.hidden = false;
@@ -210,7 +230,7 @@
         let distributionLocked = false;
         let distributionLockTimer;
 
-        distributionForm.addEventListener("submit", function(event) {
+        distributionForm.addEventListener("submit", async function(event) {
             event.preventDefault();
             if (distributionLocked) return;
 
@@ -221,8 +241,18 @@
                 return /^\d+$/.test(value);
             });
             const sortedValues = values.map(Number).sort(function(a, b) { return a - b; });
+            let expectedDistribution;
+            try {
+                const response = await fetch("quest-data.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("quest-data.json unavailable");
+                const data = await response.json();
+                expectedDistribution = data.answers.swamp.stages.distribution;
+            } catch (error) {
+                distributionFeedback.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+                return;
+            }
 
-            if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify([1, 13, 26, 26])) {
+            if (validNumbers && JSON.stringify(sortedValues) === JSON.stringify(expectedDistribution.slice().sort(function(a, b) { return a - b; }))) {
                 saveSwampStage(3);
                 distributionForm.hidden = true;
                 document.getElementById("distributionSuccess").hidden = false;
