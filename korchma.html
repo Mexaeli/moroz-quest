@@ -103,16 +103,15 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <script>
 const visitedRaven = localStorage.getItem("visitedRaven") === "true";
 const visitedAnimals = localStorage.getItem("visitedAnimals") === "true";
-const tavernUnlockedByTracks = localStorage.getItem("tracksAnswerCorrect") === "true";
-if (tavernUnlockedByTracks) localStorage.setItem("tavernUnlockedByTracks", "true");
+const tracksAnswerCorrect = localStorage.getItem("tracksAnswerCorrect") === "true";
 const showRavenVersion = visitedRaven;
-const showMinersVersion = !visitedRaven && (tavernUnlockedByTracks || !visitedAnimals);
+const showMinersVersion = tracksAnswerCorrect && !visitedRaven && !visitedAnimals;
 const showFallbackVersion = !showRavenVersion && !showMinersVersion;
 document.getElementById("raven-version").hidden = !showRavenVersion;
 document.getElementById("miners-version").hidden = !showMinersVersion;
 document.getElementById("default-version").hidden = !showFallbackVersion;
 document.getElementById("raven-choice").hidden = !showRavenVersion;
-document.getElementById("miners-choice").hidden = !tavernUnlockedByTracks;
+document.getElementById("miners-choice").hidden = !showMinersVersion;
 </script>
 <script src="theme.js"></script>
     <script src="quest-routing.js"></script>
