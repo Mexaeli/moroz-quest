@@ -75,7 +75,7 @@
         .victory-story { margin-top: 24px; padding: clamp(26px, 5vw, 48px); border: 1px solid rgba(243,174,52,.55); border-radius: 4px; background: rgba(10,19,32,.72); box-shadow: 0 18px 60px rgba(0,0,0,.22); color: #e3e9f0; font-size: 20px; line-height: 1.8; text-align: left; }
         .victory-story p { margin: 0 0 1em; }
         .victory-story p:last-child { margin-bottom: 0; }
-        .next-scene[hidden] { display: none; }
+        .choices.next-scene[hidden] { display: none; }
         .choices.next-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px auto 0; width: min(850px, 100%); }
         .choices.next-scene .choice { display: block; min-width: 0; padding: 20px; border: 1px solid rgba(243,174,52,.45); border-radius: 4px; background: rgba(4,11,20,.42); color: inherit; text-align: center; text-decoration: none; transition: border-color .2s, background .2s; }
         .choices.next-scene .choice:hover { border-color: rgba(243,174,52,.9); background: rgba(243,174,52,.09); }
@@ -470,6 +470,7 @@
                 if (outcome === "won") {
                     localStorage.setItem(victoryKey, "true");
                     victoryStory.hidden = false;
+                    returnGiftScene.hidden = false;
                 }
                 splitControls.hidden = true;
                 clearPileSelection();
