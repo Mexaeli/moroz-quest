@@ -176,6 +176,30 @@
                 0 8px 30px rgba(243, 174, 52, 0.15);
         }
 
+
+        /* Кнопка перехода в зал славы */
+        .hall-of-fame-link {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 22px;
+            border: 1px solid rgba(243, 174, 52, 0.55);
+            border-radius: 3px;
+            background: rgba(20, 30, 46, 0.48);
+            color: #d9c49a;
+            font-family: inherit;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .hall-of-fame-link:hover {
+            background: rgba(243, 174, 52, 0.12);
+            border-color: #f3ae34;
+            color: #f4f0e6;
+            transform: translateY(-2px);
+        }
+
         .hint {
             margin-top: 25px;
             color: #8492a5;
@@ -322,6 +346,8 @@
             <div class="hint">
                 Решай задачи. Делай выбор. Меняй судьбу сказки.
             </div>
+
+            <a class="hall-of-fame-link" href="https://mexaeli.github.io/moroz-quest/hall-of-fame.html">Посмотреть Зал славы</a>
 
         </div>
 
