@@ -112,11 +112,11 @@ document.getElementById("name-password").addEventListener("click", function () {
 });
 
 nextButton.addEventListener("click", function () {
-  const destination = localStorage.getItem(passwordCorrectKey) === "true"
-    ? "koschei.html"
-    : "swamp.html";
-  window.location.href = destination;
+  window.questNavigate(localStorage.getItem(passwordCorrectKey) === "true"
+    ? "koschei_path.afterCorrectPassword"
+    : "koschei_path.afterOtherAcceptedPassword");
 });
 </script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
