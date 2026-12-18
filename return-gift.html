@@ -175,7 +175,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     panel.hidden = true;
     openButtons[0].focus();
   });
-  // Порядок 9 достижений в строке achievements (один символ на задачу):
+  // Порядок 10 достижений в строке achievements (один символ на задачу):
   // 1 — зашифрованное послание (message_copy.html)
   // 2 — координаты (message.html)
   // 3 — порядок зверей (animals.html)
@@ -185,6 +185,7 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
   // 7 — задача Василисы (vasilisa.html)
   // 8 — пароль Троля (koschei_path.html)
   // 9 — победа в игре с Кощеем (koschei.html)
+  // 10 — посещение Берлоги медведя (bear_den.html), секретное достижение.
   // Значение 1 означает выполненную задачу, 0 — невыполненную.
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -201,7 +202,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       Number(localStorage.getItem("morozQuestSwampProgress")) === 3,
       localStorage.getItem("moroz-quest-vasilisa-completed") === "true",
       localStorage.getItem("koscheiPasswordCorrect") === "true",
-      localStorage.getItem("koscheiDefeated") === "true"
+      localStorage.getItem("koscheiDefeated") === "true",
+      localStorage.getItem("morozQuestAchievement10") === "1"
     ];
     const achievements = achievementChecks.map(function (completed, index) {
       const mark = completed ? "1" : "0";
