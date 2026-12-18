@@ -39,8 +39,8 @@
       redirectTo = "animals.html";
     } else if (page === "vasilisa.html" && !ravenVisited) {
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
-    } else if (page === "korchma.html" && !(tracksCorrect && tavernUnlockedByTracks)) {
-      redirectTo = tracksCorrect ? "trail.html" : "investigation.html";
+    } else if (page === "korchma.html" && !tracksCorrect) {
+      redirectTo = "investigation.html";
     } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
       else if (tracksCorrect && !tavernUnlockedByTracks) redirectTo = "trail.html";
@@ -59,7 +59,10 @@
       try { localStorage.setItem("visitedRaven", "true"); } catch (error) {}
     }
     if (page === "korchma.html") {
-      try { localStorage.setItem("visitedInn", "true"); } catch (error) {}
+      try {
+        localStorage.setItem("visitedInn", "true");
+        if (tracksCorrect) localStorage.setItem("tavernUnlockedByTracks", "true");
+      } catch (error) {}
     }
     return true;
   }
