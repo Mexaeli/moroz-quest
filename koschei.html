@@ -650,7 +650,20 @@
                 hideKoscheiHand();
                 gameResult.hidden = true;
                 gameResult.textContent = "";
-                coinPiles.forEach(function (pile) { setPileCount(pile, 10); });
+                coinPiles.forEach(function (pile) {
+                    // Сбрасываем незавершённые эффекты хода Кощея:
+                    // иначе монеты могут остаться прозрачными после сброса.
+                    pile.querySelectorAll(".coin-disc").forEach(function (coin) {
+                        coin.getAnimations().forEach(function (animation) {
+                            animation.cancel();
+                        });
+                        coin.classList.remove("coin-vanish", "coin-reveal");
+                        coin.style.animationDelay = "";
+                        coin.style.display = "";
+                    });
+                    setPileCount(pile, 10);
+                });
+                gameState = "not-started";
                 removedPile = null;
                 sourcePile = null;
                 sourceCountAtSelection = 0;
