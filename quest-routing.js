@@ -28,6 +28,7 @@
     const page = window.location.pathname.split("/").pop() || "index.html";
     const vasilisaCompleted = hasFlag("moroz-quest-vasilisa-completed");
     const innVisited = hasFlag("visitedInn");
+    const tavernUnlockedByTracks = hasFlag("tavernUnlockedByTracks");
     const ravenVisited = hasFlag("visitedRaven");
     const tracksCorrect = hasFlag("tracksAnswerCorrect");
     const passwordAccepted = hasFlag("koscheiPasswordAccepted");
@@ -38,11 +39,12 @@
       redirectTo = "animals.html";
     } else if (page === "vasilisa.html" && !ravenVisited) {
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
-    } else if (page === "korchma.html" && !tracksCorrect) {
+    } else if (page === "korchma.html" && !(tracksCorrect && tavernUnlockedByTracks)) {
       redirectTo = "investigation.html";
-    } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect)) {
+    } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
-      else if (tracksCorrect) redirectTo = "trail.html";
+      else if (tracksCorrect && !tavernUnlockedByTracks) redirectTo = "trail.html";
+      else if (tracksCorrect) redirectTo = "korchma.html";
       else redirectTo = "investigation.html";
     } else if (page === "koschei.html" && !passwordCorrect && !(Number(localStorage.getItem("morozQuestSwampProgress")) === 3)) {
       redirectTo = passwordAccepted ? "swamp.html" : "koschei_path.html";
