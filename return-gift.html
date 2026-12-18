@@ -24,6 +24,22 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .hall-of-fame-button{padding:15px 28px;border:1px solid #f3ae34;border-radius:4px;background:linear-gradient(135deg,#f3ae34,#d99422);color:#172235;font: bold 17px Georgia,"Times New Roman",serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s ease,filter .2s ease}
 .hall-of-fame-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .hall-of-fame-button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+.hall-form-panel{margin:24px auto 0;padding:26px;max-width:560px;text-align:left;border:1px solid rgba(243,174,52,.55);border-radius:5px;background:rgba(10,19,32,.94);box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.hall-form-panel h2{margin:0 0 12px;text-align:center;color:#f3ae34;font-size:27px;font-weight:normal}
+.hall-form-intro{margin:0 0 20px;color:#d8e0ea;line-height:1.6;text-align:center}
+.hall-form-panel label{display:block;margin:14px 0 7px;color:#f4f0e6;font-size:16px}
+.hall-form-panel label span{color:#f3ae34}.hall-form-panel label small{color:#a9cbd4}
+.hall-form-panel input{width:100%;padding:12px 13px;border:1px solid rgba(243,174,52,.45);border-radius:3px;background:#101b2d;color:#f4f0e6;font-size:16px}
+.hall-form-panel input::placeholder{color:#8492a5}
+.hall-privacy{margin:18px 0;color:#a9cbd4;font-size:13px;line-height:1.55}
+.hall-form-status{min-height:22px;margin:8px 0;color:#f3ae34;font-size:14px;line-height:1.5}
+.hall-form-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hall-form-actions button{padding:12px 20px;font-size:15px;letter-spacing:1px}
+.hall-cancel-button{background:transparent!important;border-color:rgba(201,213,229,.45)!important}
+.hall-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:600px){.hall-form-panel{padding:20px}.hall-form-panel h2{font-size:23px}.hall-form-actions button{width:100%}}
+
 </style>
 </head>
 <body>
@@ -100,8 +116,79 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <div class="hall-of-fame-action">
 <button class="hall-of-fame-button" type="button" id="addToHallOfFame">Добавить себя в зал славы</button>
 </div>
+
+<div class="hall-form-panel" id="hallForm" hidden>
+  <h2>Ваше место в зале славы</h2>
+  <p class="hall-form-intro">Заполните небольшую анкету, чтобы сохранить своё имя среди тех, кто раскрыл тайну Зимнего Леса.</p>
+  <form id="hallEntryForm">
+    <label for="hallName">Имя или ник <span>*</span></label>
+    <input id="hallName" name="name" maxlength="40" required autocomplete="nickname" placeholder="Как вас представить?">
+    <label for="hallCity">Город <span>*</span></label>
+    <input id="hallCity" name="city" maxlength="50" required autocomplete="address-level2" placeholder="Ваш город">
+    <label for="hallAge">Возраст <small>(необязательно)</small></label>
+    <input id="hallAge" name="age" type="number" min="1" max="120" inputmode="numeric" placeholder="Сколько вам лет?">
+    <div class="hall-honeypot" aria-hidden="true"><label for="hallWebsite">Не заполняйте это поле</label><input id="hallWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="hall-privacy">Имя, город и указанный возраст будут видны всем посетителям страницы «Зал славы». Не указывайте личные данные, которыми не хотите делиться публично.</p>
+    <p class="hall-form-status" id="hallFormStatus" role="status" aria-live="polite"></p>
+    <div class="hall-form-actions">
+      <button type="submit" class="hall-submit-button" id="hallSubmit">Добавить меня</button>
+      <button type="button" class="hall-cancel-button" id="hallCancel">Отмена</button>
+    </div>
+  </form>
+</div>
+
 </section>
 </main>
+
+<script>
+(function () {
+  const endpoint = "https://script.google.com/macros/s/AKfycbz4ZqKIP-90oSY4CiSm_51m6ekjr9NcM4W8j3-QltfBtxRsgzM69HNXYKAb8Wtkks4nRA/exec";
+  const openButton = document.getElementById("addToHallOfFame");
+  const panel = document.getElementById("hallForm");
+  const form = document.getElementById("hallEntryForm");
+  const status = document.getElementById("hallFormStatus");
+  const submit = document.getElementById("hallSubmit");
+  openButton.addEventListener("click", function () {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) {
+      panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("hallName").focus({ preventScroll: true });
+    }
+  });
+  document.getElementById("hallCancel").addEventListener("click", function () {
+    panel.hidden = true;
+    openButton.focus();
+  });
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    status.textContent = "Отправляем вашу запись…";
+    submit.disabled = true;
+    const data = {
+      name: form.elements.name.value.trim(),
+      city: form.elements.city.value.trim(),
+      age: form.elements.age.value.trim(),
+      website: form.elements.website.value,
+      token: (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/-/g, "")
+    };
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.error || "Не удалось добавить запись.");
+      status.textContent = "Готово! Вы появились в зале славы.";
+      form.reset();
+      setTimeout(function () { window.location.href = "hall-of-fame.html?v=1"; }, 1200);
+    } catch (error) {
+      status.textContent = error.message || "Не удалось отправить данные. Попробуйте ещё раз.";
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+
 <script src="theme.js"></script>
 </body>
 </html>
