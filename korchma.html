@@ -103,7 +103,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 <script>
 const visitedRaven = localStorage.getItem("visitedRaven") === "true";
 const visitedAnimals = localStorage.getItem("visitedAnimals") === "true";
-const tavernUnlockedByTracks = localStorage.getItem("tavernUnlockedByTracks") === "true";
+const tavernUnlockedByTracks = localStorage.getItem("tracksAnswerCorrect") === "true";
+if (tavernUnlockedByTracks) localStorage.setItem("tavernUnlockedByTracks", "true");
 const showRavenVersion = visitedRaven;
 const showMinersVersion = !visitedRaven && (tavernUnlockedByTracks || !visitedAnimals);
 const showFallbackVersion = !showRavenVersion && !showMinersVersion;
