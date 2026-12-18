@@ -94,6 +94,7 @@ animalOrderForm.addEventListener("submit", async function(event) {
   const isCorrect = animalSelects.every(select => select.value === correct[select.name]);
   if (isCorrect) {
     localStorage.setItem("animalsCompleted", "true");
+    localStorage.setItem("morozQuestAchievement3", "1");
     animalSuccess.hidden = false;
     animalError.textContent = "";
     setTimeout(() => { window.questNavigate("animals.afterCorrectAnswer"); }, 1500);
