@@ -63,10 +63,12 @@ function addParagraph(text) {
     message.appendChild(paragraph);
 }
 
-function addChoice(title, description, href) {
+function addChoice(title, description, routeKey) {
     const link = document.createElement("a");
     link.className = "choice";
-    link.href = href;
+    link.setAttribute("data-route-key", routeKey);
+    link.setAttribute("role", "link");
+    link.setAttribute("tabindex", "0");
     const heading = document.createElement("strong");
     heading.textContent = title;
     if (title === "Расспросить зверей") {
@@ -88,20 +90,21 @@ addParagraph("Теперь всё становится ясно: следы са
 addParagraph("Теперь ты можешь отправиться по следам валенок и попытаться выследить таинственного незнакомца.");
 const tracksSolvedCorrectly = localStorage.getItem("tracksAnswerCorrect") === "true";
 const hasVisitedAnimals = localStorage.getItem("visitedRaven") === "true";
-const tracksDestination = tracksSolvedCorrectly
-    ? "trail.html"
+const tracksDestinationKey = tracksSolvedCorrectly
+    ? "tracks_result.mainChoice.ifTracksAnswerCorrect"
     : hasVisitedAnimals
-        ? "bear_den.html"
-        : "animals.html";
+        ? "tracks_result.mainChoice.ifTracksAnswerIncorrectAndRavenVisited"
+        : "tracks_result.mainChoice.ifTracksAnswerIncorrectAndRavenNotVisited";
 
-addChoice("Отправиться по следам", "Проследить за отпечатками валенок и попытаться догнать незнакомца.", tracksDestination);
+addChoice("Отправиться по следам", "Проследить за отпечатками валенок и попытаться догнать незнакомца.", tracksDestinationKey);
 
 if (localStorage.getItem("visitedRaven") === "true") {
-    addChoice("Отправиться к Василисе Премудрой", "Обратиться к знатоку леса, чтобы она помогла связать воедино найденные зацепки.", "vasilisa.html");
+    addChoice("Отправиться к Василисе Премудрой", "Обратиться к знатоку леса, чтобы она помогла связать воедино найденные зацепки.", "tracks_result.secondChoice.ifRavenVisited");
 } else {
-    addChoice("Расспросить зверей", "Вернуться к лесным обитателям и узнать, не заметили ли они чего-нибудь важного.", "animals.html");
+    addChoice("Расспросить зверей", "Вернуться к лесным обитателям и узнать, не заметили ли они чего-нибудь важного.", "tracks_result.secondChoice.otherwise");
 }
 </script>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body>
 </html>
