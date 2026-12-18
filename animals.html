@@ -95,7 +95,7 @@ animalOrderForm.addEventListener("submit", function(event) {
   if (isCorrect) {
     animalSuccess.hidden = false;
     animalError.textContent = "";
-    setTimeout(() => { window.location.href = "raven.html"; }, 1500);
+    setTimeout(() => { window.questNavigate("animals.afterCorrectAnswer"); }, 1500);
   } else {
     animalError.textContent = "Вы проверяете и понимаете, что высказывания зверей не сходятся с тем, как вы их упорядочили. Нужно еще подумать.";
     animalErrorTimeout = setTimeout(() => { animalError.textContent = ""; }, 15000);
@@ -103,4 +103,5 @@ animalOrderForm.addEventListener("submit", function(event) {
 });
 </script>
     <script src="theme.js"></script>
+    <script src="quest-routing.js"></script>
 </body></html>
