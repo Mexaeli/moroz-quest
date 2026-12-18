@@ -190,11 +190,15 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     event.preventDefault();
     status.textContent = "Отправляем вашу запись…";
     submit.disabled = true;
+    const achievements = Array.from({ length: 9 }, function (_, index) {
+      return localStorage.getItem("morozQuestAchievement" + (index + 1)) === "1" ? "1" : "0";
+    }).join("");
     const data = {
       name: form.elements.name.value.trim(),
       city: form.elements.city.value.trim(),
       age: form.elements.age.value.trim(),
       website: form.elements.website.value,
+      achievements: achievements,
       token: (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/-/g, "")
     };
     try {
