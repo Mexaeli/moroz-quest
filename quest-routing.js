@@ -37,7 +37,7 @@
     if (page === "raven.html" && !hasFlag("animalsCompleted")) {
       redirectTo = "animals.html";
     } else if (page === "vasilisa.html" && !ravenVisited) {
-      redirectTo = "animals.html";
+      redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
     } else if (page === "korchma.html" && !tracksCorrect) {
       redirectTo = "investigation.html";
     } else if (page === "koschei_path.html" && !vasilisaCompleted && !innVisited) {
