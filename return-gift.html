@@ -20,6 +20,10 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .message p{margin:0 0 1em}
 .message p:last-child{margin-bottom:0}
 [hidden]{display:none!important}
+.hall-of-fame-action{display:flex;justify-content:center;margin-top:26px}
+.hall-of-fame-button{padding:15px 28px;border:1px solid #f3ae34;border-radius:4px;background:linear-gradient(135deg,#f3ae34,#d99422);color:#172235;font: bold 17px Georgia,"Times New Roman",serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s ease,filter .2s ease}
+.hall-of-fame-button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hall-of-fame-button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -93,6 +97,9 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 })();
 </script>
 </article>
+<div class="hall-of-fame-action">
+<button class="hall-of-fame-button" type="button" id="addToHallOfFame">Добавить себя в зал славы</button>
+</div>
 </section>
 </main>
 <script src="theme.js"></script>
