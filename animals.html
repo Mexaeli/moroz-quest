@@ -70,7 +70,7 @@ function updateAnimalOptions() {
   });
 }
 animalSelects.forEach(select => select.addEventListener("change", updateAnimalOptions));
-animalOrderForm.addEventListener("submit", function(event) {
+animalOrderForm.addEventListener("submit", async function(event) {
   event.preventDefault();
   clearTimeout(animalErrorTimeout);
   animalError.textContent = "";
@@ -81,16 +81,16 @@ animalOrderForm.addEventListener("submit", function(event) {
     animalErrorTimeout = setTimeout(() => { animalError.textContent = ""; }, 15000);
     return;
   }
-  const correct = {
-    hare: "1",
-    squirrel: "2",
-    hedgehog: "3",
-    fox: "4",
-    moose: "5",
-    badger: "6",
-    wolf: "7",
-    raven: "8"
-  };
+  let correct;
+  try {
+    const response = await fetch("quest-data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("quest-data.json unavailable");
+    const data = await response.json();
+    correct = data.answers.animals.order;
+  } catch (error) {
+    animalError.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+    return;
+  }
   const isCorrect = animalSelects.every(select => select.value === correct[select.name]);
   if (isCorrect) {
     animalSuccess.hidden = false;
