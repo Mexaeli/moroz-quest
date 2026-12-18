@@ -85,7 +85,7 @@ tbody tr:hover{background:rgba(243,174,52,.06)}
       const mark = document.createElement("span");
       mark.className = "achievement" + (marks[index] === "1" ? "" : " is-missing");
       mark.textContent = marks[index] === "1" ? icon : "?";
-      mark.title = achievementLabels[index] + (marks[index] === "1" ? " — выполнено" : " — не выполнено");
+      mark.title = achievementLabels[index];
       mark.setAttribute("aria-label", mark.title);
       list.appendChild(mark);
     });
