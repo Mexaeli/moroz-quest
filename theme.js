@@ -257,12 +257,15 @@
     });
   }
 
-  const resetButton = document.createElement("button");
-  resetButton.type = "button";
-  resetButton.className = "quest-reset-button";
-  resetButton.textContent = "Вернуться к началу истории";
-  resetButton.addEventListener("click", showResetWarning);
-  document.body.appendChild(resetButton);
+  // На главной странице кнопка сброса не нужна: игрок ещё не начал историю.
+  if (currentPage !== homePage) {
+    const resetButton = document.createElement("button");
+    resetButton.type = "button";
+    resetButton.className = "quest-reset-button";
+    resetButton.textContent = "Вернуться к началу истории";
+    resetButton.addEventListener("click", showResetWarning);
+    document.body.appendChild(resetButton);
+  }
 
   // Старые ссылки на главную также требуют подтверждения и сбрасывают прогресс.
   document.addEventListener("click", function (event) {
