@@ -249,3 +249,12 @@ button.retry-button:hover,
   line-height: 1.55 !important;
 }
 
+
+/* Общий фон и ширина контентных блоков — по странице «Осмотр места пропажи». */
+body {
+  background: radial-gradient(circle at 50% 25%, #263b59 0%, #101b2d 48%, #070d16 100%) !important;
+}
+.content {
+  width: min(850px, 100%) !important;
+  max-width: 850px !important;
+}
