@@ -30,6 +30,7 @@
     const innVisited = hasFlag("visitedInn");
     const tavernUnlockedByTracks = hasFlag("tavernUnlockedByTracks");
     const ravenVisited = hasFlag("visitedRaven");
+    const animalsVisited = hasFlag("visitedAnimals");
     const tracksCorrect = hasFlag("tracksAnswerCorrect");
     const passwordAccepted = hasFlag("koscheiPasswordAccepted");
     const passwordCorrect = hasFlag("koscheiPasswordCorrect");
@@ -41,7 +42,7 @@
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
     } else if (page === "korchma.html" && !tracksCorrect) {
       redirectTo = "investigation.html";
-    } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks)) {
+    } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks && !animalsVisited && !ravenVisited)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
       else if (tracksCorrect && !tavernUnlockedByTracks) redirectTo = "trail.html";
       else if (tracksCorrect) redirectTo = "korchma.html";
@@ -61,7 +62,11 @@
     if (page === "korchma.html") {
       try {
         localStorage.setItem("visitedInn", "true");
-        if (tracksCorrect) localStorage.setItem("tavernUnlockedByTracks", "true");
+        if (tracksCorrect && !animalsVisited && !ravenVisited) {
+          localStorage.setItem("tavernUnlockedByTracks", "true");
+        } else {
+          localStorage.removeItem("tavernUnlockedByTracks");
+        }
       } catch (error) {}
     }
     return true;
