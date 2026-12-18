@@ -108,6 +108,43 @@ thead th:nth-child(7),tbody td:nth-child(7){text-align:center}
     td.appendChild(list);
     return td;
   }
+  // Увеличенный предпросмотр значка при наведении; не зависит от прокрутки таблицы.
+  const achievementPreview = document.createElement("div");
+  achievementPreview.style.cssText = "display:none;position:fixed;z-index:10000;padding:5px;border:1px solid rgba(243,174,52,.9);border-radius:6px;background:rgba(10,19,32,.96);box-shadow:0 8px 28px rgba(0,0,0,.55);pointer-events:none";
+  const previewImage = document.createElement("img");
+  previewImage.alt = "";
+  previewImage.style.cssText = "display:block;width:100%;height:100%;object-fit:contain";
+  achievementPreview.appendChild(previewImage);
+  document.body.appendChild(achievementPreview);
+
+  rows.addEventListener("mouseover", function (event) {
+    const image = event.target.closest(".achievement img");
+    if (!image || !rows.contains(image)) return;
+    const rect = image.getBoundingClientRect();
+    const width = rect.width * 3;
+    const height = rect.height * 3;
+    const gap = 10;
+    let left = rect.left + (rect.width - width) / 2;
+    let top = rect.bottom + gap;
+    if (top + height + 10 > window.innerHeight) top = rect.top - height - gap;
+    left = Math.max(10, Math.min(left, window.innerWidth - width - 10));
+    top = Math.max(10, Math.min(top, window.innerHeight - height - 10));
+    previewImage.src = image.src;
+    previewImage.alt = image.alt;
+    achievementPreview.style.width = width + "px";
+    achievementPreview.style.height = height + "px";
+    achievementPreview.style.left = left + "px";
+    achievementPreview.style.top = top + "px";
+    achievementPreview.style.display = "block";
+  });
+
+  rows.addEventListener("mouseout", function (event) {
+    if (event.target.closest(".achievement img")) {
+      achievementPreview.style.display = "none";
+      previewImage.removeAttribute("src");
+    }
+  });
+
   function formatTime(value) {
     const time = value == null ? "" : String(value).trim();
     return time.replace(/^(\d{1,2}:\d{2}):\d{2}$/, "$1");
