@@ -156,7 +156,8 @@
       "askAnimals": "animals.html"
     },
     "index": {
-      "startQuest": "message_copy.html"
+      "startQuest": "message_copy.html",
+      "hallOfFame": "hall-of-fame.html?v=1"
     },
     "return-gift": {
       "hallOfFame": "hall-of-fame.html?v=1"
