@@ -41,14 +41,17 @@
     } else if (page === "vasilisa.html" && !ravenVisited) {
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
     } else if (page === "korchma.html" && !tracksCorrect) {
-      redirectTo = "investigation.html";
+      redirectTo = "tracks_result.html";
     } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect && tavernUnlockedByTracks && !animalsVisited && !ravenVisited)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
       else if (tracksCorrect && !tavernUnlockedByTracks) redirectTo = "trail.html";
       else if (tracksCorrect) redirectTo = "korchma.html";
       else redirectTo = "investigation.html";
-    } else if (page === "koschei.html" && !passwordCorrect && !(Number(localStorage.getItem("morozQuestSwampProgress")) === 3)) {
-      redirectTo = passwordAccepted ? "swamp.html" : "koschei_path.html";
+    } else if (page === "koschei.html") {
+      const allSwampTasksCompleted = Number(localStorage.getItem("morozQuestSwampProgress")) === 3;
+      if (!passwordCorrect && !allSwampTasksCompleted) {
+        redirectTo = passwordAccepted ? "swamp.html" : "koschei_path.html";
+      }
     }
 
     if (redirectTo) {
