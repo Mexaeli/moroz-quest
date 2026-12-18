@@ -40,7 +40,7 @@
       redirectTo = hasFlag("animalsCompleted") ? "raven.html" : "animals.html";
     } else if (page === "korchma.html" && !tracksCorrect) {
       redirectTo = "investigation.html";
-    } else if (page === "koschei_path.html" && !vasilisaCompleted && !innVisited) {
+    } else if (page === "koschei_path.html" && !vasilisaCompleted && !(innVisited && tracksCorrect)) {
       if (ravenVisited) redirectTo = "vasilisa.html";
       else if (tracksCorrect) redirectTo = "trail.html";
       else redirectTo = "investigation.html";
@@ -55,6 +55,9 @@
 
     if (page === "raven.html") {
       try { localStorage.setItem("visitedRaven", "true"); } catch (error) {}
+    }
+    if (page === "korchma.html") {
+      try { localStorage.setItem("visitedInn", "true"); } catch (error) {}
     }
     return true;
   }
