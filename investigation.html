@@ -54,7 +54,7 @@
 <script>
 let matchErrorTimeout;
 
-document.getElementById("match-tracks").addEventListener("click", function () {
+document.getElementById("match-tracks").addEventListener("click", async function () {
     const rows = [
         { direction: document.getElementById("boots-direction").value, time: document.getElementById("boots-time").value },
         { direction: document.getElementById("felt-direction").value, time: document.getElementById("felt-time").value },
@@ -78,11 +78,21 @@ document.getElementById("match-tracks").addEventListener("click", function () {
         return;
     }
 
-    const correct =
-        rows[0].direction === "north" && rows[0].time === "2-hours" &&
-        rows[1].direction === "south" && rows[1].time === "yesterday-evening" &&
-        rows[2].direction === "east" && rows[2].time === "this-morning" &&
-        rows[3].direction === "west" && rows[3].time === "day-before-yesterday";
+    let expectedRows;
+    try {
+        const response = await fetch("quest-data.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("quest-data.json unavailable");
+        const data = await response.json();
+        expectedRows = data.answers.investigation.rows;
+    } catch (loadError) {
+        error.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+        error.style.display = "block";
+        return;
+    }
+    const correct = rows.every((row, index) =>
+        row.direction === expectedRows[index].direction &&
+        row.time === expectedRows[index].time
+    );
 
     localStorage.setItem("tracksAnswerCorrect", correct ? "true" : "false");
     window.questNavigate("investigation.afterAnswer");
