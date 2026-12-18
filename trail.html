@@ -103,7 +103,7 @@ localStorage.setItem("visitedTrail", "true");
 const routeForm = document.getElementById("routeForm");
 const routeError = document.getElementById("routeError");
 let routeErrorTimeout;
-routeForm.addEventListener("submit", function(event) {
+routeForm.addEventListener("submit", async function(event) {
   event.preventDefault();
   const places = [
     document.getElementById("place1").value,
@@ -115,8 +115,18 @@ routeForm.addEventListener("submit", function(event) {
     document.getElementById("time2").value,
     document.getElementById("time3").value
   ];
-  const correct = places.join(",") === "tower,hut,tavern" &&
-    times.join(",") === "2 часа 30 минут,3 часа 30 минут,1 час";
+  let expectedRoute;
+  try {
+    const response = await fetch("quest-data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("quest-data.json unavailable");
+    const data = await response.json();
+    expectedRoute = data.answers.trail;
+  } catch (error) {
+    routeError.textContent = "Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.";
+    return;
+  }
+  const correct = places.join(",") === expectedRoute.places.join(",") &&
+    times.join(",") === expectedRoute.times.join(",");
   if (correct) {
     window.questNavigate("trail.afterCorrectAnswer");
     return;
