@@ -92,13 +92,26 @@ if (localStorage.getItem(passwordStateKey) === "true") {
   showPasswordAcceptedState();
 }
 
-document.getElementById("name-password").addEventListener("click", function () {
+document.getElementById("name-password").addEventListener("click", async function () {
   const password = document.getElementById("password").value.trim();
+  let passwordRules;
+  let correctPassword;
+  try {
+    const response = await fetch("quest-data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("quest-data.json unavailable");
+    const data = await response.json();
+    passwordRules = data.answers.koschei_path.format;
+    correctPassword = data.answers.koschei_path.password;
+  } catch (error) {
+    passwordError.textContent = "Не удалось проверить пароль. Обновите страницу и попробуйте ещё раз.";
+    passwordError.hidden = false;
+    return;
+  }
   const hasValidFormat =
     password.length > 0 &&
-    /^[0-9]+$/.test(password) &&
-    password.includes("7") &&
-    !password.includes("5");
+    (!passwordRules.digitsOnly || /^[0-9]+$/.test(password)) &&
+    password.includes(passwordRules.mustContain) &&
+    !password.includes(passwordRules.mustNotContain);
 
   passwordError.hidden = hasValidFormat;
   if (!hasValidFormat) {
@@ -107,7 +120,7 @@ document.getElementById("name-password").addEventListener("click", function () {
   }
 
   localStorage.setItem(passwordStateKey, "true");
-  localStorage.setItem(passwordCorrectKey, password === "2497" ? "true" : "false");
+  localStorage.setItem(passwordCorrectKey, password === correctPassword ? "true" : "false");
   showPasswordAcceptedState();
 });
 
