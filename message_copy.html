@@ -179,11 +179,31 @@
         </section>
     </main>
     <script>
-        document.getElementById("answer-form").addEventListener("submit", function (event) {
+        let messageCopyAnswerPromise;
+
+        function loadMessageCopyAnswer() {
+            if (!messageCopyAnswerPromise) {
+                messageCopyAnswerPromise = fetch("quest-data.json", { cache: "no-store" })
+                    .then(response => {
+                        if (!response.ok) throw new Error("Не удалось загрузить данные задания.");
+                        return response.json();
+                    })
+                    .then(data => String(data.answers.message_copy.codeword).trim().toLocaleLowerCase("ru"));
+            }
+            return messageCopyAnswerPromise;
+        }
+
+        document.getElementById("answer-form").addEventListener("submit", async function (event) {
             event.preventDefault();
             const codeword = document.getElementById("codeword").value.trim().toLocaleLowerCase("ru");
-            if (codeword === "трихиты") {
-                window.questNavigate("message_copy.afterCorrectAnswer");
+            try {
+                const correctAnswer = await loadMessageCopyAnswer();
+                if (codeword === correctAnswer) {
+                    window.questNavigate("message_copy.afterCorrectAnswer");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.");
             }
         });
     </script>
