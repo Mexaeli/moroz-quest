@@ -186,7 +186,7 @@
         </section>
     </main>
     <script>
-        document.getElementById("answer-form").addEventListener("submit", function (event) {
+        document.getElementById("answer-form").addEventListener("submit", async function (event) {
             event.preventDefault();
             const latitude = document.getElementById("latitude").value.trim();
             const longitude = document.getElementById("longitude").value.trim();
@@ -202,7 +202,17 @@
                 showError("Вы сверились с картой, но не смогли разобрать указанные координаты. Кажется, вы записали их в неверном формате. Проверьте свою запись и попробуйте ещё раз. Даже самый опытный путешественник должен уметь правильно читать карту!");
                 return;
             }
-            if (latitude === "66.35" && longitude === "66.51") {
+            let expectedCoordinates;
+            try {
+                const response = await fetch("quest-data.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("quest-data.json unavailable");
+                const data = await response.json();
+                expectedCoordinates = data.answers.message;
+            } catch (error) {
+                showError("Не удалось проверить ответ. Обновите страницу и попробуйте ещё раз.");
+                return;
+            }
+            if (latitude === expectedCoordinates.latitude && longitude === expectedCoordinates.longitude) {
                 window.questNavigate("message.afterCorrectAnswer");
                 return;
             }
