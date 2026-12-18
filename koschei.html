@@ -76,11 +76,12 @@
         .victory-story p { margin: 0 0 1em; }
         .victory-story p:last-child { margin-bottom: 0; }
         .next-scene[hidden] { display: none; }
-        .next-scene { margin-top: 24px; }
-        .next-scene-link { display: block; width: min(620px, 100%); margin: 0 auto; padding: 22px 26px; border: 1px solid rgba(243,174,52,.65); border-radius: 4px; background: rgba(10,19,32,.82); color: #f4f0e6; text-align: center; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
-        .next-scene-link:hover { background: rgba(243,174,52,.12); border-color: #f3ae34; transform: translateY(-2px); }
-        .next-scene-title { display: block; color: #f3ae34; font-size: 22px; margin-bottom: 8px; }
-        .next-scene-description { display: block; color: #e3e9f0; font-size: 17px; line-height: 1.5; }
+        .choices.next-scene { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px auto 0; width: min(850px, 100%); }
+        .choices.next-scene .choice { display: block; min-width: 0; padding: 20px; border: 1px solid rgba(243,174,52,.45); border-radius: 4px; background: rgba(4,11,20,.42); color: inherit; text-align: center; text-decoration: none; transition: border-color .2s, background .2s; }
+        .choices.next-scene .choice:hover { border-color: rgba(243,174,52,.9); background: rgba(243,174,52,.09); }
+        .choices.next-scene .choice strong { display: block; color: #f3ae34; font-size: 18px; font-weight: normal; }
+        .choices.next-scene .choice p { margin-top: 9px; color: #a9cbd4; font-size: 15px; line-height: 1.55; }
+        @media (max-width: 620px) { .choices.next-scene { grid-template-columns: 1fr; } }
         .restart-choice { margin-top: 24px; text-align: center; }
         .restart-choice button { padding: 12px 26px; border: 1px solid rgba(243,174,52,.75); border-radius: 3px; background: rgba(10,19,32,.88); color: #f4f0e6; font: 18px Georgia, "Times New Roman", serif; cursor: pointer; transition: .2s; }
         .restart-choice button:hover { background: rgba(243,174,52,.14); color: #f3ae34; }
@@ -176,12 +177,16 @@
                 <p>Кощей больше не произносит ни слова и отворачивается, словно давая понять, что разговор окончен.</p>
                 <p>Вы бережно принимаете ларец. Радость от победы смешивается с облегчением: вам удалось вернуть подарок и сдержать обещание, данное Снегурочке. Теперь осталось лишь вернуться в лес и рассказать всем о случившемся.</p>
             </section>
-            <section class="next-scene" id="returnGiftScene" hidden>
-                <a class="next-scene-link" href="return-gift.html">
-                    <span class="next-scene-title">Вернуться к Снегурочке</span>
-                    <span class="next-scene-description">Отправиться обратно в лес и вернуть Снегурочке её подарок</span>
+            <nav class="choices next-scene" id="returnGiftScene" hidden aria-label="Что сделать дальше">
+                <a class="choice" href="return-gift.html">
+                    <strong>Вернуться к Снегурочке</strong>
+                    <p>Отправиться обратно в лес и вернуть Снегурочке её подарок</p>
                 </a>
-            </section>
+                <a class="choice" href="return-gift.html">
+                    <strong>Позвать Кощея с собой</strong>
+                    <p>Предложить Кощею вместе вернуться к Снегурочке, лично вручить ей подарок и разделить со всеми праздник</p>
+                </a>
+            </nav>
         </section>
     </main>
     <script src="theme.js"></script>
