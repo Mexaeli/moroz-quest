@@ -16,6 +16,51 @@
     return key.split(".").reduce((value, part) => value == null ? undefined : value[part], table.routes);
   }
 
+  function hasFlag(key) {
+    try {
+      return localStorage.getItem(key) === "true";
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function pageAccess() {
+    const page = window.location.pathname.split("/").pop() || "index.html";
+    const vasilisaCompleted = hasFlag("moroz-quest-vasilisa-completed");
+    const innVisited = hasFlag("visitedInn");
+    const ravenVisited = hasFlag("visitedRaven");
+    const tracksCorrect = hasFlag("tracksAnswerCorrect");
+    const passwordAccepted = hasFlag("koscheiPasswordAccepted");
+    const passwordCorrect = hasFlag("koscheiPasswordCorrect");
+    let redirectTo = null;
+
+    if (page === "raven.html" && !hasFlag("animalsCompleted")) {
+      redirectTo = "animals.html";
+    } else if (page === "vasilisa.html" && !ravenVisited) {
+      redirectTo = "animals.html";
+    } else if (page === "korchma.html" && !tracksCorrect) {
+      redirectTo = "investigation.html";
+    } else if (page === "koschei_path.html" && !vasilisaCompleted && !innVisited) {
+      if (ravenVisited) redirectTo = "vasilisa.html";
+      else if (tracksCorrect) redirectTo = "trail.html";
+      else redirectTo = "investigation.html";
+    } else if (page === "koschei.html" && !passwordCorrect && !(Number(localStorage.getItem("morozQuestSwampProgress")) === 3)) {
+      redirectTo = passwordAccepted ? "swamp.html" : "koschei_path.html";
+    }
+
+    if (redirectTo) {
+      window.location.replace(redirectTo);
+      return false;
+    }
+
+    if (page === "raven.html") {
+      try { localStorage.setItem("visitedRaven", "true"); } catch (error) {}
+    }
+    return true;
+  }
+
+  if (!pageAccess()) return;
+
   window.questNavigate = async function (key) {
     try {
       const table = await loadRouteTable();
