@@ -238,8 +238,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     } else {
       document.getElementById("hallDuplicateMessage").textContent =
         "Участник с такими именем, городом и возрастом уже есть в таблице. Новых достижений в этом прохождении не найдено, но вы можете изменить имя/ник и добавить отдельную запись.";
-      updateButton.disabled = true;
-      updateButton.textContent = "Новых достижений нет";
+      updateButton.disabled = false;
+      updateButton.textContent = "Обновить достижения";
     }
 
     duplicatePanel.scrollIntoView({ behavior: "smooth", block: "center" });
