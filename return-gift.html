@@ -37,6 +37,14 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
 .hall-form-actions button{padding:12px 20px;font-size:15px;letter-spacing:1px}
 .hall-cancel-button{background:transparent!important;border-color:rgba(201,213,229,.45)!important}
 .hall-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+.hall-duplicate-panel{margin:24px auto 0;padding:28px;max-width:560px;text-align:center;border:1px solid rgba(243,174,52,.65);border-radius:5px;background:rgba(10,19,32,.96);box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.hall-duplicate-panel h2{margin:0 0 14px;color:#f3ae34;font-size:27px;font-weight:normal}
+.hall-duplicate-panel p{color:#d8e0ea;line-height:1.65;margin:0 0 18px}
+.hall-duplicate-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hall-duplicate-actions button{padding:12px 18px;font-size:14px;letter-spacing:.5px}
+.hall-duplicate-status{min-height:22px;margin:12px 0;color:#f3ae34;font-size:14px;line-height:1.5}
+@media(max-width:600px){.hall-duplicate-panel{padding:20px}.hall-duplicate-panel h2{font-size:23px}.hall-duplicate-actions button{width:100%}}
 @media(max-width:600px){.hall-form-panel{padding:20px}.hall-form-panel h2{font-size:23px}.hall-form-actions button{width:100%}}
 
 </style>
@@ -122,8 +130,8 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
     <input id="hallName" name="name" maxlength="40" required autocomplete="nickname" placeholder="Как вас представить?">
     <label for="hallCity">Город <span>*</span></label>
     <input id="hallCity" name="city" maxlength="50" required autocomplete="address-level2" placeholder="Ваш город">
-    <label for="hallAge">Возраст <small>(необязательно)</small></label>
-    <input id="hallAge" name="age" type="number" min="1" max="120" inputmode="numeric" placeholder="Сколько вам лет?">
+    <label for="hallAge">Возраст <span>*</span></label>
+    <input id="hallAge" name="age" type="number" min="1" max="120" inputmode="numeric" required placeholder="Сколько вам лет?">
     <div class="hall-honeypot" aria-hidden="true"><label for="hallWebsite">Не заполняйте это поле</label><input id="hallWebsite" name="website" tabindex="-1" autocomplete="off"></div>
     <p class="hall-privacy">Имя, город и указанный возраст будут видны всем посетителям страницы «Зал славы». Не указывайте личные данные, которыми не хотите делиться публично.</p>
     <p class="hall-form-status" id="hallFormStatus" role="status" aria-live="polite"></p>
@@ -134,6 +142,16 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
   </form>
 </div>
 
+<div class="hall-duplicate-panel" id="hallDuplicate" hidden>
+  <h2>Вы уже в зале славы!</h2>
+  <p id="hallDuplicateMessage">Участник с такими именем, городом и возрастом уже есть в таблице. Что хотите сделать?</p>
+  <p class="hall-duplicate-status" id="hallDuplicateStatus" role="status" aria-live="polite"></p>
+  <div class="hall-duplicate-actions">
+    <button type="button" id="hallChangeName">Изменить имя/ник</button>
+    <button type="button" id="hallUpdateAchievements">Обновить достижения</button>
+  </div>
+</div>
+
 </section>
 </main>
 
@@ -142,57 +160,22 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
   const endpoint = "https://script.google.com/macros/s/AKfycbz4ZqKIP-90oSY4CiSm_51m6ekjr9NcM4W8j3-QltfBtxRsgzM69HNXYKAb8Wtkks4nRA/exec";
   const openButtons = document.querySelectorAll(".hall-of-fame-button");
   const panel = document.getElementById("hallForm");
-  const participantFlag = "morozQuestHallOfFameSubmitted";
-
-  function markAlreadyAdded() {
-    openButtons.forEach(function (button) {
-      button.disabled = true;
-      button.textContent = "Вы уже в зале славы";
-      button.setAttribute("aria-label", "Вы уже добавлены в зал славы");
-    });
-  }
-
-  try {
-    if (localStorage.getItem(participantFlag) === "yes") {
-      markAlreadyAdded();
-    }
-  } catch (error) {
-    // Если хранилище браузера недоступно, серверная проверка всё равно действует.
-  }
+  const duplicatePanel = document.getElementById("hallDuplicate");
   const form = document.getElementById("hallEntryForm");
   const status = document.getElementById("hallFormStatus");
   const submit = document.getElementById("hallSubmit");
-  openButtons.forEach(function (openButton) {
-    openButton.addEventListener("click", function () {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) {
-        panel.scrollIntoView({ behavior: "smooth", block: "center" });
-        document.getElementById("hallName").focus({ preventScroll: true });
-      }
-    });
-  });
-  document.getElementById("hallCancel").addEventListener("click", function () {
-    panel.hidden = true;
-    openButtons[0].focus();
-  });
-  // Порядок 10 достижений в строке achievements (один символ на задачу):
-  // 1 — зашифрованное послание (message_copy.html)
-  // 2 — координаты (message.html)
-  // 3 — порядок зверей (animals.html)
-  // 4 — исследование следов (investigation.html)
-  // 5 — маршрут по следам (trail.html)
-  // 6 — болото: все три этапа (swamp.html)
-  // 7 — задача Василисы (vasilisa.html)
-  // 8 — пароль Троля (koschei_path.html)
-  // 9 — победа в игре с Кощеем (koschei.html)
-  // 10 — посещение Берлоги медведя (bear_den.html), секретное достижение.
-  // Значение 1 означает выполненную задачу, 0 — невыполненную.
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    status.textContent = "Отправляем вашу запись…";
-    submit.disabled = true;
-    // Восстанавливаем отметки и по сохранённому прогрессу: это учитывает
-    // задачи, которые пользователь решил до появления системы достижений.
+  const duplicateStatus = document.getElementById("hallDuplicateStatus");
+  const updateButton = document.getElementById("hallUpdateAchievements");
+  let pendingData = null;
+
+  function makeToken() {
+    return (window.crypto && crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)
+    ).replace(/-/g, "");
+  }
+
+  function collectAchievements() {
     const achievementChecks = [
       localStorage.getItem("morozQuestAchievement1") === "1",
       localStorage.getItem("morozQuestAchievement2") === "1",
@@ -205,40 +188,154 @@ h1{font-weight:normal;font-size:clamp(34px,6vw,54px);line-height:1.1;margin-bott
       localStorage.getItem("koscheiDefeated") === "true",
       localStorage.getItem("morozQuestAchievement10") === "1"
     ];
-    const achievements = achievementChecks.map(function (completed, index) {
+
+    return achievementChecks.map(function (completed, index) {
       const mark = completed ? "1" : "0";
       localStorage.setItem("morozQuestAchievement" + (index + 1), mark);
       return mark;
     }).join("");
-    const data = {
+  }
+
+  function getFormData() {
+    return {
       name: form.elements.name.value.trim(),
       city: form.elements.city.value.trim(),
       age: form.elements.age.value.trim(),
       website: form.elements.website.value,
-      achievements: achievements,
-      token: (window.crypto && crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2))).replace(/-/g, "")
+      achievements: collectAchievements(),
+      token: makeToken()
     };
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify(data)
-      });
-      const result = await response.json();
-      if (!result.success) throw new Error(result.error || "Не удалось добавить запись.");
-      status.textContent = "Готово! Вы появились в зале славы.";
-      try {
-        localStorage.setItem(participantFlag, "yes");
-      } catch (error) {
-        // Запись на сервере уже сохранена; отметка браузера необязательна.
+  }
+
+  async function sendData(data, action) {
+    const payload = Object.assign({}, data, { action: action });
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload)
+    });
+    return await response.json();
+  }
+
+  function showDuplicate(result) {
+    pendingData = getFormData();
+    // Сохраняем ровно те данные и достижения, которые сервер проверил.
+    pendingData.achievements = result.submittedAchievements || pendingData.achievements;
+    pendingData.name = form.elements.name.value.trim();
+    pendingData.city = form.elements.city.value.trim();
+    pendingData.age = form.elements.age.value.trim();
+    pendingData.website = form.elements.website.value;
+
+    panel.hidden = true;
+    duplicatePanel.hidden = false;
+    duplicateStatus.textContent = "";
+
+    if (result.hasNewAchievements) {
+      document.getElementById("hallDuplicateMessage").textContent =
+        "Участник с такими именем, городом и возрастом уже есть в таблице. Можно изменить имя/ник или добавить новые достижения к уже сохранённым.";
+      updateButton.disabled = false;
+      updateButton.textContent = "Обновить достижения";
+    } else {
+      document.getElementById("hallDuplicateMessage").textContent =
+        "Участник с такими именем, городом и возрастом уже есть в таблице. Новых достижений в этом прохождении не найдено, но вы можете изменить имя/ник и добавить отдельную запись.";
+      updateButton.disabled = true;
+      updateButton.textContent = "Новых достижений нет";
+    }
+
+    duplicatePanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  openButtons.forEach(function (openButton) {
+    openButton.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      duplicatePanel.hidden = true;
+      if (!panel.hidden) {
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("hallName").focus({ preventScroll: true });
       }
-      markAlreadyAdded();
+    });
+  });
+
+  document.getElementById("hallCancel").addEventListener("click", function () {
+    panel.hidden = true;
+    openButtons[0].focus();
+  });
+
+  document.getElementById("hallChangeName").addEventListener("click", function () {
+    duplicatePanel.hidden = true;
+    panel.hidden = false;
+    duplicateStatus.textContent = "";
+    document.getElementById("hallName").focus({ preventScroll: true });
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    status.textContent = "Проверяем данные…";
+    submit.disabled = true;
+
+    try {
+      const data = getFormData();
+      const result = await sendData(data, "add");
+
+      if (result.status === "update_required" || result.status === "duplicate") {
+        showDuplicate(result);
+        status.textContent = "";
+        submit.disabled = false;
+        return;
+      }
+
+      if (!result.success) {
+        throw new Error(result.error || result.message || "Не удалось добавить запись.");
+      }
+
+      status.textContent = "Готово! Вы появились в зале славы.";
       form.reset();
       panel.hidden = true;
-      setTimeout(function () { window.questNavigate("return-gift.hallOfFame"); }, 1200);
+      setTimeout(function () {
+        window.questNavigate("return-gift.hallOfFame");
+      }, 1000);
+
     } catch (error) {
       status.textContent = error.message || "Не удалось отправить данные. Попробуйте ещё раз.";
       submit.disabled = false;
+    }
+  });
+
+  updateButton.addEventListener("click", async function () {
+    if (!pendingData) return;
+
+    updateButton.disabled = true;
+    document.getElementById("hallChangeName").disabled = true;
+    duplicateStatus.textContent = "Обновляем достижения…";
+
+    try {
+      // Новый токен для отдельного подтверждённого действия.
+      pendingData.token = makeToken();
+      const result = await sendData(pendingData, "update");
+
+      if (result.status === "updated" && result.success) {
+        duplicateStatus.textContent = "Достижения обновлены! Переходим в зал славы…";
+        duplicatePanel.hidden = true;
+        setTimeout(function () {
+          window.questNavigate("return-gift.hallOfFame");
+        }, 700);
+        return;
+      }
+
+      if (result.status === "no_new_achievements") {
+        duplicateStatus.textContent = "Новых достижений нет. Запись и время в таблице не изменены.";
+      } else if (result.status === "participant_not_found") {
+        duplicateStatus.textContent = "Запись не найдена. Вернитесь к форме и проверьте данные.";
+      } else {
+        duplicateStatus.textContent = result.error || result.message || "Не удалось обновить достижения.";
+      }
+
+    } catch (error) {
+      duplicateStatus.textContent = error.message || "Не удалось обновить достижения. Попробуйте ещё раз.";
+    } finally {
+      updateButton.disabled = false;
+      document.getElementById("hallChangeName").disabled = false;
     }
   });
 })();
