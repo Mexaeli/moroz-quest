@@ -368,6 +368,9 @@
 
     <script>
         function startQuest() {
+            // Новый запуск начинается с чистого состояния квеста.
+            localStorage.clear();
+            sessionStorage.clear();
             window.questNavigate("index.startQuest");
         }
     </script>
